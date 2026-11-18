@@ -1,0 +1,148 @@
+{
+  "formation": "Licence L3 Informatique générale",
+  "annee": "2026-2027",
+  "lieu": "ESUPEC (CNAM Pays de la Loire)",
+  "horaires": "9h00–12h30 et 13h30–17h00",
+  "planning": "ressources/commun/planning-l3-2026-2027.pdf",
+  "depot": "",
+  "groupes": [
+    { "id": "tronc", "titre": "Tronc commun", "description": "Les UE communes aux deux spécialisations." },
+    { "id": "dev", "titre": "Spécialisation Développement Web / logiciel", "description": "Programmation avancée, SGBD, algorithmique, génie logiciel." },
+    { "id": "asr", "titre": "Spécialisation Administration systèmes et réseaux sécurisés", "description": "Cybersécurité, identités, réseaux, systèmes d'exploitation." }
+  ],
+  "matieres": [
+    {
+      "id": "7b", "code": "USSI 7B", "groupe": "tronc", "couleur": "#16a34a", "icone": "database",
+      "titre": "Systèmes d'information et bases de données",
+      "court": "BDD & SQL",
+      "ects": 3, "seances": 7, "heures": 24.5,
+      "examen": { "date": "2026-12-18", "creneau": "matin" },
+      "contenu": true
+    },
+    {
+      "id": "7a", "code": "USSI 7A", "groupe": "tronc", "couleur": "#9333ea", "icone": "code",
+      "titre": "Paradigmes de programmation",
+      "court": "Paradigmes",
+      "ects": 3, "seances": 7, "heures": 24.5,
+      "examen": { "date": "2027-01-15", "creneau": "matin" },
+      "contenu": true
+    },
+    {
+      "id": "78", "code": "USSI 78", "groupe": "tronc", "couleur": "#ca8a04", "icone": "sigma",
+      "titre": "Outils mathématiques pour l'informatique",
+      "court": "Maths",
+      "ects": 3, "seances": 7, "heures": 24.5,
+      "examen": { "date": "2027-02-26", "creneau": "après-midi" },
+      "contenu": false
+    },
+    {
+      "id": "79", "code": "USSI 79", "groupe": "tronc", "couleur": "#b45353", "icone": "cpu",
+      "titre": "Principes fondamentaux des systèmes d'exploitation",
+      "court": "Systèmes d'exploitation",
+      "ects": 3, "seances": 7, "heures": 24.5,
+      "examen": { "date": "2026-12-17", "creneau": "après-midi" },
+      "contenu": false
+    },
+    {
+      "id": "7c", "code": "USSI 7C", "groupe": "tronc", "couleur": "#0891b2", "icone": "network",
+      "titre": "Introduction à la cyberstructure de l'internet : réseaux et sécurité",
+      "court": "Réseaux & sécurité",
+      "ects": 3, "seances": 7, "heures": 24.5,
+      "examen": { "date": "2027-01-14", "creneau": "après-midi" },
+      "contenu": false
+    },
+    {
+      "id": "7d", "code": "USSI 7D", "groupe": "tronc", "couleur": "#db2777", "icone": "kanban",
+      "titre": "Management de projet",
+      "court": "Gestion de projet",
+      "ects": 4, "seances": 10, "heures": 35,
+      "examen": { "date": "2027-04-02", "creneau": "matin" },
+      "contenu": false
+    },
+    {
+      "id": "7e", "code": "USSI 7E", "groupe": "tronc", "couleur": "#65a30d", "icone": "language",
+      "titre": "Anglais professionnel",
+      "court": "Anglais",
+      "ects": 6, "seances": 12, "heures": 42,
+      "examen": { "date": "2027-09-06", "creneau": "journée", "note": "oraux et écrit" },
+      "contenu": false
+    },
+    {
+      "id": "ted001", "code": "TED 001", "groupe": "tronc", "couleur": "#c2410c", "icone": "leaf",
+      "titre": "Enjeux des transitions écologiques : comprendre et agir",
+      "court": "Transitions écologiques",
+      "ects": 3, "seances": 8, "heures": 28,
+      "examen": null,
+      "contenu": false
+    },
+    {
+      "id": "7k", "code": "USSI 7K", "groupe": "dev", "couleur": "#ea580c", "icone": "braces",
+      "titre": "Programmation avancée",
+      "court": "Prog. avancée",
+      "ects": 6, "seances": 14, "heures": 49,
+      "examen": { "date": "2027-06-25", "creneau": "matin" },
+      "contenu": false
+    },
+    {
+      "id": "8h", "code": "USSI 8H", "groupe": "dev", "couleur": "#0d9488", "icone": "server",
+      "titre": "Systèmes de gestion de bases de données",
+      "court": "SGBD",
+      "ects": 6, "seances": 14, "heures": 49,
+      "examen": { "date": "2027-06-24", "creneau": "matin" },
+      "contenu": false
+    },
+    {
+      "id": "7l", "code": "USSI 7L", "groupe": "dev", "couleur": "#2563eb", "icone": "graph",
+      "titre": "Modélisation, optimisation, complexité et algorithmes",
+      "court": "Algorithmique",
+      "ects": 6, "seances": 14, "heures": 49,
+      "examen": { "date": "2027-05-20", "creneau": "matin" },
+      "contenu": false
+    },
+    {
+      "id": "7f", "code": "USSI 7F", "groupe": "dev", "couleur": "#64748b", "icone": "layers",
+      "titre": "Génie logiciel",
+      "court": "Génie logiciel",
+      "ects": 6, "seances": 13, "heures": 45.5,
+      "examen": { "date": "2027-08-27", "creneau": "matin" },
+      "note": "Ne rentre pas dans la moyenne.",
+      "contenu": false
+    },
+    {
+      "id": "8j", "code": "USSI 8J", "groupe": "asr", "couleur": "#78716c", "icone": "shield",
+      "titre": "Cybersécurité : référentiel, objectifs et déploiement",
+      "court": "Cybersécurité",
+      "ects": 6, "seances": 14, "heures": 49,
+      "examen": { "date": "2027-08-27", "creneau": "après-midi" },
+      "contenu": false
+    },
+    {
+      "id": "8q", "code": "USSI 8Q", "groupe": "asr", "couleur": "#d97706", "icone": "key",
+      "titre": "Contrôle d'accès et gestion des identités numériques",
+      "court": "Identités & accès",
+      "ects": 6, "seances": 13, "heures": 45.5,
+      "examen": { "date": "2027-08-27", "creneau": "après-midi" },
+      "note": "Ne rentre pas dans la moyenne.",
+      "contenu": false
+    },
+    {
+      "id": "8n", "code": "USSI 8N", "groupe": "asr", "couleur": "#e11d48", "icone": "globe",
+      "titre": "Technologies pour les applications en réseau",
+      "court": "Applis en réseau",
+      "ects": 6, "seances": 14, "heures": 49,
+      "examen": { "date": "2027-05-21", "creneau": "matin" },
+      "contenu": false
+    },
+    {
+      "id": "7h", "code": "USSI 7H", "groupe": "asr", "couleur": "#a16207", "icone": "terminal",
+      "titre": "Système d'exploitation : principes, programmation et virtualisation",
+      "court": "OS & virtualisation",
+      "ects": 6, "seances": 14, "heures": 49,
+      "examen": { "date": "2027-05-18", "creneau": "matin" },
+      "contenu": false
+    }
+  ],
+  "evenements": [
+    { "date": "2027-09-07", "titre": "Soutenances" }
+  ]
+}

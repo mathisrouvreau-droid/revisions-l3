@@ -1,0 +1,2161 @@
+{
+  "id": "7b",
+  "intro": "**USSI 7B – Systèmes d'information et bases de données.** Concevoir une base de données relationnelle de bout en bout : analyser le besoin (diagramme de cas d'utilisation UML), modéliser les données avec **Merise** (MCD), les traduire en tables (MLD), puis créer et interroger la base en **SQL** (SQLite, base `france.db` du TP). Les exercices SQL du site s'exécutent directement dans le navigateur sur `france.db`.",
+  "examen": "**Date : vendredi 18 décembre 2026** (d'après le planning). Le format (papier ou machine, durée, documents autorisés) n'a pas été communiqué : **à confirmer auprès du professeur**.\n\nD'après le contenu des séances, attends-toi à devoir **modéliser une étude de cas** (cas d'utilisation, MCD puis MLD, comme Médiathèque, Personnels, SigeanSud ou Compagnie aérienne) et à **écrire des requêtes SQL**, avec probablement des questions de cours (vocabulaire, clés, intégrités, ACID). Le professeur présente le **MLD comme des points quasi gratuits** : la traduction est mécanique, ne la néglige jamais.\n\n**Plan de révision sur 4 semaines**\n\n1. *Semaine du 23 novembre* : chapitres 1 à 3. Fiches + flashcards, puis **tous les exercices SQL** du site sans regarder la correction (vise ceux de niveau 3).\n2. *Semaine du 30 novembre* : chapitres 4 et 5. Refais sur papier le centre hospitalier, la ligue de handball et l'organisme de formation ; apprends le tableau MCD → MLD par cœur.\n3. *Semaine du 7 décembre* : chapitres 6 et 7. Refais chaque étude de cas **sur papier, en temps limité (environ 1 h)**, puis compare avec la correction et la checklist du chapitre 4.\n4. *Semaine du 14 décembre* : quiz de tous les chapitres, reprise des erreurs, relecture des encadrés « À retenir ».\n\n**Le jour de l'examen**\n\n- Lis tout le sujet, surligne (noir = entités, bleu = attributs, vert = associations, rouge = contraintes), fais un brouillon avec seulement les noms.\n- Cardinalités : 0,n par défaut, 1 en minimum seulement si l'énoncé l'impose ; lis-les toujours « **une** occurrence de cette entité… ».\n- Notation propre : identifiant **souligné**, entités fictives **entre parenthèses**, rôles sur les réflexives, CIF et inclusions dessinées ; au MLD, clé primaire soulignée et clés étrangères avec **#**.\n- Écris à côté du MCD les **règles de gestion** qui ne se dessinent pas.\n- En SQL : `IS NULL`, `HAVING` pour les agrégats, toutes les colonnes non agrégées dans le `GROUP BY`, colonnes préfixées dans les jointures.",
+  "ressources": [
+    {
+      "titre": "Synthèse de cours : bases de données et SQL",
+      "fichier": "ressources/7b/cours-bdd-sql.pdf",
+      "type": "synthese"
+    },
+    {
+      "titre": "Synthèse de cours : MCD et MLD (Merise)",
+      "fichier": "ressources/7b/feuille-cours-merise-mcd-mld.pdf",
+      "type": "synthese"
+    },
+    {
+      "titre": "Base SQLite du TP : france.db (communes et départements)",
+      "fichier": "ressources/7b/france.db",
+      "type": "donnees"
+    },
+    {
+      "titre": "Énoncé : Médiathèque de Cholet",
+      "fichier": "ressources/7b/enonce-mediatheque.pdf",
+      "type": "exercice"
+    },
+    {
+      "titre": "Énoncé : Les personnels",
+      "fichier": "ressources/7b/enonce-personnels.pdf",
+      "type": "exercice"
+    },
+    {
+      "titre": "Énoncé : Compagnie aérienne",
+      "fichier": "ressources/7b/enonce-compagnie-aerienne.pdf",
+      "type": "exercice"
+    },
+    {
+      "titre": "Médiathèque : sujet, cas d'utilisation et MCD (proposition)",
+      "fichier": "ressources/7b/mediatheque-sujet-usecase-mcd.pdf",
+      "type": "corrige"
+    },
+    {
+      "titre": "Les personnels : sujet, cas d'utilisation et MCD (proposition)",
+      "fichier": "ressources/7b/personnels-sujet-usecase-mcd.pdf",
+      "type": "corrige"
+    },
+    {
+      "titre": "SigeanSud : sujet (énoncé complet), cas d'utilisation et MCD",
+      "fichier": "ressources/7b/sigean-sud-sujet-usecase-mcd.pdf",
+      "type": "corrige"
+    },
+    {
+      "titre": "Compagnie aérienne : sujet, cas d'utilisation et MCD (proposition)",
+      "fichier": "ressources/7b/compagnie-aerienne-sujet-usecase-mcd.pdf",
+      "type": "corrige"
+    },
+    {
+      "titre": "MCD corrigé : organisme de formation (avec Session)",
+      "fichier": "ressources/7b/img/mcd-organisme-formation-session.png",
+      "type": "corrige"
+    },
+    {
+      "titre": "MLD : centre hospitalier",
+      "fichier": "ressources/7b/img/mld-centre-hospitalier.png",
+      "type": "corrige"
+    },
+    {
+      "titre": "Looping : MCD Médiathèque (brouillon de l'étudiant)",
+      "fichier": "ressources/7b/looping/mediatek.loo",
+      "type": "outil"
+    },
+    {
+      "titre": "Looping : fichier annexe du MCD Médiathèque (.lo1)",
+      "fichier": "ressources/7b/looping/mediatek.lo1",
+      "type": "outil"
+    },
+    {
+      "titre": "Looping : MCD Les personnels (brouillon de l'étudiant)",
+      "fichier": "ressources/7b/looping/personel.loo",
+      "type": "outil"
+    }
+  ],
+  "chapitres": [
+    {
+      "id": "bdd-relationnel",
+      "titre": "Bases de données et modèle relationnel",
+      "resume": "Enjeux des bases de données, qualité de l'information, tables et clés, intégrités, rôle du SGBD, transactions ACID et types SQLite.",
+      "seances": "Octobre 2026 (cours du 19 octobre)",
+      "fiche": "01-bdd-modele-relationnel.md",
+      "ressources": [
+        "ressources/7b/cours-bdd-sql.pdf",
+        "ressources/7b/france.db"
+      ],
+      "flashcards": [
+        {
+          "q": "À quoi sert une base de données ?",
+          "r": "À **stocker, organiser et retrouver efficacement** des données."
+        },
+        {
+          "q": "Quels sont les 6 critères de qualité de l'information vus en cours ?",
+          "r": "**P**ertinence, **D**isponibilité, **C**onfidentialité, **E**fficience, **I**ntégrité, **C**onformité : « Pour Des Clients Exigeants, Il Calcule »."
+        },
+        {
+          "q": "Qui a proposé le modèle relationnel, et en quelle année ?",
+          "r": "**Edgar F. Codd**, chercheur chez IBM, en **1970**."
+        },
+        {
+          "q": "Table, ligne, colonne : donne un synonyme de chacun.",
+          "r": "Table = **relation** ; ligne = **tuple** (enregistrement, occurrence) ; colonne = **attribut** (champ)."
+        },
+        {
+          "q": "Définis une clé primaire.",
+          "r": "Colonne (ou groupe de colonnes) qui **identifie chaque ligne de façon unique** ; elle n'est **ni nulle ni dupliquée**."
+        },
+        {
+          "q": "Définis une clé étrangère.",
+          "r": "Colonne qui **référence la clé primaire d'une autre table** ; elle matérialise le lien entre les deux tables."
+        },
+        {
+          "q": "Lien « un client passe plusieurs commandes » : dans quelle table met-on la clé étrangère ?",
+          "r": "Dans **commandes** (côté « plusieurs ») : `commandes.client_id` → `clients.id`."
+        },
+        {
+          "q": "Qu'est-ce qu'une clé composée ?",
+          "r": "Une clé primaire formée de **plusieurs colonnes**, dont la combinaison est unique. Ex. : (code du service, numéro de chambre)."
+        },
+        {
+          "q": "Intégrité de domaine ?",
+          "r": "Chaque valeur respecte le **type et les contraintes** de sa colonne (un âge est un entier positif)."
+        },
+        {
+          "q": "Intégrité d'entité ?",
+          "r": "La **clé primaire** est toujours **unique et non nulle**."
+        },
+        {
+          "q": "Intégrité référentielle ?",
+          "r": "Une **clé étrangère pointe toujours vers une ligne qui existe** (pas de commande pour un client inexistant)."
+        },
+        {
+          "q": "Qu'est-ce qu'un SGBD ?",
+          "r": "Le logiciel qui **stocke, organise, sécurise et interroge** les données ; l'intermédiaire obligatoire entre les applications et les fichiers."
+        },
+        {
+          "q": "Les 5 composants d'un SGBD qui traitent une requête ?",
+          "r": "**Analyseur** (syntaxe), **optimiseur** (stratégie), **moteur d'exécution**, **gestionnaire de stockage**, **gestionnaire de transactions**."
+        },
+        {
+          "q": "Pourquoi dit-on que SQL est déclaratif ?",
+          "r": "On décrit **le résultat voulu** ; c'est le SGBD (son optimiseur) qui choisit **comment** l'obtenir."
+        },
+        {
+          "q": "Que signifie ACID ?",
+          "r": "**A**tomicité, **C**ohérence, **I**solation, **D**urabilité : les propriétés d'une transaction."
+        },
+        {
+          "q": "Atomicité : définition et exemple ?",
+          "r": "**Tout ou rien** : dans un virement, le débit et le crédit se font tous les deux, ou aucun."
+        },
+        {
+          "q": "Isolation : définition ?",
+          "r": "Deux transactions simultanées **ne se mélangent pas** : chacune se déroule comme si elle était seule."
+        },
+        {
+          "q": "Durabilité : définition ?",
+          "r": "Une transaction **validée survit à une panne** (elle est écrite durablement)."
+        },
+        {
+          "q": "Les 5 types de stockage de SQLite ?",
+          "r": "`NULL`, `INTEGER`, `REAL`, `TEXT`, `BLOB`."
+        },
+        {
+          "q": "Comment stocke-t-on une date dans SQLite ?",
+          "r": "En **TEXT au format ISO** `'AAAA-MM-JJ HH:MM'`, qui se trie correctement (SQLite n'a pas de type date)."
+        },
+        {
+          "q": "Pourquoi `ville_departement` est-il du texte dans `france.db` ?",
+          "r": "Parce que certains codes ne sont pas des nombres (`2A`, `2B`) ou commencent par zéro (`01`) ; on ne calcule pas dessus."
+        },
+        {
+          "q": "Relationnel vs NoSQL : schéma, cohérence, scalabilité ?",
+          "r": "Relationnel : schéma **strict**, cohérence **forte**, scalabilité plutôt **verticale**. NoSQL : schéma **souple**, cohérence souvent **relâchée**, scalabilité **horizontale**."
+        },
+        {
+          "q": "Les 4 familles de bases NoSQL, avec un exemple chacune ?",
+          "r": "**Document** (MongoDB), **clé-valeur** (Redis), **colonnes** (Cassandra), **graphe** (Neo4j)."
+        },
+        {
+          "q": "À quoi sert un index ?",
+          "r": "À **retrouver vite** les lignes ayant une valeur donnée (comme l'index d'un livre) ; il accélère les lectures mais ralentit un peu les écritures."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Quelle propriété ACID garantit qu'un virement validé n'est pas perdu après une coupure de courant ?",
+          "choix": [
+            "Atomicité",
+            "Cohérence",
+            "Isolation",
+            "Durabilité"
+          ],
+          "bonne": 3,
+          "explication": "La **durabilité** : une fois la transaction validée (`COMMIT`), son effet est écrit durablement. L'atomicité concerne le « tout ou rien » *pendant* la transaction, l'isolation les transactions simultanées, la cohérence le respect des règles."
+        },
+        {
+          "q": "On insère une commande avec `client_id = 99` alors qu'aucun client n'a l'id 99. Quelle intégrité est violée ?",
+          "choix": [
+            "L'intégrité de domaine",
+            "L'intégrité d'entité",
+            "L'intégrité référentielle",
+            "Aucune, la ligne est valide"
+          ],
+          "bonne": 2,
+          "explication": "Une clé étrangère doit pointer vers une ligne existante : c'est l'**intégrité référentielle**. Le domaine concerne le type (99 est bien un entier) et l'entité la clé primaire de la ligne elle-même."
+        },
+        {
+          "q": "Deux lignes de la table `clients` ont toutes les deux `id = 1`. Quelle intégrité est violée ?",
+          "choix": [
+            "L'intégrité de domaine",
+            "L'intégrité d'entité",
+            "L'intégrité référentielle",
+            "La durabilité"
+          ],
+          "bonne": 1,
+          "explication": "La clé primaire doit être **unique et non nulle** : c'est l'**intégrité d'entité**. La durabilité est une propriété des transactions, pas une intégrité."
+        },
+        {
+          "q": "Un client passe plusieurs commandes, une commande appartient à un seul client. Où place-t-on la clé étrangère ?",
+          "choix": [
+            "Dans `clients`, une colonne contenant la liste des commandes",
+            "Dans `commandes`, une colonne `client_id`",
+            "Obligatoirement dans une troisième table",
+            "Dans les deux tables"
+          ],
+          "bonne": 1,
+          "explication": "La clé étrangère va **côté « plusieurs »** : chaque commande connaît son unique client. Une liste dans une case violerait l'atomicité des valeurs ; une table supplémentaire n'est utile que pour un lien plusieurs-à-plusieurs."
+        },
+        {
+          "q": "Quel composant du SGBD choisit l'ordre des jointures et les index à utiliser ?",
+          "choix": [
+            "L'analyseur (parser)",
+            "L'optimiseur",
+            "Le gestionnaire de stockage",
+            "Le gestionnaire de transactions"
+          ],
+          "bonne": 1,
+          "explication": "L'**optimiseur** choisit la stratégie d'exécution. L'analyseur vérifie seulement la syntaxe, le gestionnaire de stockage lit et écrit sur le disque, le gestionnaire de transactions gère la concurrence."
+        },
+        {
+          "q": "SQL est un langage…",
+          "choix": [
+            "impératif : on décrit chaque étape du calcul",
+            "déclaratif : on décrit le résultat voulu",
+            "orienté objet",
+            "réservé à SQLite"
+          ],
+          "bonne": 1,
+          "explication": "SQL est **déclaratif** : on dit *quoi* obtenir, le SGBD décide *comment*. Il est standardisé et utilisé par tous les SGBD relationnels (avec des variantes)."
+        },
+        {
+          "q": "Lequel de ces types n'est **pas** un type de stockage réel de SQLite ?",
+          "choix": [
+            "INTEGER",
+            "REAL",
+            "DATE",
+            "BLOB"
+          ],
+          "bonne": 2,
+          "explication": "SQLite n'a que `NULL`, `INTEGER`, `REAL`, `TEXT` et `BLOB`. Il n'y a **pas de type DATE** : on stocke les dates en `TEXT` au format ISO."
+        },
+        {
+          "q": "Que renvoie `SELECT COUNT(*) FROM departement;` sur `france.db` ?",
+          "choix": [
+            "96",
+            "101",
+            "36 699",
+            "13"
+          ],
+          "bonne": 1,
+          "explication": "La table `departement` contient **101** lignes : 96 départements métropolitains (dont 2A et 2B) + 5 départements d'outre-mer. 36 699 est le nombre de communes."
+        },
+        {
+          "q": "Vrai ou faux : dans SQLite, les clés étrangères sont vérifiées par défaut.",
+          "choix": [
+            "Vrai",
+            "Faux"
+          ],
+          "bonne": 1,
+          "explication": "**Faux** : il faut exécuter `PRAGMA foreign_keys = ON;` à chaque connexion, sinon SQLite accepte une clé étrangère qui pointe dans le vide."
+        },
+        {
+          "q": "« L'accès aux dossiers médicaux est réservé aux soignants habilités. » Quel critère de qualité de l'information ?",
+          "choix": [
+            "Disponibilité",
+            "Confidentialité",
+            "Intégrité",
+            "Pertinence"
+          ],
+          "bonne": 1,
+          "explication": "La **confidentialité** limite l'accès aux personnes autorisées. La disponibilité garantit l'accès (24 h/24), l'intégrité l'absence d'altération, la pertinence l'utilité des données."
+        },
+        {
+          "q": "Lequel de ces SGBD est une base NoSQL orientée **graphes** ?",
+          "choix": [
+            "PostgreSQL",
+            "Redis",
+            "Neo4j",
+            "SQLite"
+          ],
+          "bonne": 2,
+          "explication": "**Neo4j** stocke des nœuds et des relations (graphes). Redis est clé-valeur ; PostgreSQL et SQLite sont relationnels."
+        },
+        {
+          "q": "Pour supporter plus de charge, une base relationnelle classique passe plutôt à l'échelle…",
+          "choix": [
+            "horizontalement, en ajoutant facilement des machines",
+            "verticalement, avec une machine plus puissante",
+            "en abandonnant les clés primaires",
+            "en passant au type BLOB"
+          ],
+          "bonne": 1,
+          "explication": "Le relationnel est plutôt **vertical** ; la répartition sur plusieurs machines (horizontale) est plus complexe et coûteuse à cause de la cohérence forte. C'est un point fort du NoSQL."
+        },
+        {
+          "q": "Pourquoi stocke-t-on un code postal en `TEXT` plutôt qu'en `INTEGER` ?",
+          "choix": [
+            "Parce que le texte est plus rapide",
+            "Pour garder le zéro initial (01190) et parce qu'on ne calcule pas dessus",
+            "Parce que SQLite n'a pas d'entiers",
+            "Parce qu'une clé primaire doit être un texte"
+          ],
+          "bonne": 1,
+          "explication": "En entier, `01190` deviendrait `1190`. Un code n'est pas une quantité : on ne l'additionne pas. SQLite a bien des entiers, et une clé primaire peut être de n'importe quel type."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Repérer les clés et les violations d'intégrité",
+          "niveau": 1,
+          "enonce": "On dispose de deux tables :\n\n**formation**\n\n| code_formation | intitule |\n|---|---|\n| INFO | Licence informatique |\n| GEST | Licence gestion |\n\n**etudiant**\n\n| num_etudiant | nom | age | code_formation |\n|---|---|---|---|\n| 1 | Lina | 21 | INFO |\n| 2 | Hugo | 22 | GEST |\n\n1. Quelle est la clé primaire de chaque table ? Y a-t-il une clé étrangère ?\n2. Pour chaque opération ci-dessous, dis si elle doit être refusée et quelle intégrité elle viole :\n   - a) ajouter l'étudiant (2, 'Paul', 20, 'INFO') ;\n   - b) ajouter l'étudiant (3, 'Emma', 19, 'BIO') ;\n   - c) ajouter l'étudiant (4, 'Noé', 'vingt', 'INFO') ;\n   - d) supprimer la formation 'INFO' ;\n   - e) ajouter l'étudiant (NULL, 'Inès', 23, 'GEST') ;\n   - f) ajouter la formation ('BIO', 'Licence biologie').",
+          "correction": "1. Clé primaire de `formation` : **code_formation**. Clé primaire de `etudiant` : **num_etudiant**. `etudiant.code_formation` est une **clé étrangère** vers `formation.code_formation` (côté « plusieurs » : une formation a plusieurs étudiants).\n2. Opérations :\n   - a) **Refusée** : le numéro 2 existe déjà → **intégrité d'entité** (clé primaire dupliquée).\n   - b) **Refusée** : la formation 'BIO' n'existe pas → **intégrité référentielle**.\n   - c) **Refusée** : 'vingt' n'est pas un entier → **intégrité de domaine** (si la colonne est déclarée `INTEGER` avec un `CHECK`, ou dans un SGBD au typage strict ; SQLite seul est permissif sur les types).\n   - d) **Refusée** : Lina est encore inscrite en INFO ; la supprimer laisserait une clé étrangère orpheline → **intégrité référentielle**.\n   - e) **Refusée** : clé primaire nulle → **intégrité d'entité**.\n   - f) **Acceptée** : nouvelle clé, aucune référence cassée. Après f), l'opération b) deviendrait possible.\n\nÀ retenir : dans SQLite, b) et d) ne sont refusées que si `PRAGMA foreign_keys = ON;` a été exécuté."
+        },
+        {
+          "titre": "ACID en situation",
+          "niveau": 1,
+          "enonce": "Pour chaque situation, indique la propriété ACID en jeu.\n\n1. Un virement débite le compte A, puis le serveur plante avant de créditer le compte B. Au redémarrage, le compte A n'a pas été débité.\n2. Deux guichetiers modifient en même temps le solde du même compte ; chacun voit un état cohérent et aucune mise à jour n'est perdue.\n3. Une transaction validée à 14 h 02 est toujours présente après la coupure de courant de 14 h 03.\n4. Une transaction qui laisserait un compte avec un solde négatif interdit par une contrainte `CHECK (solde >= 0)` est annulée.",
+          "correction": "1. **Atomicité** : tout ou rien ; la transaction interrompue est annulée entièrement (`ROLLBACK`).\n2. **Isolation** : les transactions simultanées ne se mélangent pas.\n3. **Durabilité** : une transaction validée (`COMMIT`) survit aux pannes.\n4. **Cohérence** : une transaction fait passer la base d'un état valide à un état valide ; si une contrainte d'intégrité serait violée, elle est refusée."
+        },
+        {
+          "titre": "Choisir les types et la clé d'une table",
+          "niveau": 2,
+          "enonce": "Une salle de sport veut une table `adherent` avec : le numéro d'adhérent, le nom, la date de naissance, le code postal, le numéro de téléphone, le fait d'avoir un abonnement premium (oui/non), le poids en kg (ex. 72,5) et la photo.\n\n1. Propose un type SQLite pour chaque colonne et justifie les cas délicats.\n2. Quelle colonne choisis-tu comme clé primaire ? Pourquoi pas le nom ?\n3. Écris le `CREATE TABLE` avec les contraintes utiles.",
+          "correction": "1. Types :\n\n| Colonne | Type | Justification |\n|---|---|---|\n| num_adherent | `INTEGER` | identifiant numérique |\n| nom | `TEXT` | |\n| date_naissance | `TEXT` | pas de type date : format ISO `'AAAA-MM-JJ'`, qui se trie bien |\n| code_postal | `TEXT` | garder le zéro initial (`01190`), pas de calcul |\n| telephone | `TEXT` | zéro initial, espaces, `+33` : ce n'est pas un nombre |\n| premium | `INTEGER` | pas de booléen : 0 ou 1 |\n| poids | `REAL` | nombre à virgule |\n| photo | `TEXT` | le **chemin** du fichier, pour garder la base légère (un `BLOB` est possible mais alourdit la base) |\n\n2. Clé primaire : **num_adherent**. Le nom n'est pas unique (deux « Martin ») et peut changer (mariage) : une clé doit être unique, non nulle et stable.\n\n3. Requête :\n\n```sql\nCREATE TABLE adherent (\n  num_adherent   INTEGER PRIMARY KEY AUTOINCREMENT,\n  nom            TEXT NOT NULL,\n  date_naissance TEXT,\n  code_postal    TEXT CHECK (LENGTH(code_postal) = 5),\n  telephone      TEXT,\n  premium        INTEGER NOT NULL DEFAULT 0 CHECK (premium IN (0, 1)),\n  poids          REAL CHECK (poids > 0),\n  photo          TEXT\n);\n```"
+        },
+        {
+          "titre": "Qualité de l'information",
+          "niveau": 1,
+          "enonce": "Associe chaque situation au critère de qualité de l'information qui n'est **pas** respecté (pertinence, disponibilité, confidentialité, efficience, intégrité, conformité).\n\n1. Le site de la médiathèque est inaccessible tout le week-end à cause d'une panne de serveur.\n2. Une entreprise conserve les CV de candidats refusés depuis 15 ans, sans leur accord.\n3. Le fichier clients contient des adresses qui n'ont pas été mises à jour depuis 10 ans et la couleur préférée de chaque client.\n4. Le total d'une facture stockée ne correspond plus à la somme de ses lignes.\n5. Les mots de passe des utilisateurs sont lisibles par tous les développeurs.\n6. Une PME paie un cluster de 40 serveurs pour une base de 2 000 lignes.",
+          "correction": "1. **Disponibilité** : l'accès doit être garanti, avec tolérance aux pannes.\n2. **Conformité** : le RGPD impose une finalité et une durée de conservation limitée.\n3. **Pertinence** : données pas à jour et inutiles au besoin.\n4. **Intégrité** : donnée altérée, incohérente (c'est aussi pourquoi on ne stocke pas un total calculable).\n5. **Confidentialité** : accès réservé aux personnes autorisées (et un mot de passe se stocke haché).\n6. **Efficience** : mauvais rapport performances / ressources / coûts."
+        }
+      ]
+    },
+    {
+      "id": "sql-select",
+      "titre": "SQL : interroger une table",
+      "resume": "SELECT, WHERE et ses opérateurs, NULL, tri et limite, fonctions, agrégats, GROUP BY et HAVING, sur la base france.db.",
+      "seances": "Octobre 2026 (cours du 19 octobre)",
+      "fiche": "02-sql-interroger-une-table.md",
+      "ressources": [
+        "ressources/7b/cours-bdd-sql.pdf",
+        "ressources/7b/france.db"
+      ],
+      "flashcards": [
+        {
+          "q": "Ordre d'écriture des clauses d'un SELECT ?",
+          "r": "`SELECT` → `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `ORDER BY` → `LIMIT`."
+        },
+        {
+          "q": "Ordre logique d'évaluation des clauses ?",
+          "r": "`FROM` (et jointures) → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT`."
+        },
+        {
+          "q": "Pourquoi peut-on utiliser un alias de colonne dans `ORDER BY` ?",
+          "r": "Parce que `ORDER BY` est évalué **après** le `SELECT`, où l'alias est défini."
+        },
+        {
+          "q": "Que fait `SELECT DISTINCT a, b` ?",
+          "r": "Il supprime les **lignes** en double, c'est-à-dire les couples (a, b) identiques."
+        },
+        {
+          "q": "`BETWEEN 100 AND 200` inclut-il 100 et 200 ?",
+          "r": "**Oui**, les deux bornes sont incluses."
+        },
+        {
+          "q": "Que signifient `%` et `_` dans un `LIKE` ?",
+          "r": "`%` : n'importe quelle suite de caractères (même vide) ; `_` : **exactement un** caractère."
+        },
+        {
+          "q": "`LIKE` est-il sensible à la casse dans SQLite ?",
+          "r": "Non pour les lettres sans accent : `'tours'` trouve `TOURS`."
+        },
+        {
+          "q": "Comment tester une valeur manquante ?",
+          "r": "`colonne IS NULL` (ou `IS NOT NULL`), **jamais** `= NULL`."
+        },
+        {
+          "q": "Que renvoie `WHERE ville_zmax = NULL` ?",
+          "r": "**Aucune ligne** : toute comparaison avec NULL donne « inconnu », jamais vrai."
+        },
+        {
+          "q": "Qui est prioritaire entre `AND` et `OR` ?",
+          "r": "`AND`. Mettre des parenthèses autour des `OR`, ou utiliser `IN`."
+        },
+        {
+          "q": "À quoi sert `LIMIT n OFFSET k` ?",
+          "r": "Garder `n` lignes après avoir sauté les `k` premières (pagination)."
+        },
+        {
+          "q": "Que vaut `7 / 2` dans SQLite ? Comment obtenir 3,5 ?",
+          "r": "`3` (division entière). Écrire `1.0 * 7 / 2` pour obtenir `3.5`."
+        },
+        {
+          "q": "Que fait `SUBSTR('SAINT-MALO', 7)` ?",
+          "r": "Renvoie `MALO` : le texte à partir du 7e caractère (on compte à partir de 1)."
+        },
+        {
+          "q": "Différence entre `COUNT(*)`, `COUNT(col)` et `COUNT(DISTINCT col)` ?",
+          "r": "`COUNT(*)` : toutes les lignes ; `COUNT(col)` : les lignes où col n'est pas NULL ; `COUNT(DISTINCT col)` : les valeurs différentes non nulles."
+        },
+        {
+          "q": "Les agrégats tiennent-ils compte des NULL ?",
+          "r": "Non, ils les **ignorent** (sauf `COUNT(*)`)."
+        },
+        {
+          "q": "Les 5 fonctions d'agrégat de base ?",
+          "r": "`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`."
+        },
+        {
+          "q": "Règle des colonnes avec `GROUP BY` ?",
+          "r": "Toute colonne du `SELECT` qui n'est **pas dans un agrégat** doit figurer dans le `GROUP BY`."
+        },
+        {
+          "q": "`WHERE` ou `HAVING` pour « départements de plus de 2 millions d'habitants » ?",
+          "r": "`HAVING SUM(population) > 2000000` : la condition porte sur un **agrégat**, donc après le regroupement."
+        },
+        {
+          "q": "Différence entre `WHERE` et `HAVING` ?",
+          "r": "`WHERE` filtre les **lignes** avant le regroupement (pas d'agrégat) ; `HAVING` filtre les **groupes** après (agrégats autorisés)."
+        },
+        {
+          "q": "Que fait `ROUND(AVG(x), 2)` ?",
+          "r": "Calcule la moyenne de x puis l'arrondit à **2 décimales**."
+        },
+        {
+          "q": "Comment départager des ex æquo avant un `LIMIT` ?",
+          "r": "Ajouter un second critère de tri : `ORDER BY ville_zmax DESC, ville_nom ASC`."
+        },
+        {
+          "q": "Comment concaténer deux textes dans SQLite ?",
+          "r": "Avec `||` : `ville_nom || ' (' || ville_departement || ')'`."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Dans quel ordre le SGBD évalue-t-il logiquement ces clauses ?",
+          "choix": [
+            "SELECT, FROM, WHERE, GROUP BY",
+            "FROM, WHERE, GROUP BY, SELECT",
+            "FROM, SELECT, WHERE, GROUP BY",
+            "WHERE, FROM, GROUP BY, SELECT"
+          ],
+          "bonne": 1,
+          "explication": "On part de la table (`FROM`), on filtre les lignes (`WHERE`), on regroupe (`GROUP BY`), puis on calcule l'affichage (`SELECT`). L'ordre d'**écriture** commence par SELECT, mais ce n'est pas l'ordre d'**évaluation**."
+        },
+        {
+          "q": "Que renvoie `SELECT ville_nom FROM villes_france_free WHERE ville_zmax = NULL;` ?",
+          "choix": [
+            "Les 131 communes sans altitude",
+            "Aucune ligne",
+            "Une erreur de syntaxe",
+            "Toutes les communes"
+          ],
+          "bonne": 1,
+          "explication": "`= NULL` n'est jamais vrai (le résultat est « inconnu »), donc **aucune ligne**, sans erreur. Pour obtenir les 131 communes, il faut `IS NULL`."
+        },
+        {
+          "q": "Quelle condition sélectionne les communes dont le nom commence par `SAINT-` (avec le tiret) ?",
+          "choix": [
+            "`ville_nom = 'SAINT-%'`",
+            "`ville_nom LIKE 'SAINT-%'`",
+            "`ville_nom LIKE '%SAINT-'`",
+            "`ville_nom LIKE 'SAINT-_'`"
+          ],
+          "bonne": 1,
+          "explication": "`LIKE 'SAINT-%'` : SAINT- puis n'importe quelle suite. Avec `=`, le `%` est un caractère ordinaire ; `'%SAINT-'` cherche les noms qui **finissent** par SAINT- ; `'SAINT-_'` exige exactement un caractère après le tiret."
+        },
+        {
+          "q": "Que renvoie `SELECT COUNT(*), COUNT(ville_zmax) FROM villes_france_free;` ?",
+          "choix": [
+            "36699 | 36699",
+            "36699 | 36568",
+            "36568 | 36568",
+            "36699 | 131"
+          ],
+          "bonne": 1,
+          "explication": "`COUNT(*)` compte toutes les lignes (36 699) ; `COUNT(ville_zmax)` ignore les 131 valeurs NULL (36 568)."
+        },
+        {
+          "q": "Pourquoi cette requête échoue-t-elle ? `SELECT ville_departement, COUNT(*) FROM villes_france_free WHERE COUNT(*) > 500 GROUP BY ville_departement;`",
+          "choix": [
+            "Il manque un ORDER BY",
+            "Un agrégat ne peut pas être utilisé dans WHERE : il faut HAVING",
+            "COUNT(*) doit s'écrire COUNT(ville_id)",
+            "ville_departement doit être dans un agrégat"
+          ],
+          "bonne": 1,
+          "explication": "`WHERE` est évalué **avant** le regroupement, quand `COUNT(*)` n'existe pas encore. La correction : `GROUP BY ville_departement HAVING COUNT(*) > 500`. ORDER BY est facultatif ; COUNT(*) est correct ; ville_departement est déjà dans le GROUP BY."
+        },
+        {
+          "q": "`WHERE ville_departement = '37' OR ville_departement = '49' AND ville_population_2010 > 10000` renvoie…",
+          "choix": [
+            "les communes du 37 et du 49 de plus de 10 000 habitants",
+            "toutes les communes du 37, plus celles du 49 de plus de 10 000 habitants",
+            "aucune ligne",
+            "une erreur de priorité"
+          ],
+          "bonne": 1,
+          "explication": "`AND` est prioritaire : la condition se lit `37 OR (49 AND > 10000)`. Pour le sens voulu : `WHERE ville_departement IN ('37', '49') AND ville_population_2010 > 10000`."
+        },
+        {
+          "q": "Que vaut `SELECT 7 / 2;` dans SQLite ?",
+          "choix": [
+            "3",
+            "3.5",
+            "4",
+            "Une erreur"
+          ],
+          "bonne": 0,
+          "explication": "Deux entiers donnent une **division entière** tronquée : 3. Pour 3.5, on écrit `1.0 * 7 / 2` ou `7.0 / 2`."
+        },
+        {
+          "q": "Combien de lignes renvoie `SELECT ville_departement, COUNT(*) FROM villes_france_free GROUP BY ville_departement;` ?",
+          "choix": [
+            "1",
+            "101",
+            "36 699",
+            "Impossible à dire sans exécuter"
+          ],
+          "bonne": 1,
+          "explication": "Une ligne **par groupe**, donc une par valeur distincte de `ville_departement` : **101** (tous les départements ont des communes)."
+        },
+        {
+          "q": "Quelle requête affiche les 3 communes les plus peuplées en 2010 ?",
+          "choix": [
+            "`SELECT ville_nom FROM villes_france_free ORDER BY ville_population_2010 LIMIT 3;`",
+            "`SELECT ville_nom FROM villes_france_free ORDER BY ville_population_2010 DESC LIMIT 3;`",
+            "`SELECT ville_nom FROM villes_france_free WHERE MAX(ville_population_2010) LIMIT 3;`",
+            "`SELECT TOP 3 ville_nom FROM villes_france_free;`"
+          ],
+          "bonne": 1,
+          "explication": "Il faut trier en **décroissant** (`DESC`) puis couper. Sans DESC, on obtient les moins peuplées ; MAX est interdit dans WHERE ; `TOP` est la syntaxe de SQL Server, pas de SQLite."
+        },
+        {
+          "q": "Que renvoie `SELECT SUBSTR('SAINT-JEAN-SAINT-GERMAIN', 7), REPLACE('SAINT-JEAN-SAINT-GERMAIN', 'SAINT-', '');` ?",
+          "choix": [
+            "JEAN-SAINT-GERMAIN | JEAN-GERMAIN",
+            "JEAN-GERMAIN | JEAN-GERMAIN",
+            "JEAN-SAINT-GERMAIN | JEAN-SAINT-GERMAIN",
+            "-JEAN-SAINT-GERMAIN | JEAN-GERMAIN"
+          ],
+          "bonne": 0,
+          "explication": "`SUBSTR(x, 7)` coupe les **6 premiers** caractères seulement ; `REPLACE` remplace **toutes** les occurrences de `SAINT-`. Pour enlever un préfixe, SUBSTR est plus sûr."
+        },
+        {
+          "q": "Vrai ou faux : `AVG(ville_zmax)` divise la somme des altitudes par 36 699.",
+          "choix": [
+            "Vrai",
+            "Faux"
+          ],
+          "bonne": 1,
+          "explication": "**Faux** : AVG ignore les NULL, il divise par le nombre de valeurs **renseignées** (36 568)."
+        },
+        {
+          "q": "Dans `SELECT ville_departement, ville_nom, COUNT(*) FROM villes_france_free GROUP BY ville_departement;`, quel est le problème ?",
+          "choix": [
+            "Aucun",
+            "`ville_nom` n'est ni agrégé ni dans le GROUP BY",
+            "COUNT(*) est interdit avec GROUP BY",
+            "Il faut un HAVING"
+          ],
+          "bonne": 1,
+          "explication": "Chaque groupe (département) contient des centaines de noms : lequel afficher ? La règle impose de mettre `ville_nom` dans le GROUP BY ou dans un agrégat. SQLite affiche une valeur arbitraire au lieu d'une erreur, ce qui est trompeur."
+        },
+        {
+          "q": "Que fait `SELECT DISTINCT ville_departement FROM villes_france_free WHERE ville_zmax IS NULL;` ?",
+          "choix": [
+            "Liste les 131 communes sans altitude",
+            "Liste les 5 codes de départements ayant des communes sans altitude (971 à 976)",
+            "Compte les communes sans altitude",
+            "Renvoie une erreur car DISTINCT est incompatible avec WHERE"
+          ],
+          "bonne": 1,
+          "explication": "Le WHERE garde les 131 communes sans altitude, puis DISTINCT ne garde qu'une fois chaque code : **971, 972, 973, 974, 976**."
+        }
+      ],
+      "exercices": [
+        {
+          "type": "sql",
+          "titre": "Population de Tours",
+          "niveau": 1,
+          "enonce": "Afficher le nom réel (`ville_nom_reel`) et la population 2010 (`ville_population_2010`) de la commune dont `ville_nom` vaut exactement `'TOURS'`.\n\n*Résultat attendu : 1 ligne, 2 colonnes.*",
+          "correction": "SELECT ville_nom_reel, ville_population_2010\nFROM villes_france_free\nWHERE ville_nom = 'TOURS';"
+        },
+        {
+          "type": "sql",
+          "titre": "Les 10 communes les plus peuplées",
+          "niveau": 1,
+          "enonce": "Afficher le nom (`ville_nom`) et la population 2012 (`ville_population_2012`) des **10 communes les plus peuplées en 2012**, de la plus peuplée à la moins peuplée.\n\n*Résultat attendu : 10 lignes (de Paris à Lille).*",
+          "correction": "SELECT ville_nom, ville_population_2012\nFROM villes_france_free\nORDER BY ville_population_2012 DESC\nLIMIT 10;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les départements d'outre-mer",
+          "niveau": 1,
+          "enonce": "Dans la table `departement`, afficher le code et le nom (`departement_code`, `departement_nom`) des départements dont le code **commence par 97**.\n\n*Résultat attendu : 5 lignes.*",
+          "correction": "SELECT departement_code, departement_nom\nFROM departement\nWHERE departement_code LIKE '97%';"
+        },
+        {
+          "type": "sql",
+          "titre": "Les communes sans altitude",
+          "niveau": 1,
+          "enonce": "Afficher le code du département (`ville_departement`) et le nom (`ville_nom`) des communes dont l'altitude maximale (`ville_zmax`) **n'est pas renseignée**.\n\n*Résultat attendu : 131 lignes. Observe les départements : que remarques-tu ?*",
+          "correction": "SELECT ville_departement, ville_nom\nFROM villes_france_free\nWHERE ville_zmax IS NULL;"
+        },
+        {
+          "type": "sql",
+          "titre": "Entre 100 000 et 200 000 habitants",
+          "niveau": 1,
+          "enonce": "Afficher le nom (`ville_nom`) et la population 2012 (`ville_population_2012`) des communes qui ont **entre 100 000 et 200 000 habitants en 2012, bornes incluses**.\n\n*Résultat attendu : 30 lignes.*",
+          "correction": "SELECT ville_nom, ville_population_2012\nFROM villes_france_free\nWHERE ville_population_2012 BETWEEN 100000 AND 200000;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les grandes communes d'Indre-et-Loire",
+          "niveau": 1,
+          "enonce": "Afficher le nom réel (`ville_nom_reel`) et la population 2010 (`ville_population_2010`) des communes du département `'37'` (Indre-et-Loire) ayant **strictement plus de 10 000 habitants en 2010**, de la plus peuplée à la moins peuplée.\n\n*Résultat attendu : 10 lignes, de Tours à La Riche.*",
+          "correction": "SELECT ville_nom_reel, ville_population_2010\nFROM villes_france_free\nWHERE ville_departement = '37'\n  AND ville_population_2010 > 10000\nORDER BY ville_population_2010 DESC;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les « Saint » d'Indre-et-Loire sans leur préfixe",
+          "niveau": 2,
+          "enonce": "Pour les communes du département `'37'` dont `ville_nom` commence par `SAINT-` (avec le tiret), afficher deux colonnes : `ville_nom`, puis ce même nom **privé de ses 6 premiers caractères** (`SAINT-`).\n\nUtilise `SUBSTR` plutôt que `REPLACE` : regarde la commune `SAINT-JEAN-SAINT-GERMAIN` pour comprendre pourquoi.\n\n*Résultat attendu : 29 lignes.*",
+          "correction": "SELECT ville_nom, SUBSTR(ville_nom, 7) AS sans_saint\nFROM villes_france_free\nWHERE ville_departement = '37'\n  AND ville_nom LIKE 'SAINT-%';"
+        },
+        {
+          "type": "sql",
+          "titre": "Les noms qui contiennent « LOUP »",
+          "niveau": 2,
+          "enonce": "Afficher, **sans doublons**, les noms de communes (`ville_nom`) qui contiennent `LOUP` n'importe où dans le nom.\n\n*Résultat attendu : 65 lignes (une seule colonne).*",
+          "correction": "SELECT DISTINCT ville_nom\nFROM villes_france_free\nWHERE ville_nom LIKE '%LOUP%';"
+        },
+        {
+          "type": "sql",
+          "titre": "Combien de « SAINT- » ?",
+          "niveau": 2,
+          "enonce": "Afficher **le nombre** de communes dont `ville_nom` commence par `SAINT-` (avec le tiret, donc sans compter les `SAINTE-…`).\n\n*Résultat attendu : 1 ligne, 1 colonne.*",
+          "correction": "SELECT COUNT(*) AS nb_communes\nFROM villes_france_free\nWHERE ville_nom LIKE 'SAINT-%';"
+        },
+        {
+          "type": "sql",
+          "titre": "Statistiques nationales 2010",
+          "niveau": 2,
+          "enonce": "Afficher en une seule ligne, dans cet ordre : le **nombre de communes**, la **population totale 2010**, la **population maximale 2010** et la **population moyenne 2010 arrondie à 2 décimales** (avec `ROUND(..., 2)`).\n\n*Résultat attendu : 1 ligne, 4 colonnes.*",
+          "correction": "SELECT COUNT(*) AS nb_communes,\n       SUM(ville_population_2010) AS population_totale,\n       MAX(ville_population_2010) AS population_max,\n       ROUND(AVG(ville_population_2010), 2) AS population_moyenne\nFROM villes_france_free;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les communes de montagne qui grandissent",
+          "niveau": 2,
+          "enonce": "Afficher `ville_nom`, `ville_zmin`, `ville_population_1999` et `ville_population_2010` des communes dont l'altitude minimale est **d'au moins 1 000 m**, dont la population a **augmenté entre 1999 et 2010** et qui ont **au moins 1 000 habitants en 2010**.\n\n(On utilise 1999 et 2010 car `ville_population_2012` est arrondie à la centaine, ce qui fausse les comparaisons avec 2010.)\n\n*Résultat attendu : 13 lignes.*",
+          "correction": "SELECT ville_nom, ville_zmin, ville_population_1999, ville_population_2010\nFROM villes_france_free\nWHERE ville_zmin >= 1000\n  AND ville_population_2010 > ville_population_1999\n  AND ville_population_2010 >= 1000;"
+        },
+        {
+          "type": "sql",
+          "titre": "Communes sans altitude, par département",
+          "niveau": 2,
+          "enonce": "Pour chaque département ayant des communes dont `ville_zmax` n'est pas renseignée, afficher le code du département (`ville_departement`) et le **nombre** de ces communes.\n\n*Résultat attendu : 5 lignes.*",
+          "correction": "SELECT ville_departement, COUNT(*) AS nb_sans_altitude\nFROM villes_france_free\nWHERE ville_zmax IS NULL\nGROUP BY ville_departement;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les départements de plus de 1,5 million d'habitants",
+          "niveau": 2,
+          "enonce": "Afficher le code du département (`ville_departement`) et la **somme des populations 2010** de ses communes, uniquement pour les départements dont cette somme est **strictement supérieure à 1 500 000**, du plus peuplé au moins peuplé.\n\n*Résultat attendu : 6 lignes.*",
+          "correction": "SELECT ville_departement, SUM(ville_population_2010) AS population\nFROM villes_france_free\nGROUP BY ville_departement\nHAVING SUM(ville_population_2010) > 1500000\nORDER BY population DESC;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les noms de communes les plus répandus",
+          "niveau": 2,
+          "enonce": "Afficher chaque nom de commune (`ville_nom`) porté par **au moins 10 communes**, avec le nombre de communes qui le portent, des plus fréquents aux moins fréquents.\n\n*Résultat attendu : 9 lignes (SAINTE-COLOMBE en tête).*",
+          "correction": "SELECT ville_nom, COUNT(*) AS nb\nFROM villes_france_free\nGROUP BY ville_nom\nHAVING COUNT(*) >= 10\nORDER BY nb DESC;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les départements montagnards",
+          "niveau": 3,
+          "enonce": "Pour chaque département, compter les communes dont l'altitude minimale (`ville_zmin`) est **d'au moins 1 000 m**. Afficher le code du département et ce nombre, **seulement si le nombre est au moins 10**, du plus grand au plus petit.\n\n*Résultat attendu : 7 lignes (les Hautes-Alpes, 05, en tête).*",
+          "correction": "SELECT ville_departement, COUNT(*) AS nb_communes\nFROM villes_france_free\nWHERE ville_zmin >= 1000\nGROUP BY ville_departement\nHAVING COUNT(*) >= 10\nORDER BY nb_communes DESC;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les 5 départements les plus denses",
+          "niveau": 3,
+          "enonce": "Pour chaque département, calculer la **moyenne des densités de ses communes**, la densité d'une commune étant `ville_population_2012 / ville_surface` (calcul **décimal**, pas une division entière). Afficher le code du département et cette moyenne **arrondie à 2 décimales**, pour les **5 départements** où elle est la plus forte, du plus dense au moins dense. On ignore les communes de superficie nulle.\n\n*Résultat attendu : 5 lignes (Paris, 75, en tête).*",
+          "correction": "SELECT ville_departement,\n       ROUND(AVG(1.0 * ville_population_2012 / ville_surface), 2) AS densite_moyenne\nFROM villes_france_free\nWHERE ville_surface > 0\nGROUP BY ville_departement\nORDER BY densite_moyenne DESC\nLIMIT 5;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les communes qui ont plus que doublé",
+          "niveau": 3,
+          "enonce": "Afficher `ville_nom`, `ville_population_1999` et `ville_population_2010` des communes qui ont **au moins 5 000 habitants en 2010** et dont la population 2010 est **strictement supérieure au double** de celle de 1999.\n\n*Résultat attendu : 7 lignes.*",
+          "correction": "SELECT ville_nom, ville_population_1999, ville_population_2010\nFROM villes_france_free\nWHERE ville_population_2010 >= 5000\n  AND ville_population_2010 > 2 * ville_population_1999;"
+        }
+      ]
+    },
+    {
+      "id": "sql-jointures-ldd",
+      "titre": "SQL : jointures, sous-requêtes, LDD et LMD",
+      "resume": "Assembler plusieurs tables (INNER et LEFT JOIN), imbriquer des requêtes, créer des tables avec leurs contraintes et manipuler les données (INSERT, UPDATE, DELETE).",
+      "seances": "Octobre 2026 (cours du 19 octobre)",
+      "fiche": "03-sql-jointures-sous-requetes-ldd.md",
+      "ressources": [
+        "ressources/7b/cours-bdd-sql.pdf",
+        "ressources/7b/france.db"
+      ],
+      "flashcards": [
+        {
+          "q": "Qu'est-ce qu'une jointure ?",
+          "r": "Une opération qui **assemble deux tables** en associant les lignes ayant la même valeur dans une colonne commune (clé étrangère = clé primaire)."
+        },
+        {
+          "q": "Syntaxe de la jointure villes ↔ départements ?",
+          "r": "`FROM villes_france_free v JOIN departement d ON v.ville_departement = d.departement_code`"
+        },
+        {
+          "q": "Différence entre `INNER JOIN` et `LEFT JOIN` ?",
+          "r": "INNER : seulement les lignes **appariées** dans les deux tables. LEFT : **toutes** les lignes de gauche, avec NULL à droite quand il n'y a pas de correspondance."
+        },
+        {
+          "q": "Qu'est-ce qu'une jointure cosmétique ?",
+          "r": "Une jointure qui ne sert **qu'à afficher** un libellé (le nom du département) ; inutile pour compter ou additionner, le code suffit."
+        },
+        {
+          "q": "Que se passe-t-il si on oublie la condition de jointure ?",
+          "r": "**Produit cartésien** : chaque ligne de A avec chaque ligne de B (36 699 × 101 lignes)."
+        },
+        {
+          "q": "Pourquoi préfixer les colonnes (`v.`, `d.`) dans une jointure ?",
+          "r": "Pour éviter l'erreur « ambiguous column name » quand deux tables ont une colonne de même nom, et pour la lisibilité."
+        },
+        {
+          "q": "Méthode du cours pour écrire une requête avec jointure ?",
+          "r": "1. repérer les tables utiles ; 2. `FROM` la table principale + `JOIN` ; 3. **tester la jointure seule** ; 4. raisonner sur la grande table obtenue."
+        },
+        {
+          "q": "Avec un `LEFT JOIN`, où mettre une condition sur la table de droite pour garder les lignes sans correspondance ?",
+          "r": "Dans le **`ON`**, pas dans le `WHERE` (le WHERE éliminerait les lignes à NULL)."
+        },
+        {
+          "q": "Qu'est-ce qu'une sous-requête ?",
+          "r": "Un `SELECT` **entre parenthèses** utilisé dans une autre requête ; son résultat sert à la requête principale."
+        },
+        {
+          "q": "Pourquoi ne peut-on pas écrire `WHERE ville_surface > AVG(ville_surface)` ?",
+          "r": "Un agrégat est interdit dans `WHERE` : il faut une **sous-requête** `(SELECT AVG(ville_surface) FROM villes_france_free)`."
+        },
+        {
+          "q": "Qu'est-ce qu'une sous-requête corrélée ?",
+          "r": "Une sous-requête qui **utilise une colonne de la requête principale** ; elle est recalculée pour **chaque ligne** (ex. le maximum de chaque département)."
+        },
+        {
+          "q": "Piège de `NOT IN` ?",
+          "r": "Si la sous-requête renvoie un **NULL**, `NOT IN` n'est jamais vrai et la requête ne renvoie rien. Filtrer les NULL ou utiliser `NOT EXISTS`."
+        },
+        {
+          "q": "LDD, LMD, LID, LCD ?",
+          "r": "LDD : `CREATE`, `ALTER`, `DROP` ; LMD : `INSERT`, `UPDATE`, `DELETE` ; LID : `SELECT` ; LCD : `GRANT`, `REVOKE`."
+        },
+        {
+          "q": "Que signifie CRUD ?",
+          "r": "**C**reate (`INSERT`), **R**ead (`SELECT`), **U**pdate (`UPDATE`), **D**elete (`DELETE`)."
+        },
+        {
+          "q": "Les 6 contraintes de colonne/table utiles en SQL ?",
+          "r": "`PRIMARY KEY`, `NOT NULL`, `UNIQUE`, `DEFAULT`, `CHECK (condition)`, `FOREIGN KEY ... REFERENCES ...`."
+        },
+        {
+          "q": "Comment déclarer une clé primaire composée ?",
+          "r": "En fin de table : `PRIMARY KEY (id_joueur, id_partie)`."
+        },
+        {
+          "q": "Syntaxe d'une clé étrangère ?",
+          "r": "`FOREIGN KEY (client_id) REFERENCES clients(id)`"
+        },
+        {
+          "q": "Que faut-il exécuter pour que SQLite vérifie les clés étrangères ?",
+          "r": "`PRAGMA foreign_keys = ON;` (à chaque connexion)."
+        },
+        {
+          "q": "Peut-on ajouter une clé étrangère sur une colonne existante dans SQLite ?",
+          "r": "**Non** : il faut recréer la table. On peut seulement ajouter une **nouvelle** colonne avec `REFERENCES` (valeur par défaut NULL)."
+        },
+        {
+          "q": "Danger d'un `UPDATE` ou `DELETE` sans `WHERE` ?",
+          "r": "Il modifie ou supprime **toutes les lignes** de la table."
+        },
+        {
+          "q": "Comment écrire `point d'eau` dans une chaîne SQL ?",
+          "r": "En **doublant l'apostrophe** : `'point d''eau'`."
+        },
+        {
+          "q": "Syntaxe d'insertion de plusieurs lignes ?",
+          "r": "`INSERT INTO clients (nom, age) VALUES ('Bob', 30), ('Claire', 25);`"
+        },
+        {
+          "q": "Pourquoi ne pas stocker le parc dans `observations` (cas biodiversité) ?",
+          "r": "On le retrouve **via la zone** : le stocker deux fois serait une **redondance** et un risque d'incohérence."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Combien de lignes renvoie `SELECT * FROM villes_france_free v JOIN departement d ON v.ville_departement = d.departement_code;` ?",
+          "choix": [
+            "101",
+            "36 699",
+            "36 699 × 101",
+            "36 800"
+          ],
+          "bonne": 1,
+          "explication": "Chaque commune a exactement un département : la jointure garde **une ligne par commune** (36 699), enrichie des colonnes du département. 36 699 × 101 serait le produit cartésien, sans condition ON."
+        },
+        {
+          "q": "On veut, pour **chaque** département, le nombre de communes de plus de 100 000 habitants, **y compris ceux qui en ont 0**. Quelle combinaison est correcte ?",
+          "choix": [
+            "INNER JOIN + condition de population dans le WHERE + COUNT(*)",
+            "LEFT JOIN depuis departement + condition de population dans le ON + COUNT(v.ville_id)",
+            "LEFT JOIN depuis departement + condition de population dans le WHERE + COUNT(*)",
+            "Une jointure est impossible ici"
+          ],
+          "bonne": 1,
+          "explication": "Le **LEFT JOIN** garde tous les départements ; la condition dans le **ON** évite d'éliminer les lignes NULL ; **COUNT(v.ville_id)** compte 0 pour un département sans correspondance (COUNT(*) compterait 1)."
+        },
+        {
+          "q": "Pour afficher la population totale **par code** de département, la jointure avec `departement` est…",
+          "choix": [
+            "obligatoire",
+            "inutile : le code est déjà dans villes_france_free (elle serait cosmétique)",
+            "impossible",
+            "à remplacer par un LEFT JOIN"
+          ],
+          "bonne": 1,
+          "explication": "C'est une **jointure cosmétique** : elle ne servirait qu'à afficher le nom. Pour calculer par code, `GROUP BY ville_departement` suffit."
+        },
+        {
+          "q": "Que renvoie `SELECT ville_nom FROM villes_france_free WHERE ville_zmax = (SELECT MAX(ville_zmax) FROM villes_france_free);` ?",
+          "choix": [
+            "Uniquement CHAMONIX-MONT-BLANC",
+            "CHAMONIX-MONT-BLANC et SAINT-GERVAIS-LES-BAINS",
+            "Une erreur : une sous-requête doit être dans le FROM",
+            "Les 131 communes sans altitude"
+          ],
+          "bonne": 1,
+          "explication": "Le maximum est 4 807 m, partagé par **deux** communes : la sous-requête renvoie toutes les ex æquo, contrairement à `ORDER BY ... LIMIT 1`."
+        },
+        {
+          "q": "Qu'est-ce qui caractérise une sous-requête **corrélée** ?",
+          "choix": [
+            "Elle est placée dans le FROM",
+            "Elle fait référence à une colonne de la requête principale et est recalculée pour chaque ligne",
+            "Elle renvoie toujours une seule valeur",
+            "Elle utilise obligatoirement EXISTS"
+          ],
+          "bonne": 1,
+          "explication": "Une sous-requête corrélée **dépend de la ligne en cours** (`WHERE v2.ville_departement = v.ville_departement`). Une sous-requête dans le FROM est une table dérivée ; une scalaire renvoie une valeur sans être forcément corrélée."
+        },
+        {
+          "q": "La sous-requête de `WHERE code NOT IN (SELECT dep FROM t)` renvoie `('01', NULL, '02')`. Que renvoie la requête ?",
+          "choix": [
+            "Toutes les lignes sauf 01 et 02",
+            "Aucune ligne",
+            "Toutes les lignes",
+            "Une erreur"
+          ],
+          "bonne": 1,
+          "explication": "`x NOT IN (..., NULL, ...)` équivaut à `x <> '01' AND x <> NULL AND ...` ; la comparaison à NULL donne « inconnu », donc jamais vrai : **aucune ligne**."
+        },
+        {
+          "q": "Quelle commande appartient au **LDD** ?",
+          "choix": [
+            "INSERT",
+            "UPDATE",
+            "ALTER TABLE",
+            "SELECT"
+          ],
+          "bonne": 2,
+          "explication": "Le LDD définit la structure : `CREATE`, `ALTER`, `DROP`. INSERT et UPDATE relèvent du LMD, SELECT de l'interrogation."
+        },
+        {
+          "q": "Que fait `DELETE FROM clients;` ?",
+          "choix": [
+            "Supprime la table clients",
+            "Supprime toutes les lignes de clients, la table reste",
+            "Ne fait rien sans WHERE",
+            "Renvoie une erreur"
+          ],
+          "bonne": 1,
+          "explication": "Sans WHERE, **toutes les lignes** sont supprimées, mais la structure reste. Pour supprimer la table elle-même : `DROP TABLE clients;`."
+        },
+        {
+          "q": "Dans SQLite, sans `PRAGMA foreign_keys = ON;`, que donne l'insertion d'une commande pour un client inexistant ?",
+          "choix": [
+            "Une erreur de clé étrangère",
+            "L'insertion est acceptée",
+            "Le client est créé automatiquement",
+            "La commande est insérée avec client_id à NULL"
+          ],
+          "bonne": 1,
+          "explication": "Par défaut, SQLite **n'applique pas** les clés étrangères : la ligne est acceptée et la base devient incohérente. C'est le piège n° 5 de la synthèse."
+        },
+        {
+          "q": "Quelle déclaration crée une clé primaire **composée** ?",
+          "choix": [
+            "`id_joueur INTEGER PRIMARY KEY, id_partie INTEGER PRIMARY KEY`",
+            "`PRIMARY KEY (id_joueur, id_partie)`",
+            "`UNIQUE (id_joueur), UNIQUE (id_partie)`",
+            "`FOREIGN KEY (id_joueur, id_partie)`"
+          ],
+          "bonne": 1,
+          "explication": "La clé composée se déclare **en fin de table** avec les deux colonnes. Deux `PRIMARY KEY` séparés provoquent une erreur ; deux `UNIQUE` séparés imposent l'unicité de chaque colonne seule, ce qui est trop fort."
+        },
+        {
+          "q": "Quelle insertion est correcte ?",
+          "choix": [
+            "`INSERT INTO zones (nom) VALUES ('point d'eau');`",
+            "`INSERT INTO zones (nom) VALUES ('point d''eau');`",
+            "`INSERT INTO zones (nom) VALUES (\"point d'eau\")` est la seule norme SQL",
+            "`INSERT zones VALUES 'point d''eau';`"
+          ],
+          "bonne": 1,
+          "explication": "En SQL, les chaînes sont entre apostrophes simples et l'apostrophe interne se **double**. Dans la première, la chaîne se termine après `d`. Les guillemets doubles désignent en principe des identifiants, pas des chaînes."
+        },
+        {
+          "q": "Pourquoi multiplier par `1.0` dans `AVG(1.0 * ville_population_2012 / ville_surface)` ?",
+          "choix": [
+            "Pour arrondir",
+            "Pour forcer un calcul décimal au cas où les deux opérandes seraient entiers",
+            "Pour éviter les NULL",
+            "C'est obligatoire dans AVG"
+          ],
+          "bonne": 1,
+          "explication": "Une division entre entiers est tronquée dans SQLite. Ici `ville_surface` est déjà un REAL, mais le réflexe `1.0 *` protège le calcul dans tous les cas (exemple : densité = population / nombre de communes)."
+        }
+      ],
+      "exercices": [
+        {
+          "type": "sql",
+          "titre": "Les 10 plus peuplées, avec leur département",
+          "niveau": 1,
+          "enonce": "Afficher le nom de la commune (`ville_nom`), sa population 2012 et le **nom de son département** (`departement_nom`) pour les **10 communes les plus peuplées en 2012**.\n\n*Résultat attendu : 10 lignes, 3 colonnes (PARIS | 2211000 | Paris en tête).*",
+          "correction": "SELECT v.ville_nom, v.ville_population_2012, d.departement_nom\nFROM villes_france_free v\nINNER JOIN departement d\n  ON v.ville_departement = d.departement_code\nORDER BY v.ville_population_2012 DESC\nLIMIT 10;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les communes corses de plus de 5 000 habitants",
+          "niveau": 1,
+          "enonce": "Afficher le nom réel de la commune (`ville_nom_reel`), sa population 2010 et le nom de son département (`departement_nom`), pour les communes des départements `'2A'` et `'2B'` ayant **strictement plus de 5 000 habitants en 2010**.\n\n*Résultat attendu : 8 lignes.*",
+          "correction": "SELECT v.ville_nom_reel, v.ville_population_2010, d.departement_nom\nFROM villes_france_free v\nINNER JOIN departement d\n  ON v.ville_departement = d.departement_code\nWHERE d.departement_code IN ('2A', '2B')\n  AND v.ville_population_2010 > 5000;"
+        },
+        {
+          "type": "sql",
+          "titre": "Nombre de communes par département",
+          "niveau": 2,
+          "enonce": "Pour chaque département, afficher son code (`departement_code`), son nom (`departement_nom`) et son **nombre de communes**, du département qui en a le plus à celui qui en a le moins.\n\n*Résultat attendu : 101 lignes (Pas-de-Calais en tête avec 895 communes).*",
+          "correction": "SELECT d.departement_code, d.departement_nom, COUNT(*) AS nb_communes\nFROM villes_france_free v\nINNER JOIN departement d\n  ON v.ville_departement = d.departement_code\nGROUP BY d.departement_code, d.departement_nom\nORDER BY nb_communes DESC;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les 10 plus grands départements",
+          "niveau": 2,
+          "enonce": "La superficie d'un département est la somme des superficies (`ville_surface`) de ses communes. Afficher le **nom du département** et sa superficie **arrondie à l'entier** avec `ROUND(SUM(...))`, pour les **10 départements les plus grands**, du plus grand au plus petit.\n\n*Résultat attendu : 10 lignes. Le premier va te surprendre.*",
+          "correction": "SELECT d.departement_nom, ROUND(SUM(v.ville_surface)) AS superficie\nFROM villes_france_free v\nINNER JOIN departement d\n  ON v.ville_departement = d.departement_code\nGROUP BY d.departement_code, d.departement_nom\nORDER BY superficie DESC\nLIMIT 10;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les départements « Haute… »",
+          "niveau": 2,
+          "enonce": "Pour les départements dont le **nom** (`departement_nom`) commence par `Haute` (Haute-Garonne, Hautes-Alpes…), afficher le code, le nom et la **population totale 2010** (somme des populations des communes).\n\n*Résultat attendu : 9 lignes, 3 colonnes.*",
+          "correction": "SELECT d.departement_code, d.departement_nom,\n       SUM(v.ville_population_2010) AS population\nFROM villes_france_free v\nINNER JOIN departement d\n  ON v.ville_departement = d.departement_code\nWHERE d.departement_nom LIKE 'Haute%'\nGROUP BY d.departement_code, d.departement_nom;"
+        },
+        {
+          "type": "sql",
+          "titre": "Les départements aux nombreuses villes moyennes",
+          "niveau": 2,
+          "enonce": "Afficher le **nom du département** et le **nombre de ses communes de plus de 20 000 habitants en 2010** (strictement), uniquement pour les départements qui en comptent **au moins 5**, du plus grand nombre au plus petit.\n\n*Résultat attendu : 22 lignes (Seine-Saint-Denis en tête avec 31).*",
+          "correction": "SELECT d.departement_nom, COUNT(*) AS nb_villes\nFROM villes_france_free v\nINNER JOIN departement d\n  ON v.ville_departement = d.departement_code\nWHERE v.ville_population_2010 > 20000\nGROUP BY d.departement_code, d.departement_nom\nHAVING COUNT(*) >= 5\nORDER BY nb_villes DESC;"
+        },
+        {
+          "type": "sql",
+          "titre": "Le toit de la France",
+          "niveau": 2,
+          "enonce": "Afficher le nom (`ville_nom`) et l'altitude maximale (`ville_zmax`) de **toutes** les communes dont l'altitude maximale est **égale au maximum national**. Utilise une sous-requête (pas de `LIMIT`).\n\n*Résultat attendu : 2 lignes (ex æquo).*",
+          "correction": "SELECT ville_nom, ville_zmax\nFROM villes_france_free\nWHERE ville_zmax = (SELECT MAX(ville_zmax) FROM villes_france_free);"
+        },
+        {
+          "type": "sql",
+          "titre": "Les communes immenses",
+          "niveau": 2,
+          "enonce": "Afficher le nom (`ville_nom`) et la superficie (`ville_surface`) des communes dont la superficie est **strictement supérieure à 20 fois la superficie moyenne** de toutes les communes.\n\n*Résultat attendu : 20 lignes. Dans quel département sont la plupart ?*",
+          "correction": "SELECT ville_nom, ville_surface\nFROM villes_france_free\nWHERE ville_surface > 20 * (SELECT AVG(ville_surface) FROM villes_france_free);"
+        },
+        {
+          "type": "sql",
+          "titre": "Les départements des très grandes villes",
+          "niveau": 2,
+          "enonce": "Dans la table `departement`, afficher le code et le nom des départements qui contiennent **au moins une commune de plus de 300 000 habitants en 2012** (strictement). Utilise une sous-requête avec `IN`.\n\n*Résultat attendu : 5 lignes.*",
+          "correction": "SELECT departement_code, departement_nom\nFROM departement\nWHERE departement_code IN (SELECT ville_departement\n                           FROM villes_france_free\n                           WHERE ville_population_2012 > 300000);"
+        },
+        {
+          "type": "sql",
+          "titre": "La commune la plus peuplée de chaque département",
+          "niveau": 3,
+          "enonce": "Pour chaque département, afficher le **nom du département** (`departement_nom`), le **nom de sa commune la plus peuplée en 2010** (`ville_nom`) et sa population 2010. Utilise une sous-requête corrélée.\n\n*Résultat attendu : 101 lignes (pas d'ex æquo dans cette base). La sous-requête corrélée est recalculée pour chaque commune : compte une ou deux secondes d'exécution.*",
+          "correction": "SELECT d.departement_nom, v.ville_nom, v.ville_population_2010\nFROM villes_france_free v\nINNER JOIN departement d\n  ON v.ville_departement = d.departement_code\nWHERE v.ville_population_2010 = (SELECT MAX(v2.ville_population_2010)\n                                 FROM villes_france_free v2\n                                 WHERE v2.ville_departement = v.ville_departement);"
+        },
+        {
+          "type": "sql",
+          "titre": "Les départements sans haute montagne",
+          "niveau": 3,
+          "enonce": "Afficher le code et le nom des départements (table `departement`) **dont aucune commune n'a une altitude maximale (`ville_zmax`) supérieure ou égale à 1 000 m**. Utilise `NOT IN` et une sous-requête.\n\n*Résultat attendu : 63 lignes. Pourquoi les départements d'outre-mer en font-ils partie ?*",
+          "correction": "SELECT departement_code, departement_nom\nFROM departement\nWHERE departement_code NOT IN (SELECT ville_departement\n                               FROM villes_france_free\n                               WHERE ville_zmax >= 1000);"
+        },
+        {
+          "type": "sql",
+          "titre": "Les départements plus peuplés que la moyenne",
+          "niveau": 3,
+          "enonce": "Afficher le code du département (`ville_departement`) et sa population totale 2010, pour les départements dont la population totale 2010 est **strictement supérieure à la moyenne des populations totales des départements**.\n\nIndice : la moyenne se calcule sur une table dérivée `(SELECT SUM(...) AS total FROM ... GROUP BY ...)`.\n\n*Résultat attendu : 36 lignes.*",
+          "correction": "SELECT ville_departement, SUM(ville_population_2010) AS population\nFROM villes_france_free\nGROUP BY ville_departement\nHAVING SUM(ville_population_2010) > (SELECT AVG(total)\n                                     FROM (SELECT SUM(ville_population_2010) AS total\n                                           FROM villes_france_free\n                                           GROUP BY ville_departement));"
+        },
+        {
+          "type": "sql",
+          "titre": "Grandes villes par département, zéros compris",
+          "niveau": 3,
+          "enonce": "Pour **chacun des 101 départements**, afficher le code, le nom et le **nombre de communes de plus de 100 000 habitants en 2010** (strictement), **y compris lorsque ce nombre vaut 0**.\n\nIndice : `LEFT JOIN` depuis `departement`, condition de population dans le `ON`, et `COUNT` sur une colonne de la table des villes.\n\n*Résultat attendu : 101 lignes, dont beaucoup à 0.*",
+          "correction": "SELECT d.departement_code, d.departement_nom, COUNT(v.ville_id) AS nb_grandes_villes\nFROM departement d\nLEFT JOIN villes_france_free v\n  ON v.ville_departement = d.departement_code\n AND v.ville_population_2010 > 100000\nGROUP BY d.departement_code, d.departement_nom;"
+        },
+        {
+          "titre": "Créer la base « biodiversité »",
+          "niveau": 2,
+          "enonce": "Une application permet à des utilisateurs (pseudo unique, mail unique, mot de passe, âge) de signaler l'observation d'une espèce (nom, famille, rareté parmi « commune », « peu commune », « rare », « menacée ») dans une zone d'un parc naturel. Un parc (nom, surface en km², entité responsable) contient plusieurs zones (nom, latitude, longitude, type de zone, accessibilité) ; une zone appartient à un seul parc. Chaque observation enregistre la date et l'heure et le chemin d'une photo.\n\n1. Liste les tables, leurs clés primaires et étrangères.\n2. Écris les `CREATE TABLE` (SQLite) avec les contraintes adaptées.\n3. Pourquoi ne met-on pas l'identifiant du parc dans la table des observations ?",
+          "correction": "1. Cinq tables : `utilisateurs` (PK id), `especes` (PK id), `parcs` (PK id), `zones` (PK id, FK parc_id → parcs), `observations` (PK id, FK utilisateur_id, espece_id, zone_id).\n\n2. Script :\n\n```sql\nPRAGMA foreign_keys = ON;\n\nCREATE TABLE utilisateurs (\n  id           INTEGER PRIMARY KEY AUTOINCREMENT,\n  pseudo       TEXT NOT NULL UNIQUE,\n  mail         TEXT NOT NULL UNIQUE,\n  mot_de_passe TEXT NOT NULL,          -- un hash, jamais le mot de passe en clair\n  age          INTEGER CHECK (age >= 0)\n);\n\nCREATE TABLE especes (\n  id      INTEGER PRIMARY KEY AUTOINCREMENT,\n  nom     TEXT NOT NULL,\n  famille TEXT,\n  rarete  TEXT CHECK (rarete IN ('commune', 'peu commune', 'rare', 'menacée'))\n);\n\nCREATE TABLE parcs (\n  id                 INTEGER PRIMARY KEY AUTOINCREMENT,\n  nom                TEXT NOT NULL,\n  surface_km2        REAL,\n  entite_responsable TEXT\n);\n\nCREATE TABLE zones (\n  id            INTEGER PRIMARY KEY AUTOINCREMENT,\n  parc_id       INTEGER NOT NULL,\n  nom           TEXT,\n  latitude      REAL NOT NULL,\n  longitude     REAL NOT NULL,\n  type_zone     TEXT,\n  accessibilite TEXT,\n  FOREIGN KEY (parc_id) REFERENCES parcs(id)\n);\n\nCREATE TABLE observations (\n  id             INTEGER PRIMARY KEY AUTOINCREMENT,\n  utilisateur_id INTEGER NOT NULL,\n  espece_id      INTEGER NOT NULL,\n  zone_id        INTEGER NOT NULL,\n  date_heure     TEXT NOT NULL,        -- 'AAAA-MM-JJ HH:MM'\n  photo          TEXT NOT NULL,        -- chemin du fichier\n  FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs(id),\n  FOREIGN KEY (espece_id) REFERENCES especes(id),\n  FOREIGN KEY (zone_id) REFERENCES zones(id)\n);\n```\n\nPoints notés : `UNIQUE` sur pseudo et mail, `CHECK` sur la rareté (intégrité de domaine), `NOT NULL` sur les clés étrangères car chaque zone a un parc et chaque observation a un auteur, une espèce et une zone. Ordre de création : les tables référencées d'abord.\n\n3. Le parc se retrouve **par la zone** (`zones.parc_id`). Le stocker aussi dans `observations` serait une **redondance** : on pourrait enregistrer une observation dans une zone du parc A en indiquant le parc B."
+        },
+        {
+          "titre": "Insérer, modifier, supprimer",
+          "niveau": 2,
+          "enonce": "Sur les tables de l'exercice précédent :\n\n1. Insère deux utilisateurs (`lea_nature`, 28 ans ; `tom_ornitho`, 35 ans), l'espèce « Gypaète barbu » (famille Accipitridés, menacée), le parc national de la Vanoise (535 km²), et la zone « Lac Blanc » (45.39, 6.84), de type « point d'eau », accès libre, dans ce parc.\n2. Enregistre deux observations du gypaète par tom_ornitho au Lac Blanc : l'une le 13 juillet 2026 à 10 h 05, l'autre (saisie par erreur, en double) le 13 juillet 2026 à 10 h 06.\n3. Lea a eu 29 ans : mets à jour son âge.\n4. Supprime l'observation saisie par erreur (son id vaut 2).\n5. Écris une requête qui affiche la date, le pseudo, l'espèce, la zone et le parc de chaque observation.\n6. L'insertion d'une observation avec `espece_id = 99` doit échouer. À quelle condition ?",
+          "correction": "```sql\n-- 1.\nINSERT INTO utilisateurs (pseudo, mail, mot_de_passe, age) VALUES\n  ('lea_nature', 'lea@mail.fr', 'hash1', 28),\n  ('tom_ornitho', 'tom@mail.fr', 'hash2', 35);\nINSERT INTO especes (nom, famille, rarete)\n  VALUES ('Gypaète barbu', 'Accipitridés', 'menacée');\nINSERT INTO parcs (nom, surface_km2, entite_responsable)\n  VALUES ('Parc national de la Vanoise', 535, 'Office français de la biodiversité');\nINSERT INTO zones (parc_id, nom, latitude, longitude, type_zone, accessibilite)\n  VALUES (1, 'Lac Blanc', 45.39, 6.84, 'point d''eau', 'libre');   -- apostrophe doublée\n\n-- 2. (tom_ornitho a l'id 2, le gypaète l'id 1, le Lac Blanc l'id 1)\nINSERT INTO observations (utilisateur_id, espece_id, zone_id, date_heure, photo) VALUES\n  (2, 1, 1, '2026-07-13 10:05', 'photos/obs1.jpg'),\n  (2, 1, 1, '2026-07-13 10:06', 'photos/obs2.jpg');\n\n-- 3. Toujours un WHERE !\nUPDATE utilisateurs SET age = 29 WHERE pseudo = 'lea_nature';\n\n-- 4. On cible la ligne par sa clé primaire\nDELETE FROM observations WHERE id = 2;\n\n-- 5. Le parc se retrouve via la zone\nSELECT o.date_heure, u.pseudo, e.nom AS espece, z.nom AS zone, p.nom AS parc\nFROM observations o\nINNER JOIN utilisateurs u ON o.utilisateur_id = u.id\nINNER JOIN especes e      ON o.espece_id = e.id\nINNER JOIN zones z        ON o.zone_id = z.id\nINNER JOIN parcs p        ON z.parc_id = p.id\nORDER BY o.date_heure;\n```\n\n6. Elle échoue (« FOREIGN KEY constraint failed ») **seulement si** `PRAGMA foreign_keys = ON;` a été exécuté dans la connexion ; sinon SQLite l'accepte.\n\nPièges évités : liste des colonnes dans chaque `INSERT` (l'id `AUTOINCREMENT` se remplit seul), apostrophe doublée, `WHERE` dans l'`UPDATE` et le `DELETE` (sans lui, tous les âges deviendraient 29)."
+        },
+        {
+          "titre": "Ajouter un type d'utilisateur",
+          "niveau": 3,
+          "enonce": "On veut distinguer trois types d'utilisateurs : « utilisateur », « garde forestier », « scientifique ».\n\n1. Compare deux solutions : une colonne `type TEXT CHECK (...)` dans `utilisateurs`, ou une table de référence `types_utilisateur`.\n2. Écris le SQL de la solution par table de référence (création, ajout de la colonne dans `utilisateurs`, affectation : lea_nature est « utilisateur », tom_ornitho est « scientifique »).\n3. Écris la requête qui liste les observations faites par des scientifiques (pseudo, type, espèce, date).",
+          "correction": "1. Comparaison :\n   - `CHECK (type IN (...))` : simple, mais ajouter un type oblige à **modifier la structure** (et dans SQLite, à recréer la table pour changer un CHECK).\n   - **Table de référence** reliée par clé étrangère : on ajoute un type par un simple `INSERT`, pas de faute de frappe possible, et on peut y ajouter des attributs (description, droits). C'est la solution propre.\n\n2. Script :\n\n```sql\nCREATE TABLE types_utilisateur (\n  id      INTEGER PRIMARY KEY AUTOINCREMENT,\n  libelle TEXT NOT NULL UNIQUE\n);\nINSERT INTO types_utilisateur (libelle)\n  VALUES ('utilisateur'), ('garde forestier'), ('scientifique');\n\n-- SQLite accepte une NOUVELLE colonne avec REFERENCES si sa valeur par défaut est NULL\nALTER TABLE utilisateurs ADD COLUMN type_id INTEGER REFERENCES types_utilisateur(id);\n\nUPDATE utilisateurs SET type_id = 1 WHERE pseudo = 'lea_nature';\nUPDATE utilisateurs SET type_id = 3 WHERE pseudo = 'tom_ornitho';\n```\n\n3. Requête :\n\n```sql\nSELECT u.pseudo, t.libelle, e.nom AS espece, o.date_heure\nFROM observations o\nINNER JOIN utilisateurs u      ON o.utilisateur_id = u.id\nINNER JOIN types_utilisateur t ON u.type_id = t.id\nINNER JOIN especes e           ON o.espece_id = e.id\nWHERE t.libelle = 'scientifique';\n```\n\nRemarque : SQLite interdit d'ajouter une contrainte de clé étrangère sur une colonne **existante** ; ici on ajoute une **nouvelle** colonne, ce qui est permis."
+        }
+      ]
+    },
+    {
+      "id": "merise-mcd",
+      "titre": "Merise : le modèle conceptuel de données (MCD)",
+      "resume": "Construire un MCD à partir d'un énoncé : dictionnaire des données, dépendances fonctionnelles, entités, identifiants, associations, cardinalités, identification relative, entités fictives, CIF, contraintes et héritage.",
+      "seances": "Octobre 2026 (cours du 20 octobre)",
+      "fiche": "04-merise-mcd.md",
+      "ressources": [
+        "ressources/7b/feuille-cours-merise-mcd-mld.pdf",
+        "ressources/7b/img/mcd-organisme-formation-session.png"
+      ],
+      "flashcards": [
+        {
+          "q": "Les trois niveaux de Merise ?",
+          "r": "**Conceptuel** (MCD : quelles données et quels liens), **logique** (MLD : tables), **physique** (MPD / SQL : SGBD précis)."
+        },
+        {
+          "q": "Principe central de la modélisation selon le professeur ?",
+          "r": "**Pas de redondance** : une donnée calculable ou retrouvable par les liens ne se stocke pas."
+        },
+        {
+          "q": "Qu'est-ce que le dictionnaire des données ?",
+          "r": "La **liste de toutes les données élémentaires** de l'énoncé (code, signification, type, remarque), nettoyée des synonymes, polysèmes et données calculées."
+        },
+        {
+          "q": "Définis une dépendance fonctionnelle A → B.",
+          "r": "À **une valeur de A** correspond **une seule valeur de B**. Ex. `numClient → nomClient`."
+        },
+        {
+          "q": "Que traduit une DF entre deux identifiants, comme `numCommande → numClient` ?",
+          "r": "Une **cardinalité maximale 1** côté Commande (1,1) : une commande a un seul client."
+        },
+        {
+          "q": "Qu'est-ce qu'une entité ?",
+          "r": "Un objet qui **existe par lui-même**, a plusieurs occurrences, chacune **identifiable**. Dessin : rectangle, identifiant souligné."
+        },
+        {
+          "q": "Qu'est-ce qu'un identifiant ?",
+          "r": "Un attribut **souligné**, unique pour chaque occurrence ; existant (`isbn`) ou créé (`idEspece`). Toute entité en a un."
+        },
+        {
+          "q": "Quatre règles sur les attributs ?",
+          "r": "**Atomique**, **non calculé**, **une seule valeur** par occurrence, présent **une seule fois** dans le MCD."
+        },
+        {
+          "q": "Quand un attribut va-t-il sur une association ?",
+          "r": "Quand il **dépend de toutes les entités reliées** : la note dépend de l'étudiant **et** de l'UE."
+        },
+        {
+          "q": "Code couleur du surlignage d'un énoncé ?",
+          "r": "**Noir** = entités, **bleu** = attributs, **vert** = associations, **rouge** = contraintes."
+        },
+        {
+          "q": "Comment se lit la cardinalité « 1,1 » écrite à côté de Commande dans Client – Passer – Commande ?",
+          "r": "« **Une commande** est passée par **au minimum 1 et au maximum 1** client. »"
+        },
+        {
+          "q": "Cardinalité par défaut du professeur ?",
+          "r": "**0,n** ; un minimum de 1 seulement si l'énoncé l'impose (« un ou plusieurs », « obligatoirement »)."
+        },
+        {
+          "q": "Que signifie 1,1(R) ?",
+          "r": "**Identification relative** : l'entité n'est identifiable qu'à l'intérieur d'une autre (chambre 12 **du service** cardiologie)."
+        },
+        {
+          "q": "Réflexive symétrique ou asymétrique : quand nommer les rôles ?",
+          "r": "Seulement pour une réflexive **asymétrique** (encadre / estEncadrePar). Une symétrique (est ami avec, cohabiter) n'en a pas besoin."
+        },
+        {
+          "q": "À quoi sert une entité fictive comme (DateEntree) ?",
+          "r": "À faire de la date une **troisième patte** d'une ternaire, pour qu'un même couple puisse se répéter à des dates différentes. Elle ne devient **pas une table**."
+        },
+        {
+          "q": "Cardinalités sur les pattes d'une ternaire ?",
+          "r": "**0,n sur toutes les pattes** ; l'unicité éventuelle se gère avec une **CIF**."
+        },
+        {
+          "q": "Qu'est-ce qu'une CIF ?",
+          "r": "**Contrainte d'intégrité fonctionnelle** : dans une ternaire, deux entités (sources) déterminent **une seule** troisième (cible). Ex. Patient + DateEntree → Chambre."
+        },
+        {
+          "q": "Comment détecter une CIF dans une ternaire A, B, C ?",
+          "r": "Trois questions : pour (A, B), combien de C ? pour (A, C), combien de B ? pour (B, C), combien de A ? Une réponse « un seul » ⇒ CIF."
+        },
+        {
+          "q": "Contrainte d'inclusion (I) ?",
+          "r": "Les occurrences d'une association doivent **exister dans une autre** : garde ⊆ rattache (le médecin de garde est rattaché au service)."
+        },
+        {
+          "q": "Que signifient S, X, T et XT ?",
+          "r": "**S** simultanéité (les deux ou aucune), **X** exclusion (au plus une), **T** totalité (au moins une), **XT** partition (exactement une)."
+        },
+        {
+          "q": "Héritage : que portent les entités filles ?",
+          "r": "Seulement leurs **attributs et associations propres** ; **pas d'identifiant propre**, elles héritent de celui de la mère."
+        },
+        {
+          "q": "Un élément unique de l'énoncé (« le centre hospitalier ») est-il une entité ?",
+          "r": "**Non** : il n'a qu'une seule occurrence."
+        },
+        {
+          "q": "Que signifie `CLE_ABSENTE` dans Looping ?",
+          "r": "Une entité (souvent fictive) **n'a pas d'identifiant souligné**."
+        },
+        {
+          "q": "Une commande, une location, un match : entité ou association ?",
+          "r": "**Entité**, car ils ont leur **propre identifiant** et leurs attributs, même s'ils ressemblent à une action."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Client 0,n — Passer — 1,1 Commande. Que signifie le « 1,1 » ?",
+          "choix": [
+            "Un client passe exactement une commande",
+            "Une commande est passée par exactement un client",
+            "Il y a autant de clients que de commandes",
+            "Une commande contient un seul produit"
+          ],
+          "bonne": 1,
+          "explication": "En Merise, la cardinalité décrit l'entité **à côté de laquelle elle est écrite** : ici la commande. Lire « un client passe une commande » est l'erreur de lecture à l'envers (logique UML)."
+        },
+        {
+          "q": "Toujours Client 0,n — Passer — 1,1 Commande. Un client peut-il exister sans aucune commande ?",
+          "choix": [
+            "Oui, grâce au 0 de 0,n",
+            "Non, à cause du 1 de 1,1",
+            "Oui, mais seulement s'il a un identifiant",
+            "Impossible à dire"
+          ],
+          "bonne": 0,
+          "explication": "Le **minimum 0** côté Client indique qu'un client peut ne participer à aucune occurrence de Passer. Le 1,1 concerne la commande (elle a forcément un client)."
+        },
+        {
+          "q": "Où place-t-on l'attribut `quantite` dans Commande — Contenir — Produit ?",
+          "choix": [
+            "Dans Commande",
+            "Dans Produit",
+            "Dans l'association Contenir",
+            "Dans une nouvelle entité Quantite"
+          ],
+          "bonne": 2,
+          "explication": "La quantité dépend **à la fois** de la commande et du produit (DF `(numCommande, refProduit) → quantite`) : c'est un attribut de l'association **porteuse** Contenir."
+        },
+        {
+          "q": "« Les chambres sont numérotées à partir de 1 dans chaque service. » Quel outil Merise ?",
+          "choix": [
+            "Une CIF",
+            "Une identification relative 1,1(R)",
+            "Une contrainte d'inclusion",
+            "Un héritage"
+          ],
+          "bonne": 1,
+          "explication": "La chambre n'est identifiable que **dans son service** (chambre 12 de cardiologie ≠ chambre 12 de pédiatrie) : identification relative, **1,1(R)** côté Chambre."
+        },
+        {
+          "q": "Patient, Chambre et (DateEntree) sont reliés par une ternaire. « Pour un patient et une date d'entrée, une seule chambre. » Que pose-t-on ?",
+          "choix": [
+            "Des cardinalités 1,1 sur la patte Chambre",
+            "Une CIF Patient + DateEntree → Chambre",
+            "Une inclusion vers Chambre",
+            "Une réflexive sur Chambre"
+          ],
+          "bonne": 1,
+          "explication": "Sur une ternaire, on laisse **0,n partout** et on exprime l'unicité par une **CIF** sources (Patient, DateEntree) → cible (Chambre)."
+        },
+        {
+          "q": "Pourquoi crée-t-on une entité fictive (Date) pour un rendez-vous médecin-patient ?",
+          "choix": [
+            "Pour stocker les dates dans une table Date",
+            "Parce qu'avec la date en simple attribut de l'association, un patient ne pourrait voir son médecin qu'une seule fois",
+            "Parce qu'une association ne peut pas porter d'attribut",
+            "Pour respecter l'atomicité"
+          ],
+          "bonne": 1,
+          "explication": "Une occurrence d'association binaire est identifiée par le **couple** (médecin, patient) : il ne peut exister qu'une fois. Ajouter (Date) comme 3e patte autorise un rendez-vous par jour. L'entité fictive **ne devient pas une table**."
+        },
+        {
+          "q": "« Le chef d'un service doit obligatoirement être membre de ce service. » Quelle contrainte ?",
+          "choix": [
+            "Exclusion X",
+            "Totalité T",
+            "Inclusion I : Diriger ⊆ Rattacher",
+            "Simultanéité S"
+          ],
+          "bonne": 2,
+          "explication": "Chaque couple (personnel, service) de Diriger doit **exister** dans Rattacher : c'est une **inclusion**, flèche vers l'association de référence (Rattacher)."
+        },
+        {
+          "q": "« Un chef de projet ne peut pas être chef d'un service. » Quelle contrainte ?",
+          "choix": [
+            "Inclusion I",
+            "Exclusion X",
+            "Partition XT",
+            "Identification relative"
+          ],
+          "bonne": 1,
+          "explication": "Un titulaire participe **au plus à une** des deux associations Diriger et Piloter : **exclusion**, pivot Titulaire."
+        },
+        {
+          "q": "Les personnels « se répartissent en titulaires et intérimaires ». Quelle contrainte d'héritage ?",
+          "choix": [
+            "X : pas les deux, mais peut-être aucun",
+            "T : au moins un des deux",
+            "XT : exactement l'un des deux",
+            "Aucune"
+          ],
+          "bonne": 2,
+          "explication": "Chaque personnel est forcément l'un des deux (**T**) et jamais les deux (**X**) : **partition XT**."
+        },
+        {
+          "q": "Quel élément ne doit **pas** devenir une entité ?",
+          "choix": [
+            "Le patient",
+            "La commande",
+            "Le centre hospitalier (unique dans l'énoncé)",
+            "Le match"
+          ],
+          "bonne": 2,
+          "explication": "Un élément **unique** n'a qu'une occurrence : ce n'est pas une entité. Commande et match, eux, ont un identifiant et des attributs propres."
+        },
+        {
+          "q": "Lequel de ces attributs faut-il **retirer** du MCD d'une facture ?",
+          "choix": [
+            "dateFacture",
+            "qtyLigne",
+            "tarifUnitaire",
+            "totalFacture"
+          ],
+          "bonne": 3,
+          "explication": "`totalFacture` se **calcule** à partir des quantités et des tarifs : le stocker crée une redondance qu'un développeur oubliera un jour de mettre à jour."
+        },
+        {
+          "q": "Un médecin `estEncadrePar` au plus un référent, un référent `encadre` plusieurs médecins. Cardinalités de la réflexive Encadre ?",
+          "choix": [
+            "0,n / 0,n",
+            "0,1 (estEncadrePar) / 0,n (encadre)",
+            "1,1 / 1,n",
+            "2,2 / 0,n"
+          ],
+          "bonne": 1,
+          "explication": "Côté rôle `estEncadrePar` : au plus un référent (et peut-être aucun) → **0,1**. Côté `encadre` : de 0 à plusieurs médecins → **0,n**."
+        },
+        {
+          "q": "Dans une réflexive « GéniteurDe » sur Animal, chaque animal a exactement deux parents. Cardinalité de la patte `estEnfantDe` ?",
+          "choix": [
+            "0,n",
+            "1,1",
+            "2,2",
+            "0,2"
+          ],
+          "bonne": 2,
+          "explication": "Chaque animal participe **exactement deux fois** comme enfant : **2,2**. La patte `estParentDe` est en 0,n (un animal peut n'avoir aucun petit ou en avoir plusieurs)."
+        },
+        {
+          "q": "Vrai ou faux : une entité fille d'un héritage possède son propre identifiant.",
+          "choix": [
+            "Vrai",
+            "Faux"
+          ],
+          "bonne": 1,
+          "explication": "**Faux** : les filles **héritent** de l'identifiant de la mère ; elles ne portent que leurs attributs propres."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Lire des cardinalités",
+          "niveau": 1,
+          "enonce": "Voici un extrait de MCD :\n\n```mermaid\nflowchart TB\n  CLI[\"<b>Client</b><br/>numClient 🔑<br/>nomClient\"]\n  PAS([\"Passer\"])\n  COM[\"<b>Commande</b><br/>numCommande 🔑<br/>dateCommande\"]\n  CON([\"Contenir<br/>quantite\"])\n  PRO[\"<b>Produit</b><br/>refProduit 🔑<br/>libelleProduit\"]\n  APP([\"Appartenir\"])\n  CAT[\"<b>Categorie</b><br/>codeCategorie 🔑<br/>libelleCategorie\"]\n  CLI ---|\"0,n\"| PAS\n  PAS ---|\"1,1\"| COM\n  COM ---|\"1,n\"| CON\n  CON ---|\"0,n\"| PRO\n  PRO ---|\"1,1\"| APP\n  APP ---|\"0,n\"| CAT\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  class CLI,COM,PRO,CAT ent\n  class PAS,CON,APP asso\n```\n\n1. Écris une phrase pour chacune des 6 cardinalités.\n2. Réponds par oui ou non, en justifiant :\n   - a) Un client peut-il exister sans avoir passé de commande ?\n   - b) Une commande peut-elle être passée par deux clients ?\n   - c) Une commande peut-elle ne contenir aucun produit ?\n   - d) Un produit peut-il n'appartenir à aucune catégorie ?\n   - e) Une catégorie peut-elle être vide ?\n3. Pourquoi `quantite` est-elle sur Contenir et pas sur Produit ?",
+          "correction": "1. Phrases (on lit toujours « **une** occurrence de l'entité à côté de laquelle c'est écrit ») :\n   - Un client passe **0 à n** commandes.\n   - Une commande est passée par **1 et 1 seul** client.\n   - Une commande contient **1 à n** produits.\n   - Un produit figure dans **0 à n** commandes.\n   - Un produit appartient à **1 et 1 seule** catégorie.\n   - Une catégorie regroupe **0 à n** produits.\n2. Réponses :\n   - a) **Oui** : minimum 0 côté Client.\n   - b) **Non** : maximum 1 côté Commande dans Passer.\n   - c) **Non** : minimum 1 côté Commande dans Contenir.\n   - d) **Non** : minimum 1 côté Produit dans Appartenir.\n   - e) **Oui** : minimum 0 côté Categorie.\n3. La quantité dépend **du couple** (commande, produit) : le même produit est commandé en quantités différentes selon les commandes. Sur Produit, elle n'aurait qu'une valeur pour toutes les commandes. Contenir est une **association porteuse**."
+        },
+        {
+          "titre": "Entreprise de transport",
+          "niveau": 2,
+          "enonce": "Une entreprise de transport routier veut suivre ses transports. Chaque **chauffeur** est identifié par un matricule ; on connaît son nom, son prénom et la date d'obtention de son permis poids lourd. Chaque **camion** est identifié par son immatriculation ; on connaît sa marque et sa charge utile. Un **transport**, identifié par un numéro, a lieu à une date donnée et parcourt un certain nombre de kilomètres ; il est effectué par **un seul chauffeur**, avec **un seul camion**. Il part d'une ville et arrive dans une autre ville (les villes sont identifiées par leur code INSEE, on connaît leur nom). Un chauffeur peut conduire des camions différents au fil des transports.\n\n1. Construis le MCD (entités, identifiants, attributs, associations, cardinalités).\n2. Faut-il une association directe entre Chauffeur et Camion ?\n3. Écris les règles de gestion qui ne se dessinent pas.",
+          "correction": "1. MCD :\n\n```mermaid\nflowchart TB\n  CHA[\"<b>Chauffeur</b><br/>matricule 🔑<br/>nomChauffeur<br/>prenomChauffeur<br/>datePermis\"]\n  CAM[\"<b>Camion</b><br/>immatriculation 🔑<br/>marque<br/>chargeUtile\"]\n  TRA[\"<b>Transport</b><br/>numTransport 🔑<br/>dateTransport<br/>nbKm\"]\n  VIL[\"<b>Ville</b><br/>codeInsee 🔑<br/>nomVille\"]\n  EFF([\"Effectuer\"])\n  UTI([\"Utiliser\"])\n  PAR([\"Partir\"])\n  ARR([\"Arriver\"])\n  CHA ---|\"0,n\"| EFF\n  EFF ---|\"1,1\"| TRA\n  CAM ---|\"0,n\"| UTI\n  UTI ---|\"1,1\"| TRA\n  TRA ---|\"1,1\"| PAR\n  PAR ---|\"0,n\"| VIL\n  TRA ---|\"1,1\"| ARR\n  ARR ---|\"0,n\"| VIL\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  class CHA,CAM,TRA,VIL ent\n  class EFF,UTI,PAR,ARR asso\n```\n\n- **Transport** est une **entité** : il a son propre identifiant (numTransport) et ses attributs (date, nbKm).\n- Effectuer et Utiliser : **1,1 côté Transport** (un seul chauffeur, un seul camion), 0,n de l'autre côté.\n- Deux associations distinctes entre Transport et Ville (**Partir**, **Arriver**), chacune en 1,1 côté Transport, comme « participe » et « est MJ » dans le cours.\n\n2. **Non**. Le lien chauffeur–camion se **déduit** des transports (« quel chauffeur a conduit quel camion ? » = requête sur Transport). Une association directe serait redondante et pourrait contredire les transports.\n\n3. Règles de gestion : la ville de départ est différente de la ville d'arrivée ; `nbKm > 0`.\n\nMLD (pour vérifier) : Chauffeur (**matricule**, nomChauffeur, prenomChauffeur, datePermis) ; Camion (**immatriculation**, marque, chargeUtile) ; Ville (**codeInsee**, nomVille) ; Transport (**numTransport**, dateTransport, nbKm, #matricule, #immatriculation, #codeInsee_depart, #codeInsee_arrivee)."
+        },
+        {
+          "titre": "Université : ternaires et CIF",
+          "niveau": 3,
+          "enonce": "Une université gère ses **étudiants** (numéro, nom, prénom), ses **unités d'enseignement** (UE : code, intitulé, nombre de crédits ECTS) et ses **enseignants** (matricule, nom, grade).\n\nChaque **semestre** (par exemple « 2026-S1 »), une UE est assurée par **un seul enseignant** ; un enseignant peut assurer plusieurs UE, et une UE peut changer d'enseignant d'un semestre à l'autre. Les étudiants s'inscrivent à des UE pour un semestre donné et obtiennent **une note** pour chaque UE suivie un semestre donné ; un étudiant qui redouble peut repasser la même UE un autre semestre.\n\n1. Le semestre est-il une entité « normale » ? Justifie.\n2. Construis le MCD.\n3. Pour chaque ternaire, pose les trois questions de détection de CIF.\n4. Donne le MLD.",
+          "correction": "1. Le semestre n'a qu'un identifiant (« 2026-S1 ») et sert seulement à **dater** les associations : c'est une **entité fictive (Semestre)**, partagée par les deux ternaires (comme (Saison) au handball). Elle ne donnera pas de table.\n\n2. MCD :\n\n```mermaid\nflowchart LR\n  ETU[\"<b>Etudiant</b><br/>numEtudiant 🔑<br/>nomEtudiant<br/>prenomEtudiant\"]\n  UE[\"<b>UE</b><br/>codeUE 🔑<br/>intituleUE<br/>creditsECTS\"]\n  ENS[\"<b>Enseignant</b><br/>matricule 🔑<br/>nomEnseignant<br/>grade\"]\n  SEM[\"<b>(Semestre)</b><br/>codeSemestre 🔑\"]\n  INS([\"Inscrire<br/>note\"])\n  ASS([\"Assurer\"])\n  CIF((\"CIF\"))\n  ETU ---|\"0,n\"| INS\n  UE ---|\"0,n\"| INS\n  SEM ---|\"0,n\"| INS\n  UE ---|\"0,n\"| ASS\n  SEM ---|\"0,n\"| ASS\n  ASS ---|\"0,n\"| ENS\n  UE -.- CIF\n  SEM -.- CIF\n  CIF -.-> ENS\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef fict fill:#fffbe6,stroke:#a68a00,stroke-dasharray:5,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  classDef cont fill:#ffd9d9,stroke:#c0392b,color:#222\n  class ETU,UE,ENS ent\n  class SEM fict\n  class INS,ASS asso\n  class CIF cont\n```\n\n3. Questions de CIF :\n   - **Assurer** (UE, Enseignant, Semestre) : pour une UE et un semestre, combien d'enseignants ? **Un seul** ⇒ **CIF UE + Semestre → Enseignant**. (Pour un enseignant et un semestre : plusieurs UE ; pour une UE et un enseignant : plusieurs semestres.)\n   - **Inscrire** (Etudiant, UE, Semestre) : pour un étudiant et une UE, plusieurs semestres possibles (redoublement) ; pour un étudiant et un semestre, plusieurs UE ; pour une UE et un semestre, plusieurs étudiants ⇒ **pas de CIF**. Inscrire porte la **note**.\n\n4. MLD :\n- Etudiant (**numEtudiant**, nomEtudiant, prenomEtudiant)\n- UE (**codeUE**, intituleUE, creditsECTS)\n- Enseignant (**matricule**, nomEnseignant, grade)\n- Assurer (**#codeUE, codeSemestre**, #matricule) : la cible de la CIF sort de la clé ; `codeSemestre` sans # (entité fictive).\n- Inscrire (**#numEtudiant, #codeUE, codeSemestre**, note)\n\nPiège classique : **oublier le semestre**. Une binaire Etudiant – UE avec la note ne permettrait qu'une note par UE et par étudiant pour toute sa scolarité."
+        },
+        {
+          "titre": "Location de véhicules",
+          "niveau": 2,
+          "enonce": "Une société de location possède plusieurs **agences** (code, nom, ville). Chaque **véhicule** (immatriculation, modèle, kilométrage) est rattaché à une agence et appartient à une **catégorie** tarifaire (code, libellé, tarif journalier). Un **client** (numéro, nom, prénom, numéro de permis) peut effectuer plusieurs locations. Une **location**, identifiée par un numéro, concerne un seul véhicule et un seul client ; on note la date de début, la date de fin prévue, la date de retour effective et le kilométrage au départ. Le véhicule est retiré dans une agence et peut être rendu dans une autre agence.\n\n1. Construis le MCD.\n2. Pourquoi la location est-elle une entité et non une ternaire Client – Vehicule – (Date) ?\n3. Le montant de la location doit-il être stocké ?\n4. « Un véhicule ne peut pas être loué deux fois sur des périodes qui se chevauchent » : comment le traiter ?",
+          "correction": "1. MCD :\n\n```mermaid\nflowchart TB\n  CLI[\"<b>Client</b><br/>numClient 🔑<br/>nomClient<br/>prenomClient<br/>numPermis\"]\n  LOC[\"<b>Location</b><br/>numLocation 🔑<br/>dateDebut<br/>dateFinPrevue<br/>dateRetour<br/>kmDepart\"]\n  VEH[\"<b>Vehicule</b><br/>immatriculation 🔑<br/>modele<br/>kilometrage\"]\n  AGE[\"<b>Agence</b><br/>codeAgence 🔑<br/>nomAgence<br/>villeAgence\"]\n  CAT[\"<b>Categorie</b><br/>codeCategorie 🔑<br/>libelleCategorie<br/>tarifJournalier\"]\n  EFF([\"Effectuer\"])\n  CON([\"Concerner\"])\n  RET([\"Retirer\"])\n  REN([\"Rendre\"])\n  RAT([\"Rattacher\"])\n  CLA([\"Classer\"])\n  CLI ---|\"0,n\"| EFF\n  EFF ---|\"1,1\"| LOC\n  LOC ---|\"1,1\"| CON\n  CON ---|\"0,n\"| VEH\n  LOC ---|\"1,1\"| RET\n  RET ---|\"0,n\"| AGE\n  LOC ---|\"0,1\"| REN\n  REN ---|\"0,n\"| AGE\n  VEH ---|\"1,1\"| RAT\n  RAT ---|\"0,n\"| AGE\n  VEH ---|\"1,1\"| CLA\n  CLA ---|\"0,n\"| CAT\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  class CLI,LOC,VEH,AGE,CAT ent\n  class EFF,CON,RET,REN,RAT,CLA asso\n```\n\n- La patte **Rendre** est en **0,1** côté Location : l'agence de retour n'est connue qu'au retour du véhicule.\n- Deux associations distinctes entre Location et Agence (Retirer, Rendre).\n\n2. La location a **son propre identifiant** (numLocation) et ses attributs : c'est une entité, reliée en **1,1** à chaque entité qui la caractérise. Une ternaire serait identifiée par le triplet (client, véhicule, date) et ne pourrait pas porter facilement deux agences.\n\n3. Non s'il se **calcule** (tarifJournalier × nombre de jours) : ce serait une redondance. Nuance : si les tarifs peuvent changer, on **fige** le tarif appliqué dans la location (comme le `prixUnitaire` dans une ligne de commande) ; ce n'est alors plus une redondance mais une valeur historique.\n\n4. C'est une **règle de gestion** : elle ne se dessine pas dans le MCD. On l'écrit à côté du schéma, puis on la code en SQL (trigger ou contrôle applicatif).\n\nMLD : Agence (**codeAgence**, nomAgence, villeAgence) ; Categorie (**codeCategorie**, libelleCategorie, tarifJournalier) ; Vehicule (**immatriculation**, modele, kilometrage, #codeAgence, #codeCategorie) ; Client (**numClient**, nomClient, prenomClient, numPermis) ; Location (**numLocation**, dateDebut, dateFinPrevue, dateRetour, kmDepart, #numClient, #immatriculation, #codeAgence_retrait, #codeAgence_retour)."
+        },
+        {
+          "titre": "Repérer l'outil Merise dans une phrase",
+          "niveau": 2,
+          "enonce": "Pour chaque phrase d'énoncé, indique comment la modéliser (cardinalité particulière, identification relative, entité fictive, CIF, inclusion, exclusion, simultanéité, héritage, réflexive, ou rien à stocker).\n\n1. « Les chambres sont numérotées à partir de 1 dans chaque service. »\n2. « Pour un service et une date donnés, un seul médecin est de garde. »\n3. « Un médecin ne peut être de garde que dans un service auquel il est rattaché. »\n4. « Un membre du personnel ne peut pas être à la fois formateur et stagiaire d'un même stage. »\n5. « Les véhicules sont soit des voitures (nombre de portes), soit des motos (cylindrée). »\n6. « Certains joueurs en parrainent d'autres ; un joueur a au plus un parrain. »\n7. « Chaque animal né au parc a exactement deux parents. »\n8. « Un salarié qui suit une formation est aussi affecté à un service, et inversement. »\n9. « Toutes les catégories sont utilisées. »\n10. « La carte de prêt est valable un an à compter de sa date d'émission. »",
+          "correction": "1. **Identification relative** : Chambre en **1,1(R)** dans Service.\n2. **Ternaire** Service, Medecin, **(Date)** fictive, tout en 0,n, avec **CIF Service + Date → Medecin**.\n3. **Inclusion** : garde ⊆ rattache (flèche vers rattache, pivots Service et Medecin).\n4. **Exclusion X** entre les associations « former » et « suivre », pivots Personnel et Stage.\n5. **Héritage XT** : Vehicule (mère) → Voiture (nbPortes), Moto (cylindree).\n6. **Réflexive asymétrique** sur Joueur : rôles `estParrainePar` **0,1** et `parraine` **0,n**.\n7. **Réflexive** GeniteurDe sur Animal : `estEnfantDe` **2,2**, `estParentDe` **0,n** (si des animaux arrivés de l'extérieur n'ont pas leurs parents dans la base, on passe à 0,2).\n8. **Simultanéité S** entre « suivre une formation » et « être affecté à un service », pivot Salarié.\n9. Cardinalité **1,n** côté Categorie (minimum 1).\n10. **Rien à stocker** de plus que la date d'émission : la fin de validité se **calcule** (dateEmission + 1 an). On l'écrit en règle de gestion."
+        },
+        {
+          "titre": "Organisme de formation professionnelle",
+          "niveau": 3,
+          "enonce": "*Énoncé reconstitué à partir de la séance de révision.*\n\nUn organisme propose des **formations** (code, intitulé, nombre total d'heures). Chaque formation est composée de **modules numérotés dans l'ordre de la formation** (module 1, 2, 3…), avec un titre et une durée. Certains modules sont **prérequis** d'autres modules. Certaines formations sont **équivalentes** entre elles.\n\nLes **formateurs** (matricule, nom, tarif horaire) sont **habilités** à animer certaines formations ; on note la date de chaque habilitation. Une formation est ouverte en **sessions**, chacune repérée par sa **date de démarrage** dans la formation. **Pour une formation et une date de démarrage données, il y a un seul formateur responsable**, qui doit être habilité pour cette formation. Les **apprenants** (numéro, nom, mail) s'inscrivent à des sessions ; on note **s'ils ont obtenu la certification**.\n\n1. Surligne mentalement : quelles phrases sont des contraintes (rouge) ?\n2. Construis le MCD.\n3. Une première version reliait Responsable et Inscription chacune à Formation et à une entité fictive (DateDemarrage), avec une CIF et deux inclusions. Quel est le problème ?",
+          "correction": "1. Contraintes : « numérotés dans l'ordre de la formation » (**identification relative** des modules) ; « pour une formation et une date de démarrage données, un seul formateur » (unicité du responsable) ; « qui doit être habilité » (**inclusion**). En revanche « date de chaque habilitation » et « s'il a obtenu la certification » sont de simples **attributs** (bleu).\n\n2. MCD corrigé :\n\n![MCD corrigé de l'organisme de formation, avec l'entité Session](ressources/7b/img/mcd-organisme-formation-session.png)\n\n- **Appartient** : Formation 0,n — Module **1,1(R)**.\n- **Prerequis** : réflexive **asymétrique** sur Module, rôles `estPrerequisDe` / `necessite` (0,n / 0,n).\n- **Equivalente** : réflexive **symétrique** sur Formation, sans rôles.\n- **Habiliter** : Formateur 0,n — Formation 0,n, avec `dateHabilitation`.\n- **Session** (dateDemarrage) identifiée relativement à Formation par **Ouvrir** (Formation 0,n — Session **1,1(R)**).\n- **Responsable** : Session **1,1** — Formateur 0,n ; **inclusion** Responsable ⊆ Habiliter (pivots Formateur et Formation).\n- **Inscription** : Apprenant 0,n — Session 0,n, avec `certificationObtenue`.\n\n3. Le couple (formation, date de démarrage) apparaissait **deux fois sans lien direct** : c'est exactement ce qu'est une **session**. En faire une entité supprime l'entité fictive, la CIF et une inclusion, et garantit qu'on ne s'inscrit qu'à une session qui existe.\n\nÀ faire valider : si `nbHeuresTotalFormation` est la somme des durées des modules, c'est un **attribut calculé** à retirer."
+        }
+      ]
+    },
+    {
+      "id": "mcd-mld",
+      "titre": "Passage MCD → MLD → SQL",
+      "resume": "Traduire mécaniquement un MCD en tables (règles 1 à 3, ternaires, CIF, identification relative, réflexives, entités fictives, héritage), puis écrire les CREATE TABLE.",
+      "seances": "Octobre 2026 (cours du 20 octobre)",
+      "fiche": "05-passage-mcd-mld-sql.md",
+      "ressources": [
+        "ressources/7b/feuille-cours-merise-mcd-mld.pdf",
+        "ressources/7b/img/mld-centre-hospitalier.png",
+        "ressources/7b/img/mcd-organisme-formation-session.png"
+      ],
+      "flashcards": [
+        {
+          "q": "Notation du MLD : clé primaire et clé étrangère ?",
+          "r": "Clé primaire **soulignée** (en gras sur le site) ; clé étrangère précédée de **#**."
+        },
+        {
+          "q": "Règle 1 du passage au MLD ?",
+          "r": "Chaque **entité devient une table** ; son identifiant devient la clé primaire. Exception : les entités **fictives**."
+        },
+        {
+          "q": "Règle 2 du passage au MLD ?",
+          "r": "Association avec **1,1 ou 0,1** d'un côté : **pas de table** ; la clé de l'autre entité devient **clé étrangère** dans la table côté 1,1."
+        },
+        {
+          "q": "Règle 3 du passage au MLD ?",
+          "r": "Association avec **n des deux côtés** : **nouvelle table** dont la clé primaire est **composée des clés étrangères** ; ses attributs deviennent des colonnes."
+        },
+        {
+          "q": "Client 0,n — Passer — 1,1 Commande : MLD ?",
+          "r": "Client (**numClient**, …) ; Commande (**numCommande**, dateCommande, #numClient)."
+        },
+        {
+          "q": "Que change un 0,1 au lieu d'un 1,1 dans la règle 2 ?",
+          "r": "La clé étrangère devient **facultative** (peut être NULL) ; avec 1,1 on ajoute `NOT NULL` en SQL."
+        },
+        {
+          "q": "Ternaire sans CIF : MLD ?",
+          "r": "Une table dont la clé primaire est formée des **trois clés étrangères** : Observation (**#pseudo, #idEspece, #idZone**, dateHeure)."
+        },
+        {
+          "q": "Ternaire avec CIF : MLD ?",
+          "r": "La **cible** de la CIF **sort de la clé** mais reste en clé étrangère : Garde (**#code, date**, #matricule)."
+        },
+        {
+          "q": "Identification relative 1,1(R) : MLD ?",
+          "r": "La clé de l'entité forte **entre dans la clé** de l'entité faible : Chambre (**#code, num**, nbPlaces)."
+        },
+        {
+          "q": "Entité fictive : MLD ?",
+          "r": "**Pas de table** ; son identifiant devient une **simple colonne sans #** dans la table de l'association (ex. `saison`, `date`)."
+        },
+        {
+          "q": "Réflexive 0,1 / 0,n : MLD ?",
+          "r": "Une **clé étrangère vers la même table**, renommée avec le rôle : Joueur (**licence**, …, #licence_parraine)."
+        },
+        {
+          "q": "Réflexive 0,n / 0,n : MLD ?",
+          "r": "Une **table** contenant **deux fois** la clé (renommée) : Partenariat (**#numAffiliation, #numAffiliation_1**, libelle, dateSignature)."
+        },
+        {
+          "q": "Héritage : traduction du cours ?",
+          "r": "Une table par entité ; chaque fille reprend la clé de la mère, **à la fois clé primaire et clé étrangère** : Docteur (**#idPersonnel**, specialite)."
+        },
+        {
+          "q": "Deux autres traductions possibles de l'héritage ?",
+          "r": "**Tout dans la mère** (colonne de type + colonnes NULL) ou **seulement les filles** (attributs de la mère recopiés)."
+        },
+        {
+          "q": "Quelles contraintes du MCD ne se voient pas dans le MLD ?",
+          "r": "Inclusions, exclusions, simultanéité, minimums 1 côté n, maximums précis (2,2 ; 3,6) et règles de gestion : à coder en SQL (`CHECK`, triggers…)."
+        },
+        {
+          "q": "Comment traduire une inclusion garde ⊆ rattache en SQL ?",
+          "r": "Par une **clé étrangère composée** : `FOREIGN KEY (code, matricule) REFERENCES rattache(code, matricule)`."
+        },
+        {
+          "q": "Une table référence Chambre (**#code, num**). Combien de colonnes pour la clé étrangère ?",
+          "r": "**Deux** : `FOREIGN KEY (code, num) REFERENCES chambre(code, num)`."
+        },
+        {
+          "q": "Match 2,2 — resultat — 0,n Equipe : table ou clé étrangère ?",
+          "r": "**Table** : aucun côté n'a un maximum de 1 (2 > 1). Resultat (**#id, #numAffiliation, #categorie**, score)."
+        },
+        {
+          "q": "Que signifie `CLE_ABSENTE` dans le MLD généré par Looping ?",
+          "r": "Une entité du MCD (souvent la fictive) **n'a pas d'identifiant souligné**."
+        },
+        {
+          "q": "Une table d'association a une clé « trop longue » dans une ternaire. Cause probable ?",
+          "r": "La **CIF** est absente ou mal reliée dans le MCD."
+        },
+        {
+          "q": "Pourquoi dit-on que le MLD aide à vérifier le MCD ?",
+          "r": "La traduction est mécanique : si le MLD obtenu est absurde (table en trop, clé bizarre), c'est que le **MCD est faux**."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Client 0,n — Passer — 1,1 Commande. Quel est le MLD correct ?",
+          "choix": [
+            "Client (numClient, #numCommande) ; Commande (numCommande)",
+            "Client (numClient) ; Commande (numCommande, #numClient)",
+            "Client (numClient) ; Commande (numCommande) ; Passer (#numClient, #numCommande)",
+            "Commande (numClient, numCommande)"
+          ],
+          "bonne": 1,
+          "explication": "**Règle 2** : la clé étrangère va dans la table côté **1,1** (Commande). Mettre la commande dans Client ne permettrait qu'une commande par client ; créer une table Passer est inutile (table en trop)."
+        },
+        {
+          "q": "Etudiant 0,n — Suivre (note) — 0,n UE. Quel est le MLD de Suivre ?",
+          "choix": [
+            "Suivre (#numEtudiant, #codeUE, note) avec clé (numEtudiant, codeUE)",
+            "Une colonne #codeUE dans Etudiant",
+            "Une colonne #numEtudiant dans UE",
+            "Suivre (idSuivre, note)"
+          ],
+          "bonne": 0,
+          "explication": "**Règle 3** : n des deux côtés ⇒ table dont la clé est **composée des deux clés étrangères**, et qui garde l'attribut `note`. Un identifiant artificiel idSuivre perdrait l'unicité du couple."
+        },
+        {
+          "q": "Garde : ternaire Service, Medecin, (Date), avec CIF Service + Date → Medecin. Quelle est la clé primaire de Garde ?",
+          "choix": [
+            "(code, matricule, date)",
+            "(code, date)",
+            "(matricule, date)",
+            "(code, matricule)"
+          ],
+          "bonne": 1,
+          "explication": "La **cible** de la CIF (le médecin) **sort de la clé** : pour un service et une date, un seul médecin. La clé est donc (**code, date**), et `matricule` reste en clé étrangère hors clé."
+        },
+        {
+          "q": "Dans Garde (**#code, date**, #matricule), pourquoi `date` n'a-t-il pas de # ?",
+          "choix": [
+            "Parce que c'est une erreur",
+            "Parce que (Date) est une entité fictive : il n'existe pas de table Date à référencer",
+            "Parce que les dates ne peuvent pas être des clés étrangères",
+            "Parce que date est un mot réservé"
+          ],
+          "bonne": 1,
+          "explication": "Une entité fictive **ne devient pas une table** : son identifiant devient une simple colonne, sans # puisqu'il n'y a rien à référencer."
+        },
+        {
+          "q": "Service 0,n — contient — 1,1(R) Chambre. Quel est le MLD de Chambre ?",
+          "choix": [
+            "Chambre (num, nbPlaces, #code)",
+            "Chambre (#code, num, nbPlaces) avec clé (code, num)",
+            "Chambre (idChambre, num, nbPlaces, #code)",
+            "Chambre (num, nbPlaces) et contient (#code, #num)"
+          ],
+          "bonne": 1,
+          "explication": "L'identification relative fait **entrer la clé de l'entité forte** dans la clé de l'entité faible : clé (**code, num**). Ainsi chaque service peut avoir sa chambre 12."
+        },
+        {
+          "q": "Médecin : réflexive Encadre, 0,1 estEncadrePar / 0,n encadre. MLD ?",
+          "choix": [
+            "Une table Encadre (#matricule, #matricule_1)",
+            "Medecin (matricule, nom, #matricule_referent)",
+            "Medecin (matricule, nom, #matricule) — la même colonne sert deux fois",
+            "Rien : les réflexives ne se traduisent pas"
+          ],
+          "bonne": 1,
+          "explication": "Avec un **0,1**, c'est la **règle 2** appliquée à la même table : une clé étrangère vers Medecin, **renommée** selon le rôle. Une table ne serait nécessaire qu'en 0,n / 0,n."
+        },
+        {
+          "q": "Match 2,2 — resultat (score) — 0,n Equipe. Comment traduire resultat ?",
+          "choix": [
+            "Deux clés étrangères #equipe1 et #equipe2 dans Match, obligatoirement",
+            "Une table Resultat dont la clé est (id du match, clé de l'équipe), avec score",
+            "Une clé étrangère #id dans Equipe",
+            "Aucune traduction"
+          ],
+          "bonne": 1,
+          "explication": "Aucun côté n'a un **maximum de 1** (2 et n) : c'est la **règle 3**, une table Resultat (**#id, #numAffiliation, #categorie**, score). La clé d'Equipe compte deux colonnes à cause de son identification relative."
+        },
+        {
+          "q": "Héritage Personnel → Infirmier (statut). Selon la méthode du cours, quelle est la table Infirmier ?",
+          "choix": [
+            "Infirmier (idInfirmier, statut)",
+            "Infirmier (#idPersonnel, statut) avec idPersonnel clé primaire",
+            "Infirmier (idPersonnel, nom, prenom, statut) sans lien avec Personnel",
+            "Pas de table, statut va dans Personnel"
+          ],
+          "bonne": 1,
+          "explication": "Une table par fille, dont la clé est **celle de la mère**, à la fois **clé primaire et clé étrangère**. Les autres réponses correspondent à d'autres stratégies ou à une erreur (identifiant propre)."
+        },
+        {
+          "q": "Laquelle de ces contraintes est **directement visible** dans un MLD ?",
+          "choix": [
+            "Une inclusion entre deux associations",
+            "Une exclusion X",
+            "Une identification relative",
+            "Une cardinalité 3,6"
+          ],
+          "bonne": 2,
+          "explication": "L'identification relative se voit dans la **clé composée** (#code, num). Inclusion, exclusion et cardinalités précises doivent être codées à part en SQL."
+        },
+        {
+          "q": "Dans le MLD généré par Looping, la table Capitaine a pour clé (#numAffiliation, #categorie, saison, #licence). Que faut-il corriger dans le MCD ?",
+          "choix": [
+            "Rien, c'est correct",
+            "Relier correctement la CIF Equipe + Saison → Joueur",
+            "Supprimer l'entité (Saison)",
+            "Passer Capitaine en 1,1"
+          ],
+          "bonne": 1,
+          "explication": "Avec une CIF bien reliée, la cible (le joueur) sort de la clé : Capitaine (**#numAffiliation, #categorie, saison**, #licence). Une clé « trop longue » signale une CIF manquante ou mal reliée."
+        },
+        {
+          "q": "Combien de tables donne ce MCD : Client 0,n — Passer — 1,1 Commande 1,n — Contenir — 0,n Produit ?",
+          "choix": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "bonne": 2,
+          "explication": "**4 tables** : Client, Commande et Produit (règle 1), plus Contenir (règle 3, n des deux côtés). Passer ne crée **pas** de table : elle devient la clé étrangère #numClient dans Commande (règle 2). Répondre 5, c'est créer une table Passer en trop."
+        },
+        {
+          "q": "Vrai ou faux : une association 1,1 — 1,1 (rare) peut se traduire en fusionnant les deux entités ou par une clé étrangère d'un côté.",
+          "choix": [
+            "Vrai",
+            "Faux"
+          ],
+          "bonne": 0,
+          "explication": "**Vrai** : chaque occurrence est liée à exactement une occurrence de l'autre ; on peut fusionner les tables ou mettre une clé étrangère `UNIQUE` d'un côté. Ce cas est rare et souvent le signe qu'il s'agit d'une seule entité."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Appliquer les trois règles : club de sport",
+          "niveau": 1,
+          "enonce": "Traduis ce MCD en MLD, en indiquant pour chaque table la règle appliquée.\n\n```mermaid\nflowchart TB\n  ADH[\"<b>Adherent</b><br/>numAdherent 🔑<br/>nomAdherent<br/>prenomAdherent\"]\n  INS([\"Inscrire<br/>dateInscription\"])\n  COU[\"<b>Cours</b><br/>codeCours 🔑<br/>intitule<br/>jour<br/>heure\"]\n  ANI([\"Animer\"])\n  COA[\"<b>Coach</b><br/>idCoach 🔑<br/>nomCoach\"]\n  LIE([\"AvoirLieu\"])\n  SAL[\"<b>Salle</b><br/>numSalle 🔑<br/>capacite\"]\n  PAR([\"Parrainer\"])\n  ADH ---|\"0,n\"| INS\n  INS ---|\"0,n\"| COU\n  COU ---|\"1,1\"| ANI\n  ANI ---|\"0,n\"| COA\n  COU ---|\"1,1\"| LIE\n  LIE ---|\"0,n\"| SAL\n  ADH ---|\"0,1 estParrainePar\"| PAR\n  ADH ---|\"0,n parraine\"| PAR\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  class ADH,COU,COA,SAL ent\n  class INS,ANI,LIE,PAR asso\n```",
+          "correction": "- Adherent (**numAdherent**, nomAdherent, prenomAdherent, #numAdherent_parrain) : **règle 1** + réflexive 0,1 / 0,n traduite par une clé étrangère vers la même table, renommée avec le rôle (NULL si pas de parrain).\n- Coach (**idCoach**, nomCoach) : règle 1.\n- Salle (**numSalle**, capacite) : règle 1.\n- Cours (**codeCours**, intitule, jour, heure, #idCoach, #numSalle) : règle 1 + **règle 2** deux fois (Animer et AvoirLieu sont en 1,1 côté Cours : pas de table, des clés étrangères dans Cours).\n- Inscrire (**#numAdherent, #codeCours**, dateInscription) : **règle 3** (0,n des deux côtés), l'attribut de l'association devient une colonne.\n\nBilan : 5 tables pour 4 entités et 4 associations ; seule Inscrire devient une table."
+        },
+        {
+          "titre": "Ligue régionale de handball : du MCD au MLD",
+          "niveau": 3,
+          "enonce": "Voici le MCD corrigé par le professeur (liste des éléments) :\n\n- **Club** (numAffiliation, nom, ville). **Partenariat** : réflexive sur Club, 0,n des deux côtés, avec libelle et dateSignature.\n- **Equipe** (categorie, nvCompetition). **Appartient** : Club 1,n — Equipe **1,1(R)** (deux clubs peuvent avoir chacun leur équipe U15).\n- **Gymnase** (code, adresse, capacite). **Match** (id, date). **Heberge** : Match 1,1 — Gymnase 0,n.\n- **resultat** : Match **2,2** — Equipe 0,n, avec score.\n- **Joueur** (licence, nom, prenom, dateNaissance). **Parraine** : réflexive sur Joueur, 0,1 `estParrainePar` / 0,n `parraine`.\n- **(Saison)** : entité fictive (saison).\n- **FaitPartie** : ternaire Joueur, Equipe, (Saison), avec numMaillot ; **CIF Joueur + Saison → Equipe**.\n- **Capitaine** : ternaire Equipe, (Saison), Joueur ; **CIF Equipe + Saison → Joueur**.\n\n1. Donne le MLD complet.\n2. Combien de colonnes a la clé d'Equipe ? Quelles conséquences sur les autres tables ?",
+          "correction": "1. MLD :\n- Club (**numAffiliation**, nom, ville)\n- Partenariat (**#numAffiliation, #numAffiliation_1**, libelle, dateSignature) : réflexive n-n → table avec deux fois la clé.\n- Equipe (**#numAffiliation, categorie**, nvCompetition) : identification relative.\n- Gymnase (**code**, adresse, capacite)\n- Match (**id**, date, #code) : Heberge est en 1,1 côté Match → règle 2.\n- Resultat (**#id, #numAffiliation, #categorie**, score) : 2,2 / 0,n, aucun maximum à 1 → table.\n- Joueur (**licence**, nom, prenom, dateNaissance, #licence_parraine) : réflexive 0,1 → clé étrangère renommée.\n- FaitPartie (**#licence, saison**, #numAffiliation, #categorie, numMaillot) : la cible de la CIF (l'équipe) sort de la clé ; `saison` sans # (fictive).\n- Capitaine (**#numAffiliation, #categorie, saison**, #licence) : la cible (le joueur) sort de la clé.\n\nPas de table Saison (fictive), pas de table Appartient ni Heberge (règle 2), pas de table Parraine (0,1).\n\n2. La clé d'Equipe a **deux colonnes** (numAffiliation, categorie). Toute table qui référence une équipe (Resultat, FaitPartie, Capitaine) doit donc porter **les deux** colonnes, et la clé étrangère SQL est **composée** : `FOREIGN KEY (numAffiliation, categorie) REFERENCES equipe(numAffiliation, categorie)`.\n\nErreurs vues en cours sur le MLD généré : (Saison) sans identifiant (`CLE_ABSENTE`), FaitPartie non reliée à la saison, CIF de Capitaine non prise en compte, Partenariat sans ses attributs, `idEquipe` au lieu de `categorie`, matchs absents."
+        },
+        {
+          "titre": "Organisme de formation : du MCD au MLD",
+          "niveau": 2,
+          "enonce": "À partir du MCD corrigé ci-dessous, écris le MLD.\n\n![MCD corrigé de l'organisme de formation](ressources/7b/img/mcd-organisme-formation-session.png)\n\nRappels : Module est identifié relativement à Formation (1,1(R)) ; Session aussi (1,1(R) via Ouvrir) ; Prerequis est une réflexive n-n sur Module ; Equivalente une réflexive n-n sur Formation ; Responsable est en 1,1 côté Session.",
+          "correction": "- Formation (**codeFormation**, intituleFormation, nbHeuresTotalFormation)\n- Module (**#codeFormation, numeroModule**, titreModule, dureeModule) : identification relative.\n- Prerequis (**#codeFormation, #numeroModule, #codeFormation_1, #numeroModule_1**) : réflexive n-n sur une entité à clé composée → **quatre** colonnes.\n- Equivalente (**#codeFormation, #codeFormation_1**)\n- Formateur (**matriculeFormateur**, nomFormateur, tarifHoraireFormateur)\n- Habiliter (**#matriculeFormateur, #codeFormation**, dateHabilitation) : règle 3.\n- Session (**#codeFormation, dateDemarrage**, #matriculeFormateur) : identification relative + Responsable (1,1 côté Session) traduit par une clé étrangère.\n- Apprenant (**numeroApprenant**, nomApprenant, mailApprenant)\n- Inscription (**#numeroApprenant, #codeFormation, #dateDemarrage**, certificationObtenue) : règle 3 ; la clé de Session compte deux colonnes.\n\nL'inclusion Responsable ⊆ Habiliter peut se coder par une clé étrangère composée `(matriculeFormateur, codeFormation)` de Session vers Habiliter. Si `nbHeuresTotalFormation` est la somme des durées des modules, il faut le retirer (attribut calculé)."
+        },
+        {
+          "titre": "Du MLD au SQL : commerce en ligne",
+          "niveau": 2,
+          "enonce": "Écris les `CREATE TABLE` (SQLite) correspondant à ce MLD, avec les clés et des contraintes `CHECK` utiles :\n\n- Client (**numClient**, nomClient, mailClient)\n- Commande (**numCommande**, dateCommande, #numClient)\n- Produit (**refProduit**, libelleProduit, prixCatalogue)\n- Contenir (**#numCommande, #refProduit**, quantite, prixUnitaire)\n\nQuestion subsidiaire : `prixUnitaire` dans Contenir n'est-il pas une redondance de `prixCatalogue` ? Et faut-il une colonne `montantTotal` dans Commande ?",
+          "correction": "```sql\nPRAGMA foreign_keys = ON;\n\nCREATE TABLE client (\n  numClient INTEGER PRIMARY KEY,\n  nomClient TEXT NOT NULL,\n  mailClient TEXT UNIQUE\n);\n\nCREATE TABLE commande (\n  numCommande  INTEGER PRIMARY KEY,\n  dateCommande TEXT NOT NULL,\n  numClient    INTEGER NOT NULL,          -- 1,1 côté Commande : obligatoire\n  FOREIGN KEY (numClient) REFERENCES client(numClient)\n);\n\nCREATE TABLE produit (\n  refProduit     TEXT PRIMARY KEY,\n  libelleProduit TEXT NOT NULL,\n  prixCatalogue  REAL CHECK (prixCatalogue >= 0)\n);\n\nCREATE TABLE contenir (\n  numCommande  INTEGER NOT NULL,\n  refProduit   TEXT NOT NULL,\n  quantite     INTEGER NOT NULL CHECK (quantite > 0),\n  prixUnitaire REAL NOT NULL CHECK (prixUnitaire >= 0),\n  PRIMARY KEY (numCommande, refProduit),\n  FOREIGN KEY (numCommande) REFERENCES commande(numCommande),\n  FOREIGN KEY (refProduit) REFERENCES produit(refProduit)\n);\n```\n\n- Ordre de création : tables référencées d'abord (client avant commande, commande et produit avant contenir).\n- `prixUnitaire` **n'est pas une redondance** : c'est le prix **au moment de la commande**, qui doit rester figé quand le prix catalogue change. Sans lui, modifier un prix changerait le montant des anciennes commandes.\n- `montantTotal` **est** une redondance : il se calcule par `SUM(quantite * prixUnitaire)` ; on ne le stocke pas.\n- La contrainte « une commande contient au moins un produit » (1,n) ne se code pas par une simple clé : il faudrait un trigger ou un contrôle applicatif."
+        },
+        {
+          "titre": "Diagnostiquer un MLD faux",
+          "niveau": 2,
+          "enonce": "Un étudiant a généré avec Looping le MLD suivant pour la ligue de handball. Pour chaque problème, indique l'erreur probable dans son MCD.\n\n1. `Saison` apparaît en rouge avec la mention `CLE_ABSENTE`.\n2. Licencie (**#licence, #numAffiliation, #categorie**, numMaillot) : la saison a disparu.\n3. Capitaine (**#numAffiliation, #categorie, saison, #licence**).\n4. Partenariat (**#numAffiliation, #numAffiliation_1**) : pas de libellé ni de date.\n5. Equipe (**idEquipe**, categorie, nvCompetition, #numAffiliation).\n6. Une table Heberge (**#id, #code**) en plus de Match.",
+          "correction": "1. L'entité fictive **(Saison)** n'a pas d'identifiant souligné : il faut souligner `saison`.\n2. L'association (FaitPartie / Licencie) **n'est pas reliée à (Saison)** : il manque la troisième patte. Résultat : un joueur ne pourrait avoir qu'un numéro de maillot par équipe pour toujours.\n3. La **CIF** Equipe + Saison → Joueur n'est pas (ou mal) reliée : la cible devrait sortir de la clé → Capitaine (**#numAffiliation, #categorie, saison**, #licence).\n4. Les **attributs** libelle et dateSignature n'ont pas été saisis dans l'ovale Partenariat.\n5. L'**identification relative** a été oubliée (et un identifiant artificiel ajouté) : la patte Equipe d'Appartient doit être en **1,1(R)** et l'identifiant d'Equipe est `categorie` → Equipe (**#numAffiliation, categorie**, nvCompetition).\n6. Heberge a été mise en **0,n** côté Match au lieu de **1,1** : une table en trop. Corrigé : Match (**id**, date, #code)."
+        },
+        {
+          "titre": "Héritage : trois traductions possibles",
+          "niveau": 2,
+          "enonce": "MCD : Personnel (numPersonnel, nomPersonnel, prenomPersonnel) se spécialise en **Titulaire** (dateEmbauche, salaireAnnuel) et **Interimaire** (tauxHoraire, typeContrat), contrainte **XT**. Seuls les titulaires sont rattachés à un Service (Titulaire 1,1 — Rattacher — 1,n Service) ; tous les personnels ont une Categorie (Personnel 1,1 — Appartenir — 1,n Categorie).\n\n1. Écris le MLD selon la méthode du cours (une table par entité).\n2. Écris-le selon la stratégie « tout dans la mère ». Quels inconvénients ?\n3. Écris-le selon la stratégie « seulement les filles ». Quel problème pose l'association Appartenir ?\n4. Comment garantir la contrainte XT en SQL avec la méthode du cours ?",
+          "correction": "1. Méthode du cours :\n- Categorie (**codeCategorie**, libelleCategorie)\n- Personnel (**numPersonnel**, nomPersonnel, prenomPersonnel, #codeCategorie)\n- Titulaire (**#numPersonnel**, dateEmbauche, salaireAnnuel, #numService)\n- Interimaire (**#numPersonnel**, tauxHoraire, typeContrat)\n- Service (**numService**, nomService)\n\n`numPersonnel` est à la fois clé primaire et clé étrangère dans les filles ; chaque association reste accrochée à **la bonne table** (Categorie sur Personnel, Service sur Titulaire).\n\n2. Tout dans la mère : Personnel (**numPersonnel**, nomPersonnel, prenomPersonnel, typePersonnel, dateEmbauche, salaireAnnuel, tauxHoraire, typeContrat, #codeCategorie, #numService). Inconvénients : beaucoup de **NULL** (un intérimaire n'a ni salaire ni service) ; il faut des `CHECK` pour interdire un service à un intérimaire.\n\n3. Seulement les filles : Titulaire (**numPersonnel**, nomPersonnel, prenomPersonnel, dateEmbauche, salaireAnnuel, #codeCategorie, #numService) et Interimaire (**numPersonnel**, nomPersonnel, prenomPersonnel, tauxHoraire, typeContrat, #codeCategorie). Appartenir est **dupliquée** dans les deux tables, et rien n'empêche le même numéro d'être à la fois titulaire et intérimaire (X non garanti) ; impossible si une autre table doit référencer « un personnel » quel qu'il soit.\n\n4. Le **X** (pas les deux) et le **T** (au moins un) ne se voient pas dans le MLD : on ajoute par exemple une colonne `typePersonnel CHECK (typePersonnel IN ('T', 'I'))` dans Personnel, et des triggers qui vérifient qu'un numéro n'est présent que dans la table fille correspondant à son type."
+        }
+      ]
+    },
+    {
+      "id": "cas-utilisation",
+      "titre": "Le diagramme de cas d'utilisation (UML)",
+      "resume": "Représenter les besoins fonctionnels : acteurs, cas d'utilisation, frontière du système, relations include et extend, et lien avec le MCD.",
+      "seances": "7B-7 (17 novembre 2026)",
+      "fiche": "06-cas-utilisation-uml.md",
+      "ressources": [
+        "ressources/7b/mediatheque-sujet-usecase-mcd.pdf",
+        "ressources/7b/personnels-sujet-usecase-mcd.pdf",
+        "ressources/7b/sigean-sud-sujet-usecase-mcd.pdf",
+        "ressources/7b/compagnie-aerienne-sujet-usecase-mcd.pdf"
+      ],
+      "flashcards": [
+        {
+          "q": "À quoi sert un diagramme de cas d'utilisation ?",
+          "r": "À représenter les **fonctionnalités** du système du point de vue de ses **utilisateurs** : qui fait quoi, et où s'arrête le système."
+        },
+        {
+          "q": "Différence entre diagramme de cas d'utilisation et MCD ?",
+          "r": "Le premier décrit des **actions** (verbes : « Enregistrer un emprunt ») ; le MCD décrit des **données** (noms : Emprunt)."
+        },
+        {
+          "q": "Qu'est-ce qu'un acteur ?",
+          "r": "Un **rôle** joué par une entité **extérieure** au système (humain ou autre système) qui interagit avec lui. Dessin : bonhomme."
+        },
+        {
+          "q": "Acteur principal / secondaire ?",
+          "r": "**Principal** : celui pour qui le cas produit un résultat (souvent à gauche). **Secondaire** : sollicité par le système pour réaliser le cas (à droite)."
+        },
+        {
+          "q": "Comment nomme-t-on un cas d'utilisation ?",
+          "r": "**Verbe à l'infinitif + complément** : « Consulter les emprunts à rendre »."
+        },
+        {
+          "q": "Que représente le rectangle du diagramme ?",
+          "r": "La **frontière du système**, nommée d'après l'application ; les acteurs sont à l'extérieur."
+        },
+        {
+          "q": "Que signifie «include» ?",
+          "r": "Le cas de base **inclut toujours** l'autre : sous-fonction **obligatoire**."
+        },
+        {
+          "q": "Sens de la flèche «include» ?",
+          "r": "Pointillé **du cas de base vers le cas inclus**."
+        },
+        {
+          "q": "Que signifie «extend» ?",
+          "r": "Le cas d'extension **complète parfois** le cas de base, **sous condition** : comportement **facultatif**."
+        },
+        {
+          "q": "Sens de la flèche «extend» ?",
+          "r": "Pointillé **du cas d'extension vers le cas de base** (inverse de l'include)."
+        },
+        {
+          "q": "Moyen mnémotechnique include / extend ?",
+          "r": "**IN**clude = **IN**dispensable (toujours) ; **EX**tend = **EX**ceptionnel (parfois, sous condition)."
+        },
+        {
+          "q": "Médiathèque : relation entre « Rattacher un adulte référent » et « Enregistrer un adhérent » ?",
+          "r": "**«extend»** (seulement si l'adhérent est mineur), flèche vers « Enregistrer un adhérent »."
+        },
+        {
+          "q": "Médiathèque : relation entre « Enregistrer un emprunt » et « Vérifier la validité de la carte » ?",
+          "r": "**«include»** : on vérifie toujours la carte, flèche vers « Vérifier la validité de la carte »."
+        },
+        {
+          "q": "« Contacter les adhérents » est-il un cas d'utilisation de la médiathèque ?",
+          "r": "**Non** : l'appel se fait hors du logiciel ; le cas est « Consulter les emprunts à rendre »."
+        },
+        {
+          "q": "Si l'énoncé ne cite aucun utilisateur, comment trouver les acteurs ?",
+          "r": "Les **déduire du fonctionnement** décrit : qui gère le personnel (service RH), qui saisit les réservations (agent)…"
+        },
+        {
+          "q": "Que deviennent « Enregistrer… », « Consulter… » et « Vérifier… » côté base de données ?",
+          "r": "Enregistrer → **données du MCD** ; Consulter → **requêtes SELECT** ; Vérifier → **contraintes** (inclusion, CHECK, trigger)."
+        },
+        {
+          "q": "Un acteur devient-il forcément une entité du MCD ?",
+          "r": "**Non**, seulement si l'on mémorise des informations sur lui (l'adhérent oui, le bibliothécaire non dans la médiathèque)."
+        },
+        {
+          "q": "Que contient la description textuelle d'un cas ?",
+          "r": "Nom, acteurs, **préconditions**, **scénario nominal**, scénarios **alternatifs**, **postconditions**."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "« Pour enregistrer un emprunt, le bibliothécaire vérifie toujours la validité de la carte. » Quelle relation ?",
+          "choix": [
+            "«Enregistrer un emprunt» «extend» «Vérifier la carte»",
+            "«Enregistrer un emprunt» «include» «Vérifier la carte»",
+            "«Vérifier la carte» «include» «Enregistrer un emprunt»",
+            "Une généralisation"
+          ],
+          "bonne": 1,
+          "explication": "La vérification est **systématique** : c'est un **include**, flèche du cas de base (Enregistrer un emprunt) vers le cas inclus."
+        },
+        {
+          "q": "« Lors du retour, l'état de l'exemplaire est mis à jour si cela est nécessaire. » Quelle relation, et dans quel sens ?",
+          "choix": [
+            "«Mettre à jour l'état» «extend» «Enregistrer le retour»",
+            "«Enregistrer le retour» «include» «Mettre à jour l'état»",
+            "«Enregistrer le retour» «extend» «Mettre à jour l'état»",
+            "Aucune relation"
+          ],
+          "bonne": 0,
+          "explication": "« Si cela est nécessaire » = **facultatif et conditionnel** : extend. La flèche part de l'**extension** (Mettre à jour l'état) et pointe vers le **cas de base** (Enregistrer le retour)."
+        },
+        {
+          "q": "Lequel de ces éléments est un acteur ?",
+          "choix": [
+            "La base de données de l'application",
+            "Le bibliothécaire",
+            "Enregistrer un livre",
+            "Le livre"
+          ],
+          "bonne": 1,
+          "explication": "Un acteur est un **rôle extérieur** qui interagit avec le système. La base fait partie du système ; « Enregistrer un livre » est un cas d'utilisation ; le livre est une donnée (entité du MCD)."
+        },
+        {
+          "q": "Comment nomme-t-on correctement un cas d'utilisation ?",
+          "choix": [
+            "Emprunt",
+            "Gestion des emprunts par le bibliothécaire",
+            "Enregistrer un emprunt",
+            "Table EMPRUNT"
+          ],
+          "bonne": 2,
+          "explication": "Un cas d'utilisation se nomme par un **verbe à l'infinitif + complément**. « Emprunt » est un nom d'entité, pas une action."
+        },
+        {
+          "q": "Dans le sujet SigeanSud, quel est le rôle de l'expert qui aide à identifier l'espèce d'un nouvel animal ?",
+          "choix": [
+            "Acteur principal",
+            "Acteur secondaire",
+            "Cas d'utilisation",
+            "Il ne figure pas sur le diagramme"
+          ],
+          "bonne": 1,
+          "explication": "L'expert est **sollicité** pour réaliser le cas (identifier l'espèce) mais n'en est pas le demandeur : **acteur secondaire**, placé à droite."
+        },
+        {
+          "q": "Vrai ou faux : on utilise «include» pour indiquer qu'une action se fait **après** une autre.",
+          "choix": [
+            "Vrai",
+            "Faux"
+          ],
+          "bonne": 1,
+          "explication": "**Faux** : le diagramme de cas d'utilisation ne décrit pas d'ordre chronologique. «include» signifie qu'une sous-fonction fait **toujours partie** du cas de base."
+        },
+        {
+          "q": "« Contacter les adhérents qui risquent une pénalité » : comment le représenter dans la médiathèque ?",
+          "choix": [
+            "Un cas « Contacter les adhérents » relié au bibliothécaire",
+            "Un cas « Consulter les emprunts à rendre sous 2 jours » ; l'appel se fait hors du logiciel",
+            "Un acteur « Téléphone »",
+            "Un «extend» de « Enregistrer un emprunt »"
+          ],
+          "bonne": 1,
+          "explication": "Le logiciel fournit **la liste** ; l'appel téléphonique est fait en dehors. Seul ce que fait le système est un cas d'utilisation."
+        },
+        {
+          "q": "Quelle phrase d'énoncé donne le plus probablement un «extend» ?",
+          "choix": [
+            "« Chaque titulaire est rattaché à un service. »",
+            "« Si le client réserve pour d'autres personnes, on enregistre chaque voyageur. »",
+            "« Toute liaison a deux aéroports différents. »",
+            "« Chaque départ utilise un avion. »"
+          ],
+          "bonne": 1,
+          "explication": "La tournure **« si… »** décrit un comportement **conditionnel** : « Enregistrer les voyageurs » «extend» « Enregistrer une réservation ». Les autres phrases sont des règles toujours vraies (include ou contraintes du MCD)."
+        },
+        {
+          "q": "Les actions « Vérifier que… » d'un diagramme de cas d'utilisation deviennent le plus souvent, côté base de données…",
+          "choix": [
+            "de nouvelles entités",
+            "des contraintes (inclusion, CHECK, clé étrangère, trigger)",
+            "des acteurs",
+            "des tables d'association"
+          ],
+          "bonne": 1,
+          "explication": "Une vérification n'ajoute pas de donnée : elle impose une **règle**. Exemple : « Vérifier que l'enclos accepte l'espèce » ↔ inclusion Occuper ⊆ Accepter."
+        },
+        {
+          "q": "Où place-t-on les acteurs sur le diagramme ?",
+          "choix": [
+            "Dans le rectangle du système",
+            "À l'extérieur du rectangle du système",
+            "Sur les flèches include",
+            "Dans une table à part"
+          ],
+          "bonne": 1,
+          "explication": "Les acteurs sont **extérieurs** au système : ils sont dessinés hors de la frontière, reliés aux cas par des traits pleins."
+        },
+        {
+          "q": "Un même employé est à la fois bibliothécaire et adhérent de la médiathèque. Combien d'acteurs dessiner ?",
+          "choix": [
+            "Un seul, puisque c'est la même personne",
+            "Deux : un acteur est un rôle, pas une personne",
+            "Aucun",
+            "Trois"
+          ],
+          "bonne": 1,
+          "explication": "Un acteur représente un **rôle** : la même personne peut jouer le rôle de bibliothécaire puis celui d'adhérent. On garde les deux acteurs."
+        },
+        {
+          "q": "Dans la compagnie aérienne, « Saisir les escales » et « Planifier un vol » : quelle relation ?",
+          "choix": [
+            "«Planifier un vol» «include» «Saisir les escales»",
+            "«Saisir les escales» «extend» «Planifier un vol» (si le vol n'est pas direct)",
+            "Aucune",
+            "Une généralisation"
+          ],
+          "bonne": 1,
+          "explication": "Un vol direct n'a pas d'escale : la saisie des escales est **facultative et conditionnelle**, donc un extend, flèche vers « Planifier un vol »."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Cas d'utilisation : médiathèque de Cholet",
+          "niveau": 2,
+          "enonce": "*Énoncé complet : voir la ressource « Énoncé : Médiathèque de Cholet ».*\n\nLe directeur veut une application pour : 1) enregistrer les nouveaux livres ; 2) enregistrer les nouveaux adhérents ; 3) consulter les livres disponibles et enregistrer l'emprunt ; 4) consulter chaque jour les emprunts non restitués 2 jours avant la date limite de retour, pour contacter les adhérents ; 5) faire une recherche multicritère sur les adhérents. Un adhérent mineur est rattaché à un adulte référent. La carte de prêt est valable un an. L'état d'un exemplaire papier est mis à jour au retour si nécessaire. Les adhérents peuvent télécharger des livres numérisés.\n\n1. Identifie les acteurs.\n2. Dessine le diagramme de cas d'utilisation avec les relations «include» et «extend» justifiées.",
+          "correction": "1. **Bibliothécaire** (acteur principal des fonctionnalités 1 à 5) et **Adhérent** (« quand un adhérent télécharge un livre numérisé » : il utilise lui-même l'application).\n\n2. Diagramme :\n\n```mermaid\nflowchart LR\n  BIB[\"🧍 Bibliothécaire\"]\n  ADH[\"🧍 Adhérent\"]\n  subgraph SYS[\"Application de gestion du fonds documentaire\"]\n    UC1([\"Enregistrer<br/>un livre\"])\n    UC2([\"Enregistrer<br/>un adhérent\"])\n    UC3([\"Rattacher un<br/>adulte référent\"])\n    UC4([\"Émettre une<br/>carte de prêt\"])\n    UC5([\"Renouveler la<br/>carte de prêt\"])\n    UC6([\"Enregistrer<br/>un emprunt\"])\n    UC7([\"Consulter les<br/>livres disponibles\"])\n    UC8([\"Vérifier la<br/>validité de la carte\"])\n    UC9([\"Enregistrer<br/>le retour\"])\n    UC10([\"Mettre à jour l'état<br/>de l'exemplaire\"])\n    UC11([\"Consulter les emprunts<br/>à rendre sous 2 jours\"])\n    UC12([\"Rechercher un adhérent<br/>(multicritère)\"])\n    UC13([\"Télécharger un<br/>livre numérique\"])\n  end\n  BIB --- UC1\n  BIB --- UC2\n  BIB --- UC5\n  BIB --- UC6\n  BIB --- UC9\n  BIB --- UC11\n  BIB --- UC12\n  ADH --- UC13\n  UC2 -.->|\"«include»\"| UC4\n  UC5 -.->|\"«include»\"| UC4\n  UC6 -.->|\"«include»\"| UC7\n  UC6 -.->|\"«include»\"| UC8\n  UC3 -.->|\"«extend»<br/>si mineur\"| UC2\n  UC10 -.->|\"«extend»<br/>si nécessaire\"| UC9\n```\n\nJustifications : la carte est valable un an, donc l'inscription **et** le renouvellement incluent son émission ; un emprunt inclut toujours la consultation des disponibilités et la vérification de la carte ; le rattachement d'un référent n'a lieu que pour un mineur (**extend**) ; la mise à jour de l'état n'a lieu « que si nécessaire » (**extend**). « Contacter les adhérents » n'est pas un cas : l'appel se fait hors du logiciel."
+        },
+        {
+          "titre": "Cas d'utilisation : les personnels",
+          "niveau": 2,
+          "enonce": "*Énoncé complet : voir la ressource « Énoncé : Les personnels ».*\n\nLe sujet ne cite aucun utilisateur. Il décrit des personnels titulaires (rattachés à un service, participant à des projets) et intérimaires (dépendant d'une agence, travaillant parfois sur des machines, ce qui exige un stage). Un service est dirigé par un de ses membres ; un projet est dirigé par un de ses participants, qui ne peut pas être chef de service. Pour chaque participation à un projet, on note les dates et la prime.\n\n1. Déduis les acteurs.\n2. Dessine le diagramme, en traduisant les contraintes de l'énoncé par des «include».",
+          "correction": "1. **Service RH** (il gère le personnel de l'entreprise : enregistrements, catégories, services, projets, agences, nominations, affectations) et **Chef de projet** (il saisit les participations à son projet : dates, prime).\n\n2. Diagramme :\n\n```mermaid\nflowchart LR\n  RH[\"🧍 Service RH\"]\n  CP[\"🧍 Chef de projet\"]\n  subgraph SYS[\"Gestion des personnels\"]\n  U1([\"Gérer les catégories<br/>professionnelles\"])\n  U2([\"Enregistrer un<br/>personnel titulaire\"])\n  U3([\"Rattacher à<br/>un service\"])\n  U4([\"Enregistrer un<br/>personnel intérimaire\"])\n  U5([\"Rattacher à<br/>une agence\"])\n  U6([\"Gérer les<br/>services\"])\n  U7([\"Nommer le chef<br/>d'un service\"])\n  U8([\"Vérifier qu'il est<br/>membre du service\"])\n  U9([\"Gérer les<br/>projets\"])\n  U10([\"Nommer le chef<br/>d'un projet\"])\n  U11([\"Vérifier qu'il participe<br/>et ne dirige aucun service\"])\n  U12([\"Gérer les<br/>agences d'intérim\"])\n  U13([\"Affecter un intérimaire<br/>à une machine\"])\n  U14([\"Vérifier qu'il<br/>a suivi un stage\"])\n  U15([\"Inscrire un<br/>intérimaire à un stage\"])\n  U16([\"Saisir une participation<br/>(dates, prime)\"])\n  end\n  RH --- U1\n  RH --- U2\n  RH --- U4\n  RH --- U6\n  RH --- U7\n  RH --- U9\n  RH --- U10\n  RH --- U12\n  RH --- U13\n  RH --- U15\n  CP --- U16\n  U2 -.->|\"«include»\"| U3\n  U4 -.->|\"«include»\"| U5\n  U7 -.->|\"«include»\"| U8\n  U10 -.->|\"«include»\"| U11\n  U13 -.->|\"«include»\"| U14\n  classDef acteur fill:#ffffff,stroke:#555,color:#222\n  classDef uc fill:#fff6d5,stroke:#b08900,color:#222\n  class RH,CP acteur\n  class U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16 uc\n```\n\nChaque «include» traduit une contrainte : un titulaire appartient toujours à un service, un intérimaire dépend toujours d'une agence, le chef de service doit en être membre, le chef de projet doit participer au projet et ne diriger aucun service, un intérimaire affecté à une machine doit avoir suivi un stage. Il n'y a pas d'«extend» : l'énoncé ne décrit pas de comportement facultatif."
+        },
+        {
+          "titre": "Cas d'utilisation : SigeanSud",
+          "niveau": 2,
+          "enonce": "*Énoncé complet : voir la ressource « SigeanSud : sujet et cas d'utilisation ».*\n\nL'application doit permettre : à l'administrateur de gérer les animaux (naissance, décès, déplacement, nourriture…) ; aux soignants de gérer les repas et les animaux qui dépendent d'eux (âge de l'animal le plus âgé, animaux plus âgés que la moyenne) ; au personnel d'entretien de gérer l'agencement des enclos. Le directeur veut connaître le nombre d'objets prêtés et achetés par catégorie, et avoir une trace des soignants. L'espèce d'un nouvel animal est identifiée avec l'aide d'un expert. Un animal ne peut occuper qu'un enclos qui accepte son espèce ; il ne reçoit que le menu type de son espèce.\n\n1. Liste les acteurs en distinguant principal et secondaire.\n2. Dessine le diagramme.\n3. Pour chaque «include», indique la contrainte du MCD correspondante.",
+          "correction": "1. Acteurs principaux : **Administrateur**, **Soignant**, **Personnel d'entretien**, **Directeur**. Acteur secondaire : **Expert**, sollicité pour identifier l'espèce.\n\n2. Diagramme :\n\n```mermaid\nflowchart LR\n  ADM[\"🧍 Administrateur\"]\n  SOI[\"🧍 Soignant\"]\n  ENT[\"🧍 Personnel d'entretien\"]\n  DIR[\"🧍 Directeur\"]\n  EXP[\"🧍 Expert (secondaire)\"]\n  subgraph SYS[\"Logiciel de gestion animalière\"]\n  A1([\"Enregistrer<br/>un animal\"])\n  A2([\"Identifier<br/>l'espèce\"])\n  A3([\"Enregistrer<br/>un décès\"])\n  A4([\"Déplacer<br/>un animal\"])\n  A5([\"Vérifier que l'enclos<br/>accepte l'espèce\"])\n  A6([\"Gérer enclos,<br/>espèces et menus\"])\n  A7([\"Saisir un repas\"])\n  A8([\"Consulter le menu<br/>type de l'espèce\"])\n  A9([\"Consulter ses animaux<br/>et les plus âgés\"])\n  A10([\"Gérer l'agencement<br/>des enclos\"])\n  A11([\"Consulter les objets<br/>prêtés / achetés\"])\n  A12([\"Consulter<br/>les soignants\"])\n  end\n  ADM --- A1\n  ADM --- A3\n  ADM --- A4\n  ADM --- A6\n  SOI --- A7\n  SOI --- A9\n  ENT --- A10\n  DIR --- A11\n  DIR --- A12\n  A2 --- EXP\n  A1 -.->|\"«include»\"| A2\n  A4 -.->|\"«include»\"| A5\n  A7 -.->|\"«include»\"| A8\n  classDef acteur fill:#ffffff,stroke:#555,color:#222\n  classDef uc fill:#fff6d5,stroke:#b08900,color:#222\n  class ADM,SOI,ENT,DIR,EXP acteur\n  class A1,A2,A3,A4,A5,A6,A7,A8,A9,A10,A11,A12 uc\n```\n\n3. Correspondances :\n- « Enregistrer un animal » «include» « Identifier l'espèce » ↔ **identification relative** de l'animal dans son espèce (1,1(R)) : son nom n'est unique que dans son espèce.\n- « Déplacer un animal » «include» « Vérifier que l'enclos accepte l'espèce » ↔ **inclusion** Occuper ⊆ Accepter.\n- « Saisir un repas » «include» « Consulter le menu type de l'espèce » ↔ **inclusion** : un animal ne reçoit que les menus de son espèce.\n\nLes « Consulter… » deviennent des requêtes (âge maximal, animaux plus âgés que la moyenne, comptages d'objets)."
+        },
+        {
+          "titre": "Cas d'utilisation : compagnie aérienne",
+          "niveau": 2,
+          "enonce": "*Énoncé complet : voir la ressource « Énoncé : Compagnie aérienne ».*\n\nLa compagnie gère sa flotte (avions et types), ses aéroports et leurs pistes, ses liaisons (aéroport de départ ≠ aéroport d'arrivée), ses vols (directs ou avec escales) et surtout ses départs, chacun effectué avec un avion et un équipage formé pour ce type d'avion. Chaque équipage a un commandant de bord. La compagnie enregistre des réservations pour un départ ; si le client réserve pour d'autres personnes, on enregistre chaque voyageur.\n\n1. Le sujet ne cite aucun utilisateur : déduis deux acteurs.\n2. Dessine le diagramme.",
+          "correction": "1. **Service des opérations** (flotte, aéroports, liaisons, vols, départs, équipages : « une compagnie aérienne ne gère que des départs ») et **Agent de réservation** (« pour un départ, la compagnie effectue des réservations »).\n\n2. Diagramme :\n\n```mermaid\nflowchart LR\n  OPS[\"🧍 Service des opérations\"]\n  AGT[\"🧍 Agent de réservation\"]\n  subgraph SYS[\"Système d'information de la compagnie\"]\n  C1([\"Gérer la flotte<br/>(avions, types)\"])\n  C2([\"Gérer les<br/>aéroports et pistes\"])\n  C3([\"Gérer les<br/>liaisons\"])\n  C4([\"Vérifier départ<br/>≠ arrivée\"])\n  C5([\"Planifier un vol\"])\n  C6([\"Saisir les<br/>escales\"])\n  C7([\"Programmer<br/>un départ\"])\n  C8([\"Affecter un avion<br/>et un équipage\"])\n  C9([\"Vérifier que l'équipage<br/>est formé pour le type\"])\n  C10([\"Gérer les<br/>équipages\"])\n  C11([\"Désigner le<br/>commandant de bord\"])\n  C12([\"Enregistrer<br/>une réservation\"])\n  C13([\"Enregistrer<br/>les voyageurs\"])\n  end\n  OPS --- C1\n  OPS --- C2\n  OPS --- C3\n  OPS --- C5\n  OPS --- C7\n  OPS --- C10\n  AGT --- C12\n  C3 -.->|\"«include»\"| C4\n  C6 -.->|\"«extend»<br/>si escales\"| C5\n  C7 -.->|\"«include»\"| C8\n  C8 -.->|\"«include»\"| C9\n  C10 -.->|\"«include»\"| C11\n  C13 -.->|\"«extend»<br/>si autres voyageurs\"| C12\n  classDef acteur fill:#ffffff,stroke:#555,color:#222\n  classDef uc fill:#fff6d5,stroke:#b08900,color:#222\n  class OPS,AGT acteur\n  class C1,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13 uc\n```\n\n- Les règles toujours vraies donnent des **include** : départ ≠ arrivée, avion + équipage pour tout départ, équipage formé pour le type, commandant désigné.\n- Les cas conditionnels donnent des **extend** : escales seulement si le vol n'est pas direct, voyageurs seulement si la réservation est pour d'autres personnes."
+        },
+        {
+          "titre": "Include ou extend ?",
+          "niveau": 1,
+          "enonce": "Pour chaque couple de cas, indique la relation («include» ou «extend») **et** le sens de la flèche.\n\n1. « Passer une commande » / « Vérifier le stock ».\n2. « Passer une commande » / « Appliquer un code promo » (le client en a parfois un).\n3. « Retirer de l'argent » / « Authentifier le client ».\n4. « Retirer de l'argent » / « Imprimer un ticket » (sur demande du client).\n5. « Enregistrer un adhérent » / « Rattacher un adulte référent » (adhérent mineur).\n6. « Programmer un départ » / « Affecter un avion et un équipage ».",
+          "correction": "1. **«include»** : Passer une commande → Vérifier le stock (toujours fait).\n2. **«extend»** : Appliquer un code promo → Passer une commande (facultatif).\n3. **«include»** : Retirer de l'argent → Authentifier le client (obligatoire).\n4. **«extend»** : Imprimer un ticket → Retirer de l'argent (sur demande).\n5. **«extend»** : Rattacher un adulte référent → Enregistrer un adhérent (si mineur).\n6. **«include»** : Programmer un départ → Affecter un avion et un équipage (tout départ en a).\n\nRègle : include = **toujours**, flèche depuis le cas de base ; extend = **parfois**, flèche depuis l'option vers le cas de base."
+        }
+      ]
+    },
+    {
+      "id": "etudes-de-cas",
+      "titre": "Études de cas corrigées",
+      "resume": "Médiathèque, Personnels, SigeanSud et Compagnie aérienne : de l'énoncé au MCD puis au MLD, avec la méthode d'examen et les motifs qui reviennent.",
+      "seances": "7B-7 (17 novembre 2026)",
+      "fiche": "07-etudes-de-cas.md",
+      "ressources": [
+        "ressources/7b/enonce-mediatheque.pdf",
+        "ressources/7b/mediatheque-sujet-usecase-mcd.pdf",
+        "ressources/7b/enonce-personnels.pdf",
+        "ressources/7b/personnels-sujet-usecase-mcd.pdf",
+        "ressources/7b/sigean-sud-sujet-usecase-mcd.pdf",
+        "ressources/7b/enonce-compagnie-aerienne.pdf",
+        "ressources/7b/compagnie-aerienne-sujet-usecase-mcd.pdf",
+        "ressources/7b/looping/mediatek.loo",
+        "ressources/7b/looping/personel.loo"
+      ],
+      "flashcards": [
+        {
+          "q": "Méthode d'examen pour une étude de cas, en 8 étapes ?",
+          "r": "Lire tout ; surligner (noir/bleu/vert/rouge) ; brouillon des noms ; cardinalités ; attributs ; contraintes ; règles de gestion écrites ; MLD."
+        },
+        {
+          "q": "Médiathèque : pourquoi deux entités Livre et Exemplaire ?",
+          "r": "Livre = l'**œuvre** (isbn, titre) ; Exemplaire = l'**objet acheté** (code, date d'achat). Un livre a plusieurs exemplaires."
+        },
+        {
+          "q": "Médiathèque : comment modéliser « un livre est papier ou numérisé » ?",
+          "r": "**Héritage XT** : Exemplaire → Papier (etat) / Numerique (dateDebutAcces, dateFinAcces)."
+        },
+        {
+          "q": "Médiathèque : comment modéliser le téléchargement ?",
+          "r": "**Ternaire** Telecharger (Adherent, Numerique, **(DateChargement)**), tout en 0,n : un adhérent peut retélécharger à une autre date."
+        },
+        {
+          "q": "Médiathèque : la date limite de retour est-elle stockée ?",
+          "r": "**Non** : dateEmprunt + 1 mois se **calcule**. On stocke seulement `dateRetour` (vide tant que le livre n'est pas rendu)."
+        },
+        {
+          "q": "Médiathèque : sur quelle entité porte l'emprunt ?",
+          "r": "Sur **Papier** (un exemplaire physique précis) : on n'emprunte pas un fichier."
+        },
+        {
+          "q": "Personnels : à quelle entité accrocher Categorie, Service et Agence ?",
+          "r": "Categorie → **Personnel** (tous) ; Service et Projet → **Titulaire** ; Agence, Machine, Stage → **Interimaire**."
+        },
+        {
+          "q": "Personnels : « le chef de projet doit être un membre participant » ?",
+          "r": "**Inclusion** Piloter ⊆ Participer (pivots Titulaire et Projet)."
+        },
+        {
+          "q": "Personnels : « … mais qui ne peut pas être chef d'un service » ?",
+          "r": "**Exclusion X** entre Diriger et Piloter, pivot Titulaire."
+        },
+        {
+          "q": "Personnels : « toutes les catégories sont utilisées » ?",
+          "r": "Cardinalité **1,n** côté Categorie."
+        },
+        {
+          "q": "SigeanSud : comment identifier un animal ?",
+          "r": "Par son **nomBapteme relativement à son espèce** : Appartenir en **1,1(R)** (TITI le canari ≠ TITI le ouistiti)."
+        },
+        {
+          "q": "SigeanSud : « garder une trace du passage d'un animal dans un lieu » ?",
+          "r": "**Ternaire** Occuper (Animal, Enclos, **(DateEntree)**) avec dateSortie ; CIF Animal + DateEntree → Enclos."
+        },
+        {
+          "q": "SigeanSud : où mettre « prêté ou acheté » ?",
+          "r": "Attribut **estPrete de CategorieObjet** : la règle du directeur interdit de mélanger prêtés et achetés dans une catégorie."
+        },
+        {
+          "q": "SigeanSud : « jamais plus de 3 spécialisations » ?",
+          "r": "Cardinalité **0,3** côté Soignant dans Specialiser."
+        },
+        {
+          "q": "Compagnie : pourquoi une entité TypeAvion ?",
+          "r": "Les nombres de places **dépendent du type**, pas de chaque avion : les mettre dans Avion serait redondant."
+        },
+        {
+          "q": "Compagnie : Vol, Départ, Réservation ?",
+          "r": "Vol = horaire **récurrent** (AF2621 du mardi) ; Départ = ce vol **à une date précise** (entité, il a un numéro) ; Réservation = porte sur **un départ**."
+        },
+        {
+          "q": "Compagnie : comment relier Liaison et Aeroport ?",
+          "r": "**Deux associations** Partir et Arriver, 1,1 côté Liaison ; « départ ≠ arrivée » est une règle de gestion."
+        },
+        {
+          "q": "Compagnie : cardinalités de la composition des équipages ?",
+          "r": "**3,6** (cabine) et **2,3** (pilotage) côté Equipage ; héritage XT Cabine / Pilotage ; commandant : Commander + inclusion dans ComposerPilotage."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Médiathèque : « Quand un adhérent télécharge un livre numérisé, la date de chargement est enregistrée. » Quelle modélisation ?",
+          "choix": [
+            "Un attribut dateChargement dans Adherent",
+            "Une binaire Adherent – Numerique avec l'attribut dateChargement",
+            "Une ternaire Adherent, Numerique, (DateChargement)",
+            "Une entité Telechargement identifiée par la date"
+          ],
+          "bonne": 2,
+          "explication": "Un adhérent peut télécharger **plusieurs fois** le même livre à des dates différentes : la date doit entrer dans l'identification, d'où l'entité fictive **(DateChargement)** et une ternaire. Une binaire n'autoriserait qu'un téléchargement par couple."
+        },
+        {
+          "q": "Médiathèque : comment savoir si un exemplaire papier est disponible ?",
+          "choix": [
+            "Avec un attribut estDisponible mis à jour à chaque emprunt",
+            "Il n'a aucun emprunt dont la dateRetour est vide",
+            "Avec la date limite de retour stockée",
+            "C'est impossible avec ce MCD"
+          ],
+          "bonne": 1,
+          "explication": "La disponibilité **se déduit** des emprunts (aucun emprunt en cours, c'est-à-dire sans dateRetour) : la stocker serait une redondance risquée."
+        },
+        {
+          "q": "Médiathèque : cardinalités de la réflexive Rattacher (adulte référent) ?",
+          "choix": [
+            "0,1 estRattacheA / 0,n estReferentDe",
+            "1,1 / 1,n",
+            "0,n / 0,n",
+            "2,2 / 0,n"
+          ],
+          "bonne": 0,
+          "explication": "Un adhérent (mineur) est rattaché à **au plus un** référent ; un majeur à aucun → 0,1. Un adulte peut être référent de 0 à n mineurs."
+        },
+        {
+          "q": "Personnels : « Une même personne ne peut appartenir qu'à un seul service. » Quelle cardinalité côté Titulaire dans Rattacher ?",
+          "choix": [
+            "0,n",
+            "1,n",
+            "1,1",
+            "0,1"
+          ],
+          "bonne": 2,
+          "explication": "Un seul service au maximum, et tout titulaire est rattaché à un service (« les titulaires sont rattachés à des services ») : **1,1**."
+        },
+        {
+          "q": "Personnels : « Certains intérimaires travaillent sur des machines ; ils doivent alors participer à un stage. » Quelle contrainte ?",
+          "choix": [
+            "Exclusion entre Travailler et Suivre",
+            "Inclusion Travailler ⊆ Suivre sur le pivot Interimaire",
+            "CIF Interimaire + Machine → Stage",
+            "Simultanéité"
+          ],
+          "bonne": 1,
+          "explication": "Tout intérimaire présent dans Travailler doit être présent dans Suivre : **inclusion**, sur le seul pivot Interimaire (l'énoncé ne lie pas un stage à une machine précise)."
+        },
+        {
+          "q": "Personnels : dans le MLD (méthode du cours), où se trouve la clé étrangère vers Service ?",
+          "choix": [
+            "Dans Personnel",
+            "Dans Titulaire",
+            "Dans une table Rattacher",
+            "Dans Interimaire"
+          ],
+          "bonne": 1,
+          "explication": "Rattacher concerne **les titulaires seulement** et est en 1,1 côté Titulaire : clé étrangère `#numService` dans **Titulaire**. La mettre dans Personnel autoriserait un service pour un intérimaire."
+        },
+        {
+          "q": "SigeanSud : quelle est la clé primaire de la table Animal ?",
+          "choix": [
+            "(nomBapteme)",
+            "(idAnimal)",
+            "(idEspece, nomBapteme)",
+            "(idEspece)"
+          ],
+          "bonne": 2,
+          "explication": "Identification relative : la clé de l'espèce entre dans la clé de l'animal → (**#idEspece, nomBapteme**). Le nom seul n'est pas unique (TITI le canari et TITI le ouistiti)."
+        },
+        {
+          "q": "SigeanSud : faut-il stocker l'âge des animaux pour répondre aux soignants ?",
+          "choix": [
+            "Oui, dans Animal",
+            "Oui, dans une table Age",
+            "Non, il se calcule à partir de dateNaissance",
+            "Non, car on ne peut pas le connaître"
+          ],
+          "bonne": 2,
+          "explication": "L'âge change tous les jours : il **se calcule** (date du jour − dateNaissance). Le stocker créerait une donnée fausse dès le lendemain."
+        },
+        {
+          "q": "SigeanSud : quelle est la clé de Occuper (Animal, Enclos, (DateEntree)) avec la CIF Animal + DateEntree → Enclos ?",
+          "choix": [
+            "(idEspece, nomBapteme, dateEntree)",
+            "(idEspece, nomBapteme, dateEntree, idEnclos)",
+            "(idEnclos, dateEntree)",
+            "(nomBapteme, idEnclos)"
+          ],
+          "bonne": 0,
+          "explication": "La cible de la CIF (l'enclos) **sort de la clé** ; il reste la clé de l'animal (deux colonnes) et la date : Occuper (**#idEspece, #nomBapteme, dateEntree**, #idEnclos, dateSortie)."
+        },
+        {
+          "q": "Compagnie aérienne : pourquoi Départ est-il une entité et non une ternaire Vol – (Date) ?",
+          "choix": [
+            "Parce qu'il a son propre identifiant (numéro unique) et ses attributs, et qu'il est lui-même relié à d'autres entités",
+            "Parce que les ternaires sont interdites",
+            "Parce que la date n'est pas importante",
+            "Parce que Vol est une entité fictive"
+          ],
+          "bonne": 0,
+          "explication": "L'énoncé dit qu'« un départ est identifié par un numéro unique » et qu'il porte plan de vol, météo, avion, équipage, réservations : c'est une **entité** reliée en 1,1 à Vol."
+        },
+        {
+          "q": "Compagnie aérienne : « Selon le type d'avion, un équipage est constitué de 3 à 6 personnels de cabine. » Cardinalité côté Equipage dans ComposerCabine ?",
+          "choix": [
+            "0,n",
+            "1,n",
+            "3,6",
+            "6,3"
+          ],
+          "bonne": 2,
+          "explication": "Une occurrence d'Equipage participe **au minimum 3 et au maximum 6 fois** : **3,6**. Elle ne se voit pas dans le MLD et devra être contrôlée en SQL."
+        },
+        {
+          "q": "Compagnie aérienne : combien d'associations entre Liaison et Aeroport ?",
+          "choix": [
+            "Une seule, avec un attribut type (départ / arrivée)",
+            "Deux : Partir et Arriver, chacune en 1,1 côté Liaison",
+            "Une ternaire Liaison, Aeroport, Aeroport",
+            "Aucune : les aéroports sont des attributs de Liaison"
+          ],
+          "bonne": 1,
+          "explication": "Une liaison a **un** aéroport de départ et **un** aéroport d'arrivée : deux rôles différents, donc deux associations (comme « participe » et « est MJ »). Au MLD : #codeAeroport_depart et #codeAeroport_arrivee."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Médiathèque de Cholet : MCD et MLD",
+          "niveau": 3,
+          "enonce": "*Énoncé complet : ressource « Énoncé : Médiathèque de Cholet ».*\n\nRésumé du cahier des charges :\n- Les nouveaux **exemplaires** sont enregistrés avec un code composé selon la classification Dewey et le rang d'arrivée ; on enregistre le titre, l'ISBN, la date de parution du livre et la date d'achat.\n- Un livre est soit un **exemplaire papier** (on enregistre son état : neuf, bon état, usagé, mis à jour au retour si nécessaire), soit **numérisé** (date de début et date de fin d'accès au téléchargement). Quand un adhérent **télécharge** un livre numérisé, la date de chargement est enregistrée.\n- Les **adhérents** sont identifiés par un code (rang d'inscription) ; on connaît nom, prénom, adresse, téléphone, mail, date de naissance, date d'adhésion. Un adhérent **mineur** est rattaché à un adhérent qui est l'**adulte référent**.\n- La **carte de prêt** nominative est valable un an à compter de sa date d'émission.\n- Chaque sortie de livre est un **emprunt**, identifié par un code, avec la date d'emprunt. La durée d'un prêt est d'un mois.\n\n1. Construis le MCD.\n2. Liste ce qu'on **ne stocke pas** et les règles de gestion.\n3. Donne le MLD.",
+          "correction": "1. MCD :\n\n```mermaid\nflowchart TB\n  LIV[\"<b>Livre</b><br/>isbn 🔑<br/>titre<br/>dateParution<br/>codeDewey\"]\n  EXE[\"<b>Exemplaire</b><br/>codeExemplaire 🔑<br/>dateAchat\"]\n  PAP[\"<b>Papier</b><br/>etat\"]\n  NUM[\"<b>Numerique</b><br/>dateDebutAcces<br/>dateFinAcces\"]\n  H{{\"XT\"}}\n  ADH[\"<b>Adherent</b><br/>codeAdherent 🔑<br/>nomAdherent<br/>prenomAdherent<br/>adresseAdherent<br/>telAdherent<br/>mailAdherent<br/>dateNaissance<br/>dateAdhesion\"]\n  CAR[\"<b>CartePret</b><br/>numCarte 🔑<br/>dateEmission\"]\n  EMP[\"<b>Emprunt</b><br/>codeEmprunt 🔑<br/>dateEmprunt<br/>dateRetour\"]\n  DCH[\"<b>(DateChargement)</b><br/>dateChargement 🔑\"]\n  COR([\"Correspondre\"])\n  TEL([\"Telecharger\"])\n  RAT([\"Rattacher\"])\n  DET([\"Detenir\"])\n  EFF([\"Effectuer\"])\n  CNC([\"Concerner\"])\n  LIV ---|\"1,n\"| COR\n  COR ---|\"1,1\"| EXE\n  PAP --- H\n  NUM --- H\n  H --> EXE\n  NUM ---|\"0,n\"| TEL\n  DCH ---|\"0,n\"| TEL\n  TEL ---|\"0,n\"| ADH\n  ADH ---|\"0,1 estRattacheA\"| RAT\n  ADH ---|\"0,n estReferentDe\"| RAT\n  CAR ---|\"1,1\"| DET\n  DET ---|\"1,n\"| ADH\n  EMP ---|\"1,1\"| EFF\n  EFF ---|\"0,n\"| ADH\n  EMP ---|\"1,1\"| CNC\n  CNC ---|\"0,n\"| PAP\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef fict fill:#fffbe6,stroke:#a68a00,stroke-dasharray:5,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  classDef her fill:#e8e8a0,stroke:#7a7a00,color:#222\n  class LIV,EXE,PAP,NUM,ADH,CAR,EMP ent\n  class DCH fict\n  class COR,TEL,RAT,DET,EFF,CNC asso\n  class H her\n```\n\nChoix expliqués :\n- **Livre** (l'œuvre) et **Exemplaire** (l'objet acheté) : Correspondre, Exemplaire 1,1 / Livre 1,n.\n- **Héritage XT** : un exemplaire est soit Papier (etat), soit Numerique (dates d'accès) ; les filles héritent de codeExemplaire.\n- **Telecharger** : ternaire avec l'entité fictive (DateChargement), tout en 0,n.\n- **Rattacher** : réflexive asymétrique, rôles estRattacheA (0,1) / estReferentDe (0,n).\n- **CartePret** est une entité car la carte est réémise chaque année (historique) : Detenir, Carte 1,1 / Adherent 1,n. Variante acceptable : un simple attribut dateEmissionCarte dans Adherent si l'on ne garde pas l'historique.\n- **Emprunt** est une entité (il a un code) : 1,1 vers Adherent (Effectuer), 1,1 vers **Papier** (Concerner).\n\n2. Non stocké (calculé) : date limite de retour = dateEmprunt + 1 mois ; fin de validité de la carte = dateEmission + 1 an ; disponibilité d'un exemplaire = aucun emprunt sans dateRetour. Règles de gestion : seul un adhérent mineur est rattaché, à un référent majeur ; un exemplaire papier n'a jamais deux emprunts en cours ; un emprunt exige une carte valide ; un téléchargement n'est possible qu'entre dateDebutAcces et dateFinAcces.\n\n3. MLD :\n- Livre (**isbn**, titre, dateParution, codeDewey)\n- Exemplaire (**codeExemplaire**, dateAchat, #isbn)\n- Papier (**#codeExemplaire**, etat)\n- Numerique (**#codeExemplaire**, dateDebutAcces, dateFinAcces)\n- Adherent (**codeAdherent**, nomAdherent, prenomAdherent, adresseAdherent, telAdherent, mailAdherent, dateNaissance, dateAdhesion, #codeAdherent_referent)\n- CartePret (**numCarte**, dateEmission, #codeAdherent)\n- Emprunt (**codeEmprunt**, dateEmprunt, dateRetour, #codeAdherent, #codeExemplaire)\n- Telecharger (**#codeAdherent, #codeExemplaire, dateChargement**)\n\nDans Emprunt, #codeExemplaire référence **Papier** ; dans Telecharger, il référence **Numerique** : c'est ce qui garantit qu'on n'emprunte que du papier et qu'on ne télécharge que du numérique.\n\nRemarque d'atomicité : codeExemplaire est la concaténation du code Dewey et du rang d'arrivée. On le garde comme identifiant car c'est le code métier imposé par l'énoncé, mais on pourrait aussi stocker séparément le rang d'arrivée et recomposer le code."
+        },
+        {
+          "titre": "Les personnels : MCD et MLD",
+          "niveau": 3,
+          "enonce": "*Énoncé complet : ressource « Énoncé : Les personnels ».*\n\nRésumé :\n- Les **personnels** (numéro, nom, prénom, adresse, code postal, localité, téléphone) se répartissent en **titulaires** (date d'embauche, salaire annuel) et **intérimaires** (taux horaire, type de contrat).\n- Ils appartiennent à une **catégorie** professionnelle (code, libellé). Toutes les catégories sont utilisées.\n- Les titulaires sont rattachés à des **services** (numéro, nom) ; une personne n'appartient qu'à un seul service. Un service est dirigé par un personnel qui doit obligatoirement être membre de ce service.\n- Les titulaires peuvent participer à des **projets** (code, nom, budget) ; pour chaque participation on note date de début, date de fin et prime. Chaque projet est dirigé par un chef qui doit obligatoirement participer au projet, mais qui ne peut pas être chef d'un service. Certains personnels sont chefs de plusieurs projets.\n- Les intérimaires dépendent d'une **agence** d'intérim (numéro, nom, adresse, code postal, localité, téléphone). Certains travaillent sur des **machines** spécialisées (numéro, désignation) ; ils doivent alors obligatoirement participer à un **stage** de formation (numéro, nom, durée).\n\n1. Construis le MCD en traduisant chaque contrainte.\n2. Donne le MLD.",
+          "correction": "1. MCD, en deux vues pour la lisibilité.\n\n**Vue 1 : héritage, catégories, services, projets**\n\n```mermaid\nflowchart TB\n  PER[\"<b>Personnel</b><br/>numPersonnel 🔑<br/>nomPersonnel<br/>prenomPersonnel<br/>adressePersonnel<br/>cpPersonnel<br/>localitePersonnel<br/>telPersonnel\"]\n  CAT[\"<b>Categorie</b><br/>codeCategorie 🔑<br/>libelleCategorie\"]\n  TIT[\"<b>Titulaire</b><br/>dateEmbauche<br/>salaireAnnuel\"]\n  INT[\"<b>Interimaire</b><br/>tauxHoraire<br/>typeContrat\"]\n  H{{\"XT\"}}\n  SER[\"<b>Service</b><br/>numService 🔑<br/>nomService\"]\n  PRO[\"<b>Projet</b><br/>codeProjet 🔑<br/>nomProjet<br/>budget\"]\n  APP([\"Appartenir\"])\n  RAT([\"Rattacher\"])\n  DIR([\"Diriger\"])\n  PAR([\"Participer<br/>dateDebut<br/>dateFin<br/>prime\"])\n  PIL([\"Piloter\"])\n  I1((\"I1\"))\n  I2((\"I2\"))\n  XC((\"X\"))\n  PER ---|\"1,1\"| APP\n  APP ---|\"1,n\"| CAT\n  TIT --- H\n  INT --- H\n  H --> PER\n  TIT ---|\"1,1\"| RAT\n  RAT ---|\"1,n\"| SER\n  TIT ---|\"0,1\"| DIR\n  DIR ---|\"1,1\"| SER\n  TIT ---|\"0,n\"| PAR\n  PAR ---|\"1,n\"| PRO\n  TIT ---|\"0,n\"| PIL\n  PIL ---|\"1,1\"| PRO\n  DIR -.- I1\n  I1 -.->|\"⊆\"| RAT\n  PIL -.- I2\n  I2 -.->|\"⊆\"| PAR\n  DIR -.- XC\n  PIL -.- XC\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  classDef cont fill:#ffd9d9,stroke:#c0392b,color:#222\n  classDef her fill:#e8e8a0,stroke:#7a7a00,color:#222\n  class PER,CAT,TIT,INT,SER,PRO ent\n  class APP,RAT,DIR,PAR,PIL asso\n  class I1,I2,XC cont\n  class H her\n```\n\n**Vue 2 : intérimaires**\n\n```mermaid\nflowchart TB\n  INT[\"<b>Interimaire</b><br/>(fille de Personnel)<br/>tauxHoraire<br/>typeContrat\"]\n  AGE[\"<b>Agence</b><br/>numAgence 🔑<br/>nomAgence<br/>adresseAgence<br/>cpAgence<br/>localiteAgence<br/>telAgence\"]\n  MAC[\"<b>Machine</b><br/>numMachine 🔑<br/>designation\"]\n  STA[\"<b>Stage</b><br/>numStage 🔑<br/>nomStage<br/>duree\"]\n  DEP([\"Dependre\"])\n  TRA([\"Travailler\"])\n  SUI([\"Suivre\"])\n  I3((\"I3\"))\n  INT ---|\"1,1\"| DEP\n  DEP ---|\"0,n\"| AGE\n  INT ---|\"0,n\"| TRA\n  TRA ---|\"0,n\"| MAC\n  INT ---|\"0,n\"| SUI\n  SUI ---|\"0,n\"| STA\n  TRA -.- I3\n  I3 -.->|\"⊆ pivot Interimaire\"| SUI\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  classDef cont fill:#ffd9d9,stroke:#c0392b,color:#222\n  class INT,AGE,MAC,STA ent\n  class DEP,TRA,SUI asso\n  class I3 cont\n```\n\nTraduction des phrases rouges :\n- « se répartissent en » → héritage **XT** (toujours l'un, jamais les deux).\n- « toutes les catégories sont utilisées » → **1,n** côté Categorie.\n- « une même personne… un seul service » → **1,1** côté Titulaire dans Rattacher.\n- « dirigé par un personnel qui doit être membre » → Diriger (Service 1,1 / Titulaire 0,1) + **I1** : Diriger ⊆ Rattacher.\n- « chef de projet… doit participer » → Piloter (Projet 1,1 / Titulaire 0,n) + **I2** : Piloter ⊆ Participer ; Projet en 1,n dans Participer (il a au moins son chef).\n- « ne peut pas être chef d'un service » → **X** entre Diriger et Piloter, pivot Titulaire.\n- « doivent obligatoirement participer à un stage » → **I3** : Travailler ⊆ Suivre, pivot Interimaire.\n\n2. MLD :\n- Categorie (**codeCategorie**, libelleCategorie)\n- Personnel (**numPersonnel**, nomPersonnel, prenomPersonnel, adressePersonnel, cpPersonnel, localitePersonnel, telPersonnel, #codeCategorie)\n- Titulaire (**#numPersonnel**, dateEmbauche, salaireAnnuel, #numService)\n- Interimaire (**#numPersonnel**, tauxHoraire, typeContrat, #numAgence)\n- Service (**numService**, nomService, #numPersonnel_chef)\n- Projet (**codeProjet**, nomProjet, budget, #numPersonnel_chef)\n- Participer (**#numPersonnel, #codeProjet**, dateDebut, dateFin, prime)\n- Agence (**numAgence**, nomAgence, adresseAgence, cpAgence, localiteAgence, telAgence)\n- Machine (**numMachine**, designation)\n- Travailler (**#numPersonnel, #numMachine**)\n- Stage (**numStage**, nomStage, duree)\n- Suivre (**#numPersonnel, #numStage**)\n\nI1 et I2 peuvent se coder par des clés étrangères composées (le chef de Projet référence le couple de Participer) ; X et I3 par des triggers. Attention en SQL : Service référence Titulaire (chef) et Titulaire référence Service : l'une des deux clés étrangères doit pouvoir être NULL au moment de l'insertion."
+        },
+        {
+          "titre": "SigeanSud : MCD et MLD",
+          "niveau": 3,
+          "enonce": "*Énoncé complet : ressource « SigeanSud : sujet et cas d'utilisation ».*\n\nRésumé de l'exposé des besoins :\n- Chaque **animal** reçoit un nom de baptême qui le repère **par rapport aux autres animaux de son espèce** ; un nom n'est jamais réutilisé dans la même espèce, même après décès. Un expert identifie son **espèce**.\n- Les **enclos** ont une superficie et un nom. Il faut connaître les espèces qui peuvent **cohabiter** et les espèces **acceptées** par chaque enclos. On garde une **trace du passage** d'un animal dans un enclos. Pour qu'un animal occupe un enclos, l'enclos doit accepter son espèce.\n- Les enclos sont agrémentés d'objets de différentes **catégories** ; certains sont prêtés, d'autres achetés, mais jamais les deux dans une même catégorie. Le directeur veut le nombre d'objets prêtés et achetés par catégorie et par enclos.\n- Chaque animal reçoit un repas conforme à un **menu type** spécifique de son espèce (quantité recommandée) ; à chaque repas on note la date, l'heure et la quantité distribuée. Un animal ne reçoit que le menu de son espèce.\n- Les **soignants** (matricule, nom, prénom, adresse, téléphone) sont spécialisés dans au plus 3 espèces. Ils gèrent les animaux qui **dépendent** d'eux et veulent l'âge de l'animal le plus âgé.\n\n1. Construis le MCD.\n2. Donne le MLD.",
+          "correction": "1. MCD, en deux vues.\n\n**Vue 1 : animaux, enclos, objets**\n\n```mermaid\nflowchart TB\n  ESP[\"<b>Espece</b><br/>idEspece 🔑<br/>nomEspece\"]\n  ANI[\"<b>Animal</b><br/>nomBapteme 🔑 relatif<br/>dateNaissance<br/>dateArrivee<br/>dateDeces\"]\n  ENC[\"<b>Enclos</b><br/>idEnclos 🔑<br/>nomEnclos<br/>superficie\"]\n  COB[\"<b>CategorieObjet</b><br/>idCategorie 🔑<br/>libelleCategorie<br/>estPrete\"]\n  DEN[\"<b>(DateEntree)</b><br/>dateEntree 🔑\"]\n  APP([\"Appartenir\"])\n  COH([\"Cohabiter\"])\n  ACC([\"Accepter\"])\n  OCC([\"Occuper<br/>dateSortie\"])\n  AGR([\"Agrementer<br/>quantite\"])\n  CIF1((\"CIF\"))\n  I1((\"I1\"))\n  ANI ---|\"1,1 (R)\"| APP\n  APP ---|\"0,n\"| ESP\n  ESP ---|\"0,n\"| COH\n  ESP ---|\"0,n\"| COH\n  ENC ---|\"0,n\"| ACC\n  ACC ---|\"0,n\"| ESP\n  ANI ---|\"0,n\"| OCC\n  DEN ---|\"0,n\"| OCC\n  OCC ---|\"0,n\"| ENC\n  ANI -.- CIF1\n  DEN -.- CIF1\n  CIF1 -.-> ENC\n  OCC -.- I1\n  I1 -.->|\"⊆\"| ACC\n  ENC ---|\"0,n\"| AGR\n  AGR ---|\"0,n\"| COB\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef fict fill:#fffbe6,stroke:#a68a00,stroke-dasharray:5,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  classDef cont fill:#ffd9d9,stroke:#c0392b,color:#222\n  class ESP,ANI,ENC,COB ent\n  class DEN fict\n  class APP,COH,ACC,OCC,AGR asso\n  class CIF1,I1 cont\n```\n\n**Vue 2 : nourriture et soignants**\n\n```mermaid\nflowchart TB\n  ESP[\"<b>Espece</b><br/>idEspece 🔑\"]\n  ANI[\"<b>Animal</b><br/>nomBapteme 🔑 relatif\"]\n  MEN[\"<b>MenuType</b><br/>idMenu 🔑<br/>libelleMenu<br/>quantiteRecommandee\"]\n  DRE[\"<b>(DateRepas)</b><br/>dateHeureRepas 🔑\"]\n  SOI[\"<b>Soignant</b><br/>matricule 🔑<br/>nomSoignant<br/>prenomSoignant<br/>adresseSoignant<br/>telSoignant\"]\n  APP([\"Appartenir\"])\n  SPE([\"Specifique\"])\n  REP([\"Repas<br/>quantiteDistribuee\"])\n  SPZ([\"Specialiser\"])\n  DEP([\"Dependre\"])\n  CIF2((\"CIF\"))\n  I2((\"I2\"))\n  ANI ---|\"1,1 (R)\"| APP\n  APP ---|\"0,n\"| ESP\n  MEN ---|\"1,1\"| SPE\n  SPE ---|\"0,n\"| ESP\n  ANI ---|\"0,n\"| REP\n  DRE ---|\"0,n\"| REP\n  REP ---|\"0,n\"| MEN\n  ANI -.- CIF2\n  DRE -.- CIF2\n  CIF2 -.-> MEN\n  REP -.- I2\n  I2 -.->|\"⊆\"| APP\n  SOI ---|\"0,3\"| SPZ\n  SPZ ---|\"0,n\"| ESP\n  SOI ---|\"0,n\"| DEP\n  DEP ---|\"0,n\"| ANI\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef fict fill:#fffbe6,stroke:#a68a00,stroke-dasharray:5,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  classDef cont fill:#ffd9d9,stroke:#c0392b,color:#222\n  class ESP,ANI,MEN,SOI ent\n  class DRE fict\n  class APP,SPE,REP,SPZ,DEP asso\n  class CIF2,I2 cont\n```\n\nPoints clés :\n- Animal identifié **relativement** à Espece (1,1(R)) : TITI le canari et TITI le ouistiti coexistent ; un animal décédé reste en base (dateDeces), donc son nom reste pris.\n- Cohabiter : réflexive **symétrique**, sans rôles. Accepter : 0,n / 0,n.\n- Occuper : ternaire avec **(DateEntree)** et dateSortie, CIF Animal + DateEntree → Enclos ; **I1** : l'enclos occupé accepte l'espèce de l'animal (Occuper et Appartenir vers Accepter, pivots Enclos et Espece).\n- `estPrete` sur **CategorieObjet** (règle du directeur) ; Agrementer porte la quantité ; les totaux prêtés / achetés se **calculent**.\n- Repas : ternaire avec **(DateRepas)**, CIF Animal + DateRepas → MenuType ; **I2** : un animal ne reçoit que des menus de son espèce.\n- Specialiser en **0,3** côté Soignant ; Dependre (facile à oublier) en 0,n / 0,n (1,1 côté Animal si l'on décide qu'un animal a un seul soignant référent).\n- L'âge n'est pas stocké : il se calcule à partir de dateNaissance.\n- Extension possible : une entité Association prêteuse (l'énoncé cite « l'association des alpinistes amis des animaux ») reliée aux catégories prêtées, si l'on veut savoir qui prête.\n\n2. MLD :\n- Espece (**idEspece**, nomEspece)\n- Cohabiter (**#idEspece, #idEspece_1**)\n- Enclos (**idEnclos**, nomEnclos, superficie)\n- Accepter (**#idEnclos, #idEspece**)\n- Animal (**#idEspece, nomBapteme**, dateNaissance, dateArrivee, dateDeces)\n- Occuper (**#idEspece, #nomBapteme, dateEntree**, #idEnclos, dateSortie)\n- CategorieObjet (**idCategorie**, libelleCategorie, estPrete)\n- Agrementer (**#idEnclos, #idCategorie**, quantite)\n- MenuType (**idMenu**, libelleMenu, quantiteRecommandee, #idEspece)\n- Repas (**#idEspece, #nomBapteme, dateHeureRepas**, #idMenu, quantiteDistribuee)\n- Soignant (**matricule**, nomSoignant, prenomSoignant, adresseSoignant, telSoignant)\n- Specialiser (**#matricule, #idEspece**)\n- Dependre (**#matricule, #idEspece, #nomBapteme**)\n\nLes deux inclusions et la limite de 3 spécialisations ne se voient pas dans le MLD : triggers ou contrôles en SQL."
+        },
+        {
+          "titre": "Compagnie aérienne : MCD et MLD",
+          "niveau": 3,
+          "enonce": "*Énoncé complet : ressource « Énoncé : Compagnie aérienne ».*\n\nRésumé :\n- Un **avion** (identifiant, nom, nombre d'heures de vol) appartient à un **type** (Airbus A320…) qui fixe le nombre de places en classe affaires et en classe normale.\n- Une **liaison** (numéro) a un aéroport de départ et un aéroport d'arrivée, différents. Les **aéroports** (code, nom) ont des **pistes** (longueur, orientation) et sont situés près d'une **ville** (numéro, nom) ; on ne gère que les villes ayant un aéroport.\n- Un **vol** (numéro, jour de la semaine, heures de départ et d'arrivée) réalise une liaison ; une liaison peut être réalisée par plusieurs vols. Certains vols ont des **escales** : un aéroport de l'itinéraire, avec un numéro d'ordre, une heure d'arrivée, une heure de départ et un indicateur d'escale technique.\n- Un vol donne lieu à des **départs** (un par date). Un départ est identifié par un numéro unique ; on note ses caractéristiques techniques, son plan de vol, la météo. Il est effectué avec un avion et un **équipage** donnés.\n- Les équipages (numéro) sont formés par type d'avion et composés de **personnels navigants** (identifiant, nom, prénom, date d'embauche) : 3 à 6 de cabine et 2 à 3 de pilotage, les deux catégories étant exclusives. Un pilote est le commandant de bord.\n- Pour un départ, la compagnie enregistre des **réservations** (numéro, date, acompte, nombre de places par classe, confirmation) effectuées par un **client** (numéro, nom, prénom, adresse, code postal, localité, pays, téléphone, références bancaires, date de naissance, numéro d'embarquement), qui paie. S'il réserve pour d'autres personnes, on note chaque **voyageur** (numéro, nom, prénom, date de naissance).\n\n1. Construis le MCD (en plusieurs vues si besoin).\n2. Donne le MLD et les contraintes à coder en SQL.",
+          "correction": "1. MCD en quatre vues (Vol, Depart et Equipage apparaissent dans plusieurs vues : ce sont les mêmes entités).\n\n**Vue 1 : villes, aéroports, liaisons, vols**\n\n```mermaid\nflowchart TB\n  VIL[\"<b>Ville</b><br/>numVille 🔑<br/>nomVille\"]\n  AER[\"<b>Aeroport</b><br/>codeAeroport 🔑<br/>nomAeroport\"]\n  PIS[\"<b>Piste</b><br/>numPiste 🔑 relatif<br/>longueur<br/>orientation\"]\n  LIA[\"<b>Liaison</b><br/>numLiaison 🔑\"]\n  VOL[\"<b>Vol</b><br/>numVol 🔑<br/>jourSemaine<br/>heureDepartVol<br/>heureArriveeVol\"]\n  SIT([\"Situer\"])\n  POS([\"Posseder\"])\n  PAR([\"Partir\"])\n  ARR([\"Arriver\"])\n  REA([\"Realiser\"])\n  ESC([\"Escale<br/>numOrdre<br/>heureArriveeEsc<br/>heureDepartEsc<br/>estTechnique\"])\n  AER ---|\"1,1\"| SIT\n  SIT ---|\"1,n\"| VIL\n  PIS ---|\"1,1 (R)\"| POS\n  POS ---|\"1,n\"| AER\n  LIA ---|\"1,1\"| PAR\n  PAR ---|\"0,n\"| AER\n  LIA ---|\"1,1\"| ARR\n  ARR ---|\"0,n\"| AER\n  VOL ---|\"1,1\"| REA\n  REA ---|\"0,n\"| LIA\n  VOL ---|\"0,n\"| ESC\n  ESC ---|\"0,n\"| AER\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  class VIL,AER,PIS,LIA,VOL ent\n  class SIT,POS,PAR,ARR,REA,ESC asso\n```\n\n**Vue 2 : départs et avions**\n\n```mermaid\nflowchart TB\n  VOL[\"<b>Vol</b><br/>numVol 🔑\"]\n  DEP[\"<b>Depart</b><br/>numDepart 🔑<br/>dateDepart<br/>caracTechniques<br/>planVol<br/>meteo\"]\n  AVI[\"<b>Avion</b><br/>idAvion 🔑<br/>nomAvion<br/>nbHeuresVol\"]\n  TYP[\"<b>TypeAvion</b><br/>codeType 🔑<br/>libelleType<br/>nbPlacesAffaire<br/>nbPlacesNormale\"]\n  EQU[\"<b>Equipage</b><br/>numEquipage 🔑\"]\n  COR([\"Correspondre\"])\n  UTI([\"Utiliser\"])\n  ASU([\"Assurer\"])\n  ETR([\"EtreDeType\"])\n  FOR([\"Former\"])\n  DEP ---|\"1,1\"| COR\n  COR ---|\"0,n\"| VOL\n  DEP ---|\"1,1\"| UTI\n  UTI ---|\"0,n\"| AVI\n  DEP ---|\"1,1\"| ASU\n  ASU ---|\"0,n\"| EQU\n  AVI ---|\"1,1\"| ETR\n  ETR ---|\"0,n\"| TYP\n  EQU ---|\"1,1\"| FOR\n  FOR ---|\"0,n\"| TYP\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  class VOL,DEP,AVI,TYP,EQU ent\n  class COR,UTI,ASU,ETR,FOR asso\n```\n\n**Vue 3 : équipages et personnels navigants**\n\n```mermaid\nflowchart TB\n  EQU[\"<b>Equipage</b><br/>numEquipage 🔑\"]\n  PN[\"<b>PersonnelNavigant</b><br/>numPN 🔑<br/>nomPN<br/>prenomPN<br/>dateEmbauchePN\"]\n  CAB[\"<b>Cabine</b>\"]\n  PIL[\"<b>Pilotage</b>\"]\n  H{{\"XT\"}}\n  CCA([\"ComposerCabine\"])\n  CPI([\"ComposerPilotage\"])\n  CMD([\"Commander\"])\n  IC((\"I\"))\n  CAB --- H\n  PIL --- H\n  H --> PN\n  EQU ---|\"3,6\"| CCA\n  CCA ---|\"0,n\"| CAB\n  EQU ---|\"2,3\"| CPI\n  CPI ---|\"0,n\"| PIL\n  EQU ---|\"1,1\"| CMD\n  CMD ---|\"0,n\"| PIL\n  CMD -.- IC\n  IC -.->|\"⊆\"| CPI\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  classDef cont fill:#ffd9d9,stroke:#c0392b,color:#222\n  classDef her fill:#e8e8a0,stroke:#7a7a00,color:#222\n  class EQU,PN,CAB,PIL ent\n  class CCA,CPI,CMD asso\n  class IC cont\n  class H her\n```\n\n**Vue 4 : réservations**\n\n```mermaid\nflowchart LR\n  DEP[\"<b>Depart</b><br/>numDepart 🔑\"]\n  RES[\"<b>Reservation</b><br/>numReservation 🔑<br/>dateReservation<br/>montantAcompte<br/>nbPlacesResaAffaire<br/>nbPlacesResaNormale<br/>estConfirmee\"]\n  CLI[\"<b>Client</b><br/>numClient 🔑<br/>nomClient<br/>prenomClient<br/>adresseClient<br/>cpClient<br/>localiteClient<br/>paysClient<br/>telClient<br/>refBancaires<br/>dateNaissanceClient<br/>numEmbarquement\"]\n  VOY[\"<b>Voyageur</b><br/>numVoyageur 🔑<br/>nomVoyageur<br/>prenomVoyageur<br/>dateNaissanceVoy\"]\n  CON([\"Concerner\"])\n  EFF([\"Effectuer\"])\n  INC([\"Inclure\"])\n  RES ---|\"1,1\"| CON\n  CON ---|\"0,n\"| DEP\n  RES ---|\"1,1\"| EFF\n  EFF ---|\"0,n\"| CLI\n  RES ---|\"0,n\"| INC\n  INC ---|\"1,n\"| VOY\n  classDef ent fill:#fff4c2,stroke:#a68a00,color:#222\n  classDef asso fill:#d4f4fb,stroke:#0089a8,color:#222\n  class DEP,RES,CLI,VOY ent\n  class CON,EFF,INC asso\n```\n\nPoints clés : TypeAvion porte les places (elles dépendent du type) ; Piste en **1,1(R)** ; Ville en **1,n** (seulement les villes ayant un aéroport) ; **deux** associations Partir / Arriver ; Escale = association **porteuse** Vol – Aeroport ; Depart = **entité** (numéro propre) en 1,1 vers Vol, Avion, Equipage ; héritage **XT** Cabine / Pilotage ; compositions **3,6** et **2,3** ; Commander + **inclusion** dans ComposerPilotage ; Voyageur seulement si la réservation est pour d'autres (Inclure **0,n** côté Reservation).\n\n2. MLD :\n- Ville (**numVille**, nomVille)\n- Aeroport (**codeAeroport**, nomAeroport, #numVille)\n- Piste (**#codeAeroport, numPiste**, longueur, orientation)\n- Liaison (**numLiaison**, #codeAeroport_depart, #codeAeroport_arrivee)\n- Vol (**numVol**, jourSemaine, heureDepartVol, heureArriveeVol, #numLiaison)\n- Escale (**#numVol, #codeAeroport**, numOrdre, heureArriveeEsc, heureDepartEsc, estTechnique)\n- TypeAvion (**codeType**, libelleType, nbPlacesAffaire, nbPlacesNormale)\n- Avion (**idAvion**, nomAvion, nbHeuresVol, #codeType)\n- Equipage (**numEquipage**, #codeType, #numPN_commandant)\n- PersonnelNavigant (**numPN**, nomPN, prenomPN, dateEmbauchePN)\n- Cabine (**#numPN**) ; Pilotage (**#numPN**)\n- ComposerCabine (**#numEquipage, #numPN**) ; ComposerPilotage (**#numEquipage, #numPN**)\n- Depart (**numDepart**, dateDepart, caracTechniques, planVol, meteo, #numVol, #idAvion, #numEquipage)\n- Client (**numClient**, nomClient, prenomClient, adresseClient, cpClient, localiteClient, paysClient, telClient, refBancaires, dateNaissanceClient, numEmbarquement)\n- Reservation (**numReservation**, dateReservation, montantAcompte, nbPlacesResaAffaire, nbPlacesResaNormale, estConfirmee, #numDepart, #numClient)\n- Voyageur (**numVoyageur**, nomVoyageur, prenomVoyageur, dateNaissanceVoy)\n- Inclure (**#numReservation, #numVoyageur**)\n\nÀ coder en SQL : `CHECK (codeAeroport_depart <> codeAeroport_arrivee)` ; `UNIQUE (numVol, dateDepart)` (un départ par vol et par date) ; `UNIQUE (numVol, numOrdre)` dans Escale ; les cardinalités 3,6 et 2,3 et la cohérence type de l'avion / type de l'équipage (triggers).\n\nZone floue de l'énoncé : le **numéro d'embarquement** est cité dans les informations du client, mais il dépend en réalité du départ (et du passager). On peut le laisser dans Client pour coller à l'énoncé, ou le déplacer dans Reservation en le signalant sur la copie."
+        },
+        {
+          "titre": "SigeanSud : requêtes de la fiche de test",
+          "niveau": 2,
+          "enonce": "On dispose des tables du MLD de SigeanSud (en minuscules en SQL : `espece`, `animal`, `enclos`, `categorieObjet`, `agrementer`, `soignant`, `dependre`…). Les dates sont des `TEXT` au format `'AAAA-MM-JJ'`. Dans SQLite, `julianday(d)` renvoie un nombre de jours, et `julianday('now')` celui d'aujourd'hui.\n\nÉcris les requêtes suivantes :\n1. L'**âge** (en années entières) de l'animal **vivant** le plus âgé.\n2. Le nom de baptême, l'espèce et la date de naissance des animaux vivants **plus âgés que la moyenne** des animaux vivants du parc.\n3. Pour chaque enclos, le **nombre d'objets prêtés** et le **nombre d'objets achetés**.\n4. Les animaux (nom et nom de l'espèce) qui dépendent du soignant de matricule `'S01'`.",
+          "correction": "```sql\n-- 1. Âge de l'animal vivant le plus âgé (le plus âgé = date de naissance la plus ancienne)\nSELECT CAST((julianday('now') - julianday(MIN(dateNaissance))) / 365.25 AS INTEGER) AS age_max\nFROM animal\nWHERE dateDeces IS NULL;\n\n-- 2. Animaux vivants plus âgés que la moyenne (sous-requête scalaire)\nSELECT nomBapteme, idEspece, dateNaissance\nFROM animal\nWHERE dateDeces IS NULL\n  AND julianday('now') - julianday(dateNaissance) >\n      (SELECT AVG(julianday('now') - julianday(dateNaissance))\n       FROM animal\n       WHERE dateDeces IS NULL);\n\n-- 3. Objets prêtés / achetés par enclos (estPrete vaut 1 ou 0)\nSELECT a.idEnclos,\n       SUM(CASE WHEN c.estPrete = 1 THEN a.quantite ELSE 0 END) AS nb_pretes,\n       SUM(CASE WHEN c.estPrete = 0 THEN a.quantite ELSE 0 END) AS nb_achetes\nFROM agrementer a\nINNER JOIN categorieObjet c ON a.idCategorie = c.idCategorie\nGROUP BY a.idEnclos;\n\n-- 4. Jointure sur une clé COMPOSÉE (idEspece, nomBapteme)\nSELECT an.nomBapteme, e.nomEspece\nFROM dependre d\nINNER JOIN animal an ON an.idEspece = d.idEspece\n                    AND an.nomBapteme = d.nomBapteme\nINNER JOIN espece e  ON e.idEspece = an.idEspece\nWHERE d.matricule = 'S01';\n```\n\nCe qu'il faut remarquer : l'âge n'est jamais stocké, il se **calcule** ; « plus âgé que la moyenne » impose une **sous-requête** (un agrégat est interdit dans le WHERE) ; la jointure avec Animal se fait sur **les deux colonnes** de sa clé (identification relative). Variante pour 3 sans `CASE` : `GROUP BY a.idEnclos, c.estPrete` avec `SUM(a.quantite)`, qui donne une ligne par enclos et par nature d'objet."
+        },
+        {
+          "titre": "Médiathèque : requêtes sur les emprunts",
+          "niveau": 3,
+          "enonce": "Sur le MLD de la médiathèque (tables `livre`, `exemplaire`, `papier`, `adherent`, `cartePret`, `emprunt`), avec des dates `TEXT` `'AAAA-MM-JJ'`. Dans SQLite, `date(d, '+1 month')` ajoute un mois à une date et `date('now', '+2 days')` donne la date dans deux jours.\n\n1. La liste du jour : les emprunts **non restitués** dont la **date limite de retour** (date d'emprunt + 1 mois) tombe **dans 2 jours**, avec le nom, le prénom et le téléphone de l'adhérent.\n2. Les exemplaires papier **disponibles** (titre du livre, code de l'exemplaire, état).\n3. Les adhérents dont la **dernière carte** de prêt est **expirée** (émise il y a plus d'un an).",
+          "correction": "```sql\n-- 1. Emprunts à rendre dans 2 jours (la date limite n'est pas stockée : on la calcule)\nSELECT e.codeEmprunt, a.nomAdherent, a.prenomAdherent, a.telAdherent,\n       e.codeExemplaire, date(e.dateEmprunt, '+1 month') AS dateLimite\nFROM emprunt e\nINNER JOIN adherent a ON a.codeAdherent = e.codeAdherent\nWHERE e.dateRetour IS NULL\n  AND date(e.dateEmprunt, '+1 month') = date('now', '+2 days');\n\n-- 2. Exemplaires papier sans emprunt en cours\nSELECT l.titre, p.codeExemplaire, p.etat\nFROM papier p\nINNER JOIN exemplaire x ON x.codeExemplaire = p.codeExemplaire\nINNER JOIN livre l      ON l.isbn = x.isbn\nWHERE p.codeExemplaire NOT IN (SELECT codeExemplaire\n                               FROM emprunt\n                               WHERE dateRetour IS NULL);\n\n-- 3. Adhérents dont la carte la plus récente a plus d'un an\nSELECT a.codeAdherent, a.nomAdherent, MAX(c.dateEmission) AS derniereEmission\nFROM adherent a\nINNER JOIN cartePret c ON c.codeAdherent = a.codeAdherent\nGROUP BY a.codeAdherent, a.nomAdherent\nHAVING date(MAX(c.dateEmission), '+1 year') < date('now');\n```\n\nPoints clés :\n- Les valeurs **calculées** (date limite, fin de validité, disponibilité) ne sont pas stockées : on les obtient dans la requête, ce qui justifie a posteriori les choix du MCD.\n- `dateRetour IS NULL` (jamais `= NULL`) repère les emprunts en cours.\n- En 2, `NOT IN` est sûr car `emprunt.codeExemplaire` n'est jamais NULL (clé étrangère obligatoire, 1,1).\n- En 3, le filtre porte sur un agrégat (`MAX`) : **HAVING**, pas WHERE.\n- Variante de 1 : `<= date('now', '+2 days')` inclut aussi les retards."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Révisions L3 Info</title>
+  <meta name="description" content="Fiches, flashcards, quiz et exercices pour réviser la licence L3 informatique.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    // Thème appliqué avant le rendu pour éviter le flash
+    try {
+      var t = localStorage.getItem('rl3-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/lisp.min.js" defer></script>
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">L3</span>
+        <span class="brand-text">Révisions<span class="brand-sub">Info 2026-27</span></span>
+      </a>
+      <nav class="mainnav" aria-label="Navigation principale">
+        <a href="#/" data-nav="home">Matières</a>
+        <a href="#/revision" data-nav="revision">Révision du jour</a>
+        <a href="#/examens" data-nav="examens">Examens</a>
+        <a href="#/sql" data-nav="sql">Bac à sable SQL</a>
+      </nav>
+      <div class="topbar-actions">
+        <form class="search" role="search" id="search-form">
+          <input type="search" id="search-input" placeholder="Rechercher…" aria-label="Rechercher dans les cours" autocomplete="off">
+          <kbd>/</kbd>
+        </form>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Changer de thème"></button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="loading">Chargement…</div>
+  </main>
+  <footer class="footer">
+    <p>Site de révision entre étudiants de la L3 Informatique générale (CNAM · ESUPEC). Les supports appartiennent à leurs auteurs. <a href="https://github.com" id="repo-link">Contribuer</a></p>
+  </footer>
+</body>
+</html>

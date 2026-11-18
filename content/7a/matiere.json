@@ -1,0 +1,1920 @@
+{
+  "id": "7a",
+  "intro": "Cette matière (USSI 7A, intervenant Emmanuel Poiraud) fait le tour des grandes façons de programmer : **impératif, procédural, structuré, fonctionnel (Lisp), orienté objet et concurrent**, avec des TP en **C#** sous Visual Studio. Suis les chapitres dans l'ordre : chaque paradigme s'appuie sur le précédent, et le dernier chapitre rassemble les sujets d'examen corrigés.",
+  "examen": "**Date prévue : vendredi 15 janvier 2027, le matin** (planning prévisionnel, susceptible de changer).\n\nDeux exercices notés ont été distribués et servent de modèle :\n\n- **sh(x) en trois versions** (sans boucle avec `goto`, avec une boucle, récursive) : **5 points** ;\n- **Bâtiments** (classes abstraites, héritage, polymorphisme, introspection, héritage multiple) : **7 points**.\n\nLe reste du barème n'est pas connu. Le prof a indiqué qu'une question peut porter sur la **protection d'un accès concurrent** (par exemple `AddMyTask` du pool de tâches avec `WaitOne()` / `ReleaseMutex()`). Prévoir aussi des questions de cours sur les définitions des paradigmes.\n\nConseils : le code C# s'écrira très probablement sur papier, la syntaxe doit donc être exacte sans l'aide de l'IDE ; respecter les prototypes et les noms imposés ; distinguer **déclarer** (signatures) et **implémenter** (code des méthodes). Copies modèles et barème probable dans le chapitre « Préparer l'examen ».",
+  "ressources": [
+    {
+      "titre": "Session 1 : présentation des paradigmes",
+      "fichier": "ressources/7a/session-1-presentation-paradigmes.pdf",
+      "type": "cours"
+    },
+    {
+      "titre": "Session 2 : impératif, structuré, procédural (et Lisp) par les exercices",
+      "fichier": "ressources/7a/session-2-imperatif-structure-procedural.pdf",
+      "type": "cours"
+    },
+    {
+      "titre": "Session 3 : programmation orientée objet",
+      "fichier": "ressources/7a/session-3-poo.pdf",
+      "type": "cours"
+    },
+    {
+      "titre": "Sessions 3 et 4 : exercices POO corrigés (Matrice, Personne)",
+      "fichier": "ressources/7a/session-3-poo-exercices-solution.pdf",
+      "type": "corrige"
+    },
+    {
+      "titre": "Session 5 : programmation concurrente",
+      "fichier": "ressources/7a/session-5-programmation-concurrente.pdf",
+      "type": "cours"
+    },
+    {
+      "titre": "Exercice noté (5 pts) : sh(x) itératif, structuré et récursif",
+      "fichier": "ressources/7a/exercice-1-iteratif-procedural-recursif.pdf",
+      "type": "exercice"
+    },
+    {
+      "titre": "Exercice noté (7 pts) : POO Bâtiments",
+      "fichier": "ressources/7a/exercice-poo-batiments.pdf",
+      "type": "exercice"
+    },
+    {
+      "titre": "Résumé de cours (synthèse étudiante)",
+      "fichier": "ressources/7a/resume-paradigmes.pdf",
+      "type": "synthese"
+    },
+    {
+      "titre": "Fiches de révision des sessions 1 et 2 (synthèse étudiante)",
+      "fichier": "ressources/7a/fiches-revision-paradigmes.pdf",
+      "type": "synthese"
+    },
+    {
+      "titre": "Code étudiant : sh(x) en trois versions, comparé à Math.Sinh",
+      "fichier": "ressources/7a/code/ex5.cs",
+      "type": "code"
+    },
+    {
+      "titre": "Code étudiant : correction complète de l'exercice Bâtiments",
+      "fichier": "ressources/7a/code/exo4.cs",
+      "type": "code"
+    },
+    {
+      "titre": "Code étudiant : brouillon Personne / Collaborateur (ne compile pas, corrigé dans le chapitre POO 2)",
+      "fichier": "ressources/7a/code/exo.cs",
+      "type": "code"
+    }
+  ],
+  "chapitres": [
+    {
+      "id": "introduction",
+      "titre": "Introduction aux paradigmes",
+      "resume": "Ce qu'est un paradigme, l'histoire des langages, l'exécution d'un programme et le panorama des huit paradigmes du cours (dont réactif et logique).",
+      "seances": "Session 1",
+      "fiche": "01-introduction.md",
+      "ressources": [
+        "ressources/7a/session-1-presentation-paradigmes.pdf",
+        "ressources/7a/fiches-revision-paradigmes.pdf",
+        "ressources/7a/resume-paradigmes.pdf"
+      ],
+      "flashcards": [
+        {
+          "q": "D'où vient le mot **paradigme** et que signifie-t-il ?",
+          "r": "Du grec *paradeigma* (« modèle », « exemple ») et *paradeiknunai* (« démontrer »). Un paradigme est une représentation du monde, une manière de voir les choses."
+        },
+        {
+          "q": "Définition d'un **paradigme de programmation** (version du cours).",
+          "r": "Un style fondamental de programmation qui traite de la manière dont les solutions aux problèmes doivent être formulées dans un langage. C'est **la vue qu'a le développeur de l'exécution de son programme**."
+        },
+        {
+          "q": "Quels sont les **8 paradigmes** retenus par le cours ?",
+          "r": "Impératif, procédural, structuré, orienté objet, fonctionnel, concurrent, réactif, logique."
+        },
+        {
+          "q": "Quel est le paradigme **le plus ancien** ?",
+          "r": "L'**impératif** : une suite d'opérations élémentaires exécutées directement par le processeur."
+        },
+        {
+          "q": "Pourquoi dit-on que tout programme finit en impératif ?",
+          "r": "Quel que soit le paradigme ou le langage, le code est finalement exécuté sous forme d'**opérations élémentaires du processeur** (charger, ranger, additionner, comparer, sauter) : le langage machine."
+        },
+        {
+          "q": "Qu'est-ce qu'un langage **multi-paradigme** ? Exemple.",
+          "r": "Un langage qui permet plusieurs styles. C# permet l'impératif (`goto`), le structuré, le procédural, l'objet, le fonctionnel (lambdas) et le concurrent (threads)."
+        },
+        {
+          "q": "Les étapes de l'exécution d'un programme.",
+          "r": "Programme sur disque → l'OS le **charge en RAM** → le processeur lit le **point d'entrée** (`Main`) et exécute les instructions une à une avec ses **registres** ; un **saut** (`jmp`) change l'adresse de la prochaine instruction."
+        },
+        {
+          "q": "Différence entre langage **compilé** et **interprété** ?",
+          "r": "Compilé : tout le source est traduit en code machine **avant** l'exécution (C, C++ : rapide, lié à la machine). Interprété : un interpréteur exécute le programme **pendant** sa lecture (Python, JavaScript : portable, plus lent)."
+        },
+        {
+          "q": "C# est-il compilé ou interprété ?",
+          "r": "Entre les deux : compilé en **code intermédiaire (IL)**, exécuté par la machine virtuelle **CLR** qui le traduit en code machine au dernier moment (JIT). Même principe pour Java (bytecode, JVM)."
+        },
+        {
+          "q": "Premier langage fonctionnel : nom, date, auteur.",
+          "r": "**Lisp**, créé en **1958** par **John McCarthy**. Variantes : Scheme, Common Lisp."
+        },
+        {
+          "q": "Avec quel langage la POO débute-t-elle ?",
+          "r": "**Smalltalk 72** puis **Smalltalk 80**, inspirés en partie de **Simula**. Puis à partir de 1980 : Objective C, C++, Eiffel."
+        },
+        {
+          "q": "Définition de la **programmation réactive**.",
+          "r": "Lors d'une modification de valeur ou d'un événement, **maintenir automatiquement la cohérence des valeurs dépendantes**."
+        },
+        {
+          "q": "De quel patron de conception la programmation réactive est-elle issue ?",
+          "r": "Du patron **Observateur**, dont elle cherche à corriger les défauts."
+        },
+        {
+          "q": "Deux applications concrètes de la programmation réactive.",
+          "r": "Les **tableurs** (une formule se recalcule quand une cellule change) et les **interfaces graphiques** (souris, clics, saisies génèrent des événements)."
+        },
+        {
+          "q": "Les **3 composants** d'un programme logique.",
+          "r": "Une **base de faits**, une **base de règles**, un **moteur d'inférence** (démonstrateur) qui exploite faits et règles pour répondre à une requête."
+        },
+        {
+          "q": "Pourquoi la programmation logique est-elle **déclarative** ?",
+          "r": "On décrit le **quoi** (faits et règles) et non le **comment** : le moteur d'inférence assume les enchaînements. Langage : Prolog ; usage : systèmes experts en IA."
+        },
+        {
+          "q": "Impératif vs déclaratif en une phrase.",
+          "r": "Impératif = on décrit les **étapes** (le comment). Déclaratif = on décrit le **résultat voulu** (le quoi) : fonctionnel, logique, SQL, formules de tableur."
+        },
+        {
+          "q": "Qu'est-ce qu'un système **temps réel** ?",
+          "r": "Un système dont le temps de réponse est **garanti** : borné et connu, même dans le pire cas. Cela ne veut pas dire « très rapide »."
+        },
+        {
+          "q": "Threads et processus : qui partage la mémoire ?",
+          "r": "Les **threads** d'un même processus disposent d'une zone de mémoire **partagée** ; les **processus** sont strictement **isolés**."
+        },
+        {
+          "q": "Comment fonctionne un neurone artificiel (bonus de l'oral) ?",
+          "r": "Chaque entrée est multipliée par un **poids**, on fait la **somme**, puis on applique une **fonction d'activation** (ex. sigmoïde). L'apprentissage ajuste les poids (rétropropagation)."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Quel est le paradigme de programmation le plus ancien ?",
+          "choix": [
+            "Orienté objet",
+            "Impératif",
+            "Fonctionnel",
+            "Logique"
+          ],
+          "bonne": 1,
+          "explication": "L'**impératif** est le paradigme originel : une suite d'instructions exécutées par le processeur. Le fonctionnel (Lisp, 1958) est ancien mais postérieur au langage machine et à Fortran ; l'objet date des années 1970-80 ; la logique (Prolog) des années 1970."
+        },
+        {
+          "q": "Qui a créé Lisp, et quand ?",
+          "choix": [
+            "John McCarthy, en 1958",
+            "Alan Kay, en 1972",
+            "Bjarne Stroustrup, en 1983",
+            "Dennis Ritchie, en 1972"
+          ],
+          "bonne": 0,
+          "explication": "Lisp, le plus ancien langage fonctionnel, a été créé par **McCarthy en 1958**. Alan Kay est associé à Smalltalk, Stroustrup à C++ et Ritchie au langage C."
+        },
+        {
+          "q": "Un tableur qui recalcule automatiquement une formule quand une cellule change illustre quel paradigme ?",
+          "choix": [
+            "Concurrent",
+            "Réactif",
+            "Logique",
+            "Procédural"
+          ],
+          "bonne": 1,
+          "explication": "Le **réactif** maintient automatiquement la cohérence des valeurs dépendantes. Le concurrent concerne plusieurs fils d'exécution, le logique des faits et des règles, le procédural le découpage en procédures."
+        },
+        {
+          "q": "La programmation réactive est née pour corriger les défauts de quel patron de conception ?",
+          "choix": [
+            "Singleton",
+            "Fabrique",
+            "Observateur",
+            "Décorateur"
+          ],
+          "bonne": 2,
+          "explication": "Le cours précise qu'elle est née du patron **Observateur** (des observateurs sont notifiés quand un sujet change). Singleton, Fabrique et Décorateur sont d'autres patrons sans lien avec la propagation des changements."
+        },
+        {
+          "q": "Quels sont les trois composants d'un programme en programmation logique ?",
+          "choix": [
+            "Classes, objets, méthodes",
+            "Base de faits, base de règles, moteur d'inférence",
+            "Threads, mutex, sémaphores",
+            "Fonctions, lambdas, listes"
+          ],
+          "bonne": 1,
+          "explication": "Faits + règles + **moteur d'inférence** qui exploite les deux pour répondre à une requête. Les autres réponses décrivent l'objet, le concurrent et le fonctionnel."
+        },
+        {
+          "q": "Lequel de ces paradigmes est **déclaratif** ?",
+          "choix": [
+            "Structuré",
+            "Procédural",
+            "Fonctionnel",
+            "Impératif"
+          ],
+          "bonne": 2,
+          "explication": "Le **fonctionnel** (comme le logique) décrit le résultat par des fonctions, sans séquence d'affectations. Structuré et procédural sont des sous-familles de l'impératif, qui décrit le « comment »."
+        },
+        {
+          "q": "Comment un programme C# est-il exécuté ?",
+          "choix": [
+            "Il est interprété ligne à ligne",
+            "Il est compilé directement en code machine natif une fois pour toutes",
+            "Il est compilé en code intermédiaire (IL) exécuté par la machine virtuelle CLR",
+            "Il est traduit en Java puis exécuté par la JVM"
+          ],
+          "bonne": 2,
+          "explication": "C# est compilé en **IL**, puis la **CLR** le traduit en code machine au moment de l'exécution (JIT). Ce n'est ni de l'interprétation pure, ni une compilation native classique comme en C ; et la JVM concerne Java."
+        },
+        {
+          "q": "« Ce programme répond en 5 microsecondes en moyenne, il est donc temps réel. » Cette affirmation est :",
+          "choix": [
+            "Vraie",
+            "Fausse"
+          ],
+          "bonne": 1,
+          "explication": "**Fausse** : temps réel signifie temps de réponse **garanti** (borné et connu, y compris dans le pire cas), pas rapide en moyenne. Un méthaniseur qui réagit en 10 s garanties est temps réel ; un programme rapide « en général » ne l'est pas."
+        },
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nint a = 50;\nint b = a + 22;\na = 0;\nConsole.WriteLine(b);\n```",
+          "choix": [
+            "72",
+            "22",
+            "50",
+            "0"
+          ],
+          "bonne": 0,
+          "explication": "En **impératif**, `b = a + 22` est calculé **une seule fois** (72) ; modifier `a` ensuite ne change pas `b`. On obtiendrait 22 seulement avec un mécanisme **réactif** (comme dans un tableur). Résultat vérifié par exécution."
+        },
+        {
+          "q": "Dans le modèle réactif `a := 50 ; b := a + 22 ; c := a + 6 ; d := b + c`, que vaut `d` si `a` passe à 10 ?",
+          "choix": [
+            "128",
+            "48",
+            "38",
+            "60"
+          ],
+          "bonne": 1,
+          "explication": "Tout se met à jour : b = 32, c = 16, donc **d = 48**. 128 est l'ancienne valeur (a = 50) ; 38 et 60 viennent d'une mise à jour partielle de b ou de c."
+        },
+        {
+          "q": "À quel paradigme appartient cet extrait ?\n\n```text\nL1: if (i > 10) goto L2;\n    i++;\n    goto L1;\nL2:\n```",
+          "choix": [
+            "Structuré",
+            "Impératif pur",
+            "Fonctionnel",
+            "Réactif"
+          ],
+          "bonne": 1,
+          "explication": "Étiquettes, test et `goto` : c'est de l'**impératif pur**, exactement ce qu'interdit le **structuré** (qui utiliserait un `for` ou un `while`). Il y a des affectations (`i++`), donc ce n'est pas du fonctionnel."
+        },
+        {
+          "q": "À quel paradigme appartient `mortel(X) :- humain(X).` ?",
+          "choix": [
+            "Logique",
+            "Fonctionnel",
+            "Orienté objet",
+            "Concurrent"
+          ],
+          "bonne": 0,
+          "explication": "C'est une **règle Prolog** (« X est mortel si X est humain ») : programmation **logique**. Le moteur d'inférence l'appliquera aux faits comme `humain(socrate).`"
+        },
+        {
+          "q": "Quelle phrase définit un **paradigme de programmation** selon le cours ?",
+          "choix": [
+            "Un programme qui traduit un langage en code machine",
+            "La vue qu'a le développeur de l'exécution de son programme",
+            "Une suite finie d'instructions qui résout un problème",
+            "Un ensemble de bibliothèques fournies avec un langage"
+          ],
+          "bonne": 1,
+          "explication": "Le cours définit le paradigme comme un **style fondamental**, « la vue qu'a le développeur de l'exécution de son programme ». Les autres réponses décrivent un compilateur, un algorithme et un framework."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Reconnaître le paradigme",
+          "niveau": 1,
+          "enonce": "Pour chaque extrait, nomme le paradigme **dominant** et justifie en une phrase.\n\n1. `(mapcar (lambda (x) (* x x)) '(1 2 3))`\n2. `Lion lion = new Lion(\"Simba\"); lion.Manger();`\n3. `Debut: if (n < 1) goto Fin; s += n--; goto Debut; Fin:`\n4. `grand_parent(X, Z) :- parent(X, Y), parent(Y, Z).`\n5. Cellule C1 contenant `=A1+B1`\n6. `lock (_lock) { lst.Add(t); }`\n7. `for (int i = 1; i <= n; i++) s += i;`",
+          "correction": "1. **Fonctionnel** : on applique une fonction anonyme à une liste, sans affectation (Lisp).\n2. **Orienté objet** : on instancie une classe avec `new` et on envoie un message (`Manger()`) à l'objet.\n3. **Impératif pur** : étiquettes, test et `goto`, comme le TP n°1.\n4. **Logique** : une règle Prolog, le moteur d'inférence fera le reste.\n5. **Réactif** : C1 se recalcule automatiquement quand A1 ou B1 change.\n6. **Concurrent** : on protège une section critique contre l'accès simultané de plusieurs threads.\n7. **Structuré** : boucle `for` à la place de `goto`."
+        },
+        {
+          "titre": "Valeurs dépendantes : réactif contre impératif",
+          "niveau": 1,
+          "enonce": "On considère le modèle réactif suivant :\n\n```text\na := 10\nb := a * 2\nc := b + a\nd := c - 5\n```\n\n1. Donne les valeurs de b, c, d.\n2. `a` passe à 3 : donne les nouvelles valeurs.\n3. On écrit la même chose en C# impératif : `int a = 10; int b = a * 2; int c = b + a; int d = c - 5; a = 3;`. Que vaut `d` à la fin ? Pourquoi ?",
+          "correction": "1. b = 20, c = 30, d = 25.\n2. Mise à jour en cascade : b = 6, c = 9, **d = 4**.\n3. En C#, `d` vaut toujours **25** : chaque affectation est exécutée **une fois**, au moment où on la rencontre. Modifier `a` après coup ne recalcule rien. C'est précisément ce que la programmation réactive automatise (comme un tableur) : elle mémorise les **dépendances** et repropage le changement."
+        },
+        {
+          "titre": "Un petit système expert de chauffage",
+          "niveau": 2,
+          "enonce": "On veut piloter un chauffage en programmation logique (exemple du cours).\n\n1. Propose une **base de faits** décrivant la situation : il fait 16 °C dans le salon, la consigne est 19 °C, la fenêtre est fermée.\n2. Propose une **base de règles** (en français ou en pseudo-Prolog) : la pièce est froide si sa température est inférieure à la consigne ; on allume la chaudière si la pièce est froide et la fenêtre fermée.\n3. Déroule le travail du **moteur d'inférence** sur ces faits.\n4. Pourquoi dit-on que ce style est déclaratif ?",
+          "correction": "1. Faits :\n```text\ntemperature(salon, 16).\nconsigne(salon, 19).\nfenetre(salon, fermee).\n```\n2. Règles :\n```text\nfroide(P) :- temperature(P, T), consigne(P, C), T < C.\nallumer_chaudiere(P) :- froide(P), fenetre(P, fermee).\n```\n3. Question `?- allumer_chaudiere(salon).` Le moteur cherche à prouver `froide(salon)` : il trouve T = 16 et C = 19, 16 < 19 est vrai, donc `froide(salon)` est un **nouveau fait**. Il vérifie ensuite `fenetre(salon, fermee)` : vrai. Conclusion : `allumer_chaudiere(salon)` est vrai, l'action est déclenchée.\n4. On n'a écrit **aucun ordre d'exécution** (ni boucle, ni test séquentiel) : on a décrit **ce qui est vrai** (faits) et **ce qui en découle** (règles). Le moteur d'inférence décide comment enchaîner : c'est le « quoi » plutôt que le « comment »."
+        }
+      ]
+    },
+    {
+      "id": "imperatif",
+      "titre": "Impératif, structuré, procédural et récursif",
+      "resume": "Du goto à la fonction récursive : instructions de base, portée, passage par valeur ou par référence, pile d'appels, dépassement de types, et sh(x) en trois versions.",
+      "seances": "Sessions 1 et 2",
+      "fiche": "02-imperatif-structure-procedural.md",
+      "ressources": [
+        "ressources/7a/session-1-presentation-paradigmes.pdf",
+        "ressources/7a/session-2-imperatif-structure-procedural.pdf",
+        "ressources/7a/exercice-1-iteratif-procedural-recursif.pdf",
+        "ressources/7a/code/ex5.cs",
+        "ressources/7a/fiches-revision-paradigmes.pdf"
+      ],
+      "flashcards": [
+        {
+          "q": "Les **4 instructions de base** du paradigme impératif.",
+          "r": "L'**assignation**, le **branchement conditionnel**, le **branchement sans condition** (goto, appel de sous-programme) et le **bouclage**."
+        },
+        {
+          "q": "Pourquoi une boucle est-elle « un branchement conditionnel + un saut » ?",
+          "r": "Elle teste une condition (branchement conditionnel) et, tant qu'elle est vraie, revient au début du bloc (saut). Le `for` cache un `if` et un `goto`."
+        },
+        {
+          "q": "Qu'appelle-t-on **code spaghetti** ?",
+          "r": "Un code dont le flux d'exécution part dans tous les sens à cause des `goto` : illisible et impossible à maintenir."
+        },
+        {
+          "q": "Définition du paradigme **procédural**.",
+          "r": "Découpage du code en **procédures** (routines, sous-routines, fonctions) contenant une série d'étapes, appelables de n'importe où, y compris par elles-mêmes (récursivité)."
+        },
+        {
+          "q": "Les 3 avantages de la programmation procédurale.",
+          "r": "Réutiliser le code sans le retaper ; suivre plus facilement le programme (fin des `GOTO`/`JUMP`, pas de spaghetti) ; code plus modulaire et structuré."
+        },
+        {
+          "q": "Qu'est-ce que la **portée** d'une variable ?",
+          "r": "La zone du code où elle est visible : locale (fonction), module, ou globale. Elle empêche une procédure d'accéder aux variables locales d'une autre (pas de collision de noms)."
+        },
+        {
+          "q": "Passage **par valeur** : que se passe-t-il ?",
+          "r": "La fonction reçoit une **copie** du contenu : la modifier ne change pas la variable d'origine. C'est le mode par défaut en C# (`void F(int a)`)."
+        },
+        {
+          "q": "Passage **par référence** en C# : principe et syntaxe.",
+          "r": "On passe l'**adresse** : la fonction modifie l'original. Mot-clé `ref` à la déclaration **et** à l'appel : `void F(ref int a)` / `F(ref x)`."
+        },
+        {
+          "q": "Différence entre `ref` et `out` en C# ?",
+          "r": "Les deux passent par référence. Avec `ref`, la variable doit être initialisée avant l'appel ; avec `out`, la fonction est **obligée** de l'affecter (utile pour renvoyer plusieurs résultats)."
+        },
+        {
+          "q": "Pourquoi passer une grosse structure par référence ?",
+          "r": "Par valeur, elle serait **recopiée** (1 Go passé = 1 Go de plus) ; par référence, on ne passe qu'une adresse (4 octets en 32 bits, 8 en 64 bits)."
+        },
+        {
+          "q": "Programmation **structurée** : date et idée phare.",
+          "r": "Vers **1970**, sous-ensemble de l'impératif et du procédural : **suppression du `goto`** au profit des structures de contrôle (`if`, `for`, `while`, `repeat`)."
+        },
+        {
+          "q": "Les règles de la programmation structurée (5).",
+          "r": "Organisation hiérarchique simple ; structures de contrôle ; fonctions de **60 lignes** maximum environ ; **limiter les variables globales** ; variables locales et arguments passés explicitement."
+        },
+        {
+          "q": "Qu'est-ce qu'un **effet de bord** ?",
+          "r": "Une fonction modifie quelque chose **en dehors d'elle-même** : variable globale, paramètre par référence, fichier, écran. Cela rend le code difficile à comprendre et à tester."
+        },
+        {
+          "q": "Les deux éléments indispensables d'une fonction récursive.",
+          "r": "Un **cas d'arrêt** (cas de base) et un **appel récursif** sur un problème plus petit qui s'en rapproche."
+        },
+        {
+          "q": "Qu'est-ce que la **pile d'appels** ?",
+          "r": "Zone mémoire où chaque appel de fonction empile un cadre (paramètres, variables locales, adresse de retour), dépilé au `return`. En récursif, les calculs se font au dépilement."
+        },
+        {
+          "q": "Que provoque une récursion sans cas d'arrêt ?",
+          "r": "Les appels s'empilent à l'infini jusqu'au **débordement de pile** (`StackOverflowException`) : le programme plante."
+        },
+        {
+          "q": "Plus grande factorielle exacte en `int` ? en `long` ?",
+          "r": "`int` (32 bits) : **12!** = 479 001 600. `long` (64 bits) : **20!**. Au-delà, le résultat est faux."
+        },
+        {
+          "q": "Que se passe-t-il en C# quand un `int` déborde ?",
+          "r": "Par défaut **rien ne le signale** : la valeur boucle (13! donne 1 932 053 504). Le bloc `checked { … }` force une `OverflowException`."
+        },
+        {
+          "q": "Que vaut `3 ^ 2` en C# ?",
+          "r": "**1** : `^` est le OU exclusif bit à bit (011 XOR 010 = 001), pas la puissance. Puissance : `Math.Pow(3, 2)` ou `3 * 3`."
+        },
+        {
+          "q": "Que valent `7 / 2` et `1 / 6` en C# ?",
+          "r": "**3** et **0** : division entière entre deux `int`. Pour un résultat réel, un opérande doit être réel : `7 / 2.0` = 3,5."
+        },
+        {
+          "q": "Pourquoi le code de départ `Res = 0` de la factorielle est-il faux ?",
+          "r": "Un produit qui part de 0 vaut toujours 0. Il faut partir de **1**, l'élément neutre de la multiplication."
+        },
+        {
+          "q": "Que fait `res *= n--;` ?",
+          "r": "Post-décrémentation : `res = res * n;` **puis** `n = n - 1;`. (Avec `--n`, n serait diminué avant la multiplication.)"
+        },
+        {
+          "q": "sh(x) : comment passer du terme de rang k−1 au terme de rang k ?",
+          "r": "On multiplie par x² / ((2k)(2k+1)), en partant de t(0) = x. Pas besoin de recalculer puissance et factorielle."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nint n = 4, res = 1;\nStart:\n    if (n < 2) goto End;\n    res *= n--;\n    goto Start;\nEnd:\n    Console.WriteLine(res);\n```",
+          "choix": [
+            "24",
+            "12",
+            "4",
+            "1"
+          ],
+          "bonne": 0,
+          "explication": "res = 1 × 4 × 3 × 2 = **24** (4!). Le test `n < 2` arrête quand n vaut 1. 12 oublierait le facteur 2, 4 correspondrait à un seul tour, 1 à aucun tour. Vérifié par exécution."
+        },
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nstatic void Ajoute(int a)        { a = a + 10; }\nstatic void AjouteRef(ref int a) { a = a + 10; }\n\nint x = 5;\nAjoute(x);        Console.WriteLine(x);\nAjouteRef(ref x); Console.WriteLine(x);\n```",
+          "choix": [
+            "15 puis 25",
+            "5 puis 15",
+            "5 puis 5",
+            "15 puis 15"
+          ],
+          "bonne": 1,
+          "explication": "`Ajoute` reçoit une **copie** : x reste **5**. `AjouteRef` reçoit l'**adresse** de x : x devient **15**. Vérifié par exécution."
+        },
+        {
+          "q": "Que affiche `Console.WriteLine(3 ^ 2);` en C# ?",
+          "choix": [
+            "9",
+            "6",
+            "1",
+            "Erreur de compilation"
+          ],
+          "bonne": 2,
+          "explication": "`^` est le **OU exclusif** : 011 XOR 010 = 001, soit **1**. Ce n'est pas la puissance (9). Sur des `int`, ça compile ; sur des `double` (`dx ^ 2`), ce serait une erreur de compilation, comme dans la solution du support."
+        },
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nint i = 3;\nint j = i++ + 2;\nConsole.WriteLine(i + \" \" + j);\n```",
+          "choix": [
+            "4 6",
+            "3 5",
+            "4 5",
+            "3 6"
+          ],
+          "bonne": 2,
+          "explication": "Post-incrémentation : `i++` vaut **3** dans l'expression (j = 5), puis i passe à **4**. Avec `++i`, on aurait eu « 4 6 ». Vérifié par exécution."
+        },
+        {
+          "q": "Avec `static int Factorielle(int n)` (boucle sur des `int`), que affiche `Console.WriteLine(Factorielle(13));` ?",
+          "choix": [
+            "6227020800",
+            "1932053504",
+            "Une OverflowException",
+            "Une erreur de compilation"
+          ],
+          "bonne": 1,
+          "explication": "13! = 6 227 020 800 dépasse la capacité d'un `int` (environ 2,1 milliards). En C#, le dépassement est **silencieux** par défaut : la valeur boucle et on obtient **1 932 053 504**. Il faudrait `checked` pour une exception. Vérifié par exécution."
+        },
+        {
+          "q": "Quelle instruction la programmation structurée cherche-t-elle à supprimer ?",
+          "choix": [
+            "if",
+            "return",
+            "goto",
+            "while"
+          ],
+          "bonne": 2,
+          "explication": "La programmation structurée (vers 1970) est célèbre pour la **suppression du `goto`**, remplacé par les structures de contrôle (`if`, `for`, `while`) ; les cas graves sont aujourd'hui gérés par les exceptions. `if`, `while` et `return` sont justement les outils qu'elle recommande."
+        },
+        {
+          "q": "Une fonction qui modifie une variable globale :",
+          "choix": [
+            "est une fonction pure",
+            "produit un effet de bord",
+            "est forcément récursive",
+            "est passée par valeur"
+          ],
+          "bonne": 1,
+          "explication": "Modifier quelque chose en dehors de soi (variable globale, paramètre par référence, fichier) est un **effet de bord**. Une fonction pure n'en a pas ; la récursivité et le passage par valeur n'ont rien à voir."
+        },
+        {
+          "q": "Que se passe-t-il si une fonction récursive n'a pas de cas d'arrêt ?",
+          "choix": [
+            "Le compilateur refuse le code",
+            "La fonction renvoie 0",
+            "La pile déborde (StackOverflowException)",
+            "La boucle est optimisée automatiquement"
+          ],
+          "bonne": 2,
+          "explication": "Chaque appel empile un cadre : sans cas d'arrêt, la **pile déborde** et le programme plante. Le compilateur ne détecte pas ce problème en général, et rien ne renvoie 0 « par défaut »."
+        },
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nstatic int Mystere(int n)\n{\n    if (n == 0) return 0;\n    return n % 10 + Mystere(n / 10);\n}\n// ...\nConsole.WriteLine(Mystere(1234));\n```",
+          "choix": [
+            "1234",
+            "4",
+            "10",
+            "0"
+          ],
+          "bonne": 2,
+          "explication": "La fonction ajoute le dernier chiffre (`n % 10`) à l'appel sur le nombre privé de ce chiffre (`n / 10`, division entière) : 4 + 3 + 2 + 1 = **10** (somme des chiffres). Le cas d'arrêt est n = 0. Vérifié par exécution."
+        },
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nstatic int compteur = 0;\nstatic int Incremente() { compteur++; return compteur; }\n// ...\nConsole.WriteLine(Incremente() + Incremente());\n```",
+          "choix": [
+            "2",
+            "3",
+            "4",
+            "1"
+          ],
+          "bonne": 1,
+          "explication": "Le premier appel renvoie 1, le second 2 : 1 + 2 = **3**. Deux appels identiques donnent des résultats différents : c'est l'effet de bord sur la variable globale `compteur`. Vérifié par exécution."
+        },
+        {
+          "q": "Que affiche ce code ? (`Point` est une `struct`)\n\n```csharp\nstruct Point { public double X, Y; }\n// ...\nPoint p1 = new Point { X = 1, Y = 1 };\nPoint p2 = p1;\np2.X = 99;\nConsole.WriteLine(p1.X);\n```",
+          "choix": [
+            "99",
+            "1",
+            "0",
+            "Erreur de compilation"
+          ],
+          "bonne": 1,
+          "explication": "Une `struct` est un **type valeur** : `p2 = p1` fait une **copie**. Modifier p2 ne touche pas p1, qui vaut toujours **1**. Avec une `class`, on aurait copié l'adresse et obtenu 99. Vérifié par exécution."
+        },
+        {
+          "q": "Après `for (res = 1; n > 1; n--) res *= n;` avec n = 5 au départ, que valent res et n ?",
+          "choix": [
+            "res = 120, n = 1",
+            "res = 120, n = 0",
+            "res = 24, n = 1",
+            "res = 120, n = 5"
+          ],
+          "bonne": 0,
+          "explication": "n prend les valeurs 5, 4, 3, 2 (res = 120) puis passe à **1** : le test `n > 1` est faux, on sort. n n'a pas été remis à 5 : la boucle l'a modifié. Vérifié par exécution (« 120 1 »)."
+        },
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nint s = 0, k = 10;\nwhile (k > 0) { s += k; k -= 4; }\nConsole.WriteLine(s);\n```",
+          "choix": [
+            "10",
+            "18",
+            "16",
+            "20"
+          ],
+          "bonne": 1,
+          "explication": "k vaut 10, 6, 2 (puis −2 : sortie) : s = 10 + 6 + 2 = **18**. Le test est fait **avant** chaque tour, donc −2 n'est pas ajouté. Vérifié par exécution."
+        },
+        {
+          "q": "Pour sh(x), par quoi multiplie-t-on le terme de rang k−1 pour obtenir celui de rang k ?",
+          "choix": [
+            "x / k",
+            "x² / ((2k)(2k+1))",
+            "x² / (2k+1)!",
+            "2k + 1"
+          ],
+          "bonne": 1,
+          "explication": "t(k) = x^(2k+1)/(2k+1)! et t(k−1) = x^(2k−1)/(2k−1)! : le rapport vaut **x² / ((2k)(2k+1))**. Diviser par (2k+1)! entier reviendrait à recalculer toute la factorielle ; x/k correspond à la série de l'exponentielle."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Somme de 1 à n en trois paradigmes",
+          "niveau": 1,
+          "enonce": "Écris en C# la somme des entiers de 1 à n :\n\n1. dans `Main`, avec uniquement des affectations, un `if` et des `goto` ;\n2. dans une fonction `static int Somme(int n)` avec une boucle `for` ;\n3. dans une fonction récursive `static int SommeRec(int n)`.\n\nVérifie que les trois donnent 55 pour n = 10.",
+          "correction": "```csharp\n// 1. Impératif pur\nint n = 10, somme = 0;\nDebut:\n    if (n < 1) goto Fin;      // test de sortie\n    somme += n--;             // ajoute n puis le diminue\n    goto Debut;\nFin:\n    Console.WriteLine(somme); // 55\n\n// 2. Structuré procédural\nstatic int Somme(int n)\n{\n    int s = 0;\n    for (int i = 1; i <= n; i++)\n        s += i;\n    return s;\n}\n\n// 3. Récursif\nstatic int SommeRec(int n)\n{\n    if (n == 0) return 0;          // cas d'arrêt\n    return n + SommeRec(n - 1);    // n + somme de 1 à n-1\n}\n```\n\nLa version 1 est exactement ce que le `for` de la version 2 fait « en cachette » (test + saut). Les trois renvoient 55 (vérifié)."
+        },
+        {
+          "titre": "Échanger deux variables",
+          "niveau": 1,
+          "enonce": "```csharp\nstatic void Echange(int a, int b) { int t = a; a = b; b = t; }\n\nint x = 1, y = 2;\nEchange(x, y);\nConsole.WriteLine(x + \" \" + y);\n```\n\n1. Qu'affiche ce programme ? Pourquoi ?\n2. Corrige la fonction pour qu'elle échange vraiment x et y.\n3. Pourquoi ce mode de passage est-il aussi intéressant pour une grosse structure ?",
+          "correction": "1. Il affiche **1 2** : `a` et `b` sont des **copies** (passage par valeur). La fonction échange les copies, pas x et y.\n2. Passage **par référence** avec `ref`, à la déclaration et à l'appel :\n```csharp\nstatic void Echange(ref int a, ref int b) { int t = a; a = b; b = t; }\n\nEchange(ref x, ref y);   // affiche ensuite 2 1\n```\n3. Par référence, on ne transmet qu'une **adresse** (4 ou 8 octets) au lieu de recopier toute la structure : c'est plus rapide et économe en mémoire. Revers : la fonction peut modifier l'original (effet de bord), il faut donc l'utiliser en connaissance de cause."
+        },
+        {
+          "titre": "Puissance en trois versions et dépassement",
+          "niveau": 2,
+          "enonce": "On veut calculer x^n (x et n entiers, n ≥ 0) avec le prototype `static long Puissance(int x, int n)`.\n\n1. Version sans boucle (goto).\n2. Version avec boucle.\n3. Version récursive.\n4. Que vaut `Puissance(2, 10)` ? Pourquoi a-t-on choisi `long` comme type de retour ?",
+          "correction": "```csharp\n// 1. goto\nstatic long PuissanceGoto(int x, int n)\n{\n    long res = 1;\n    int i = 0;\nDebut:\n    if (i >= n) goto Fin;\n    res = res * x;\n    i = i + 1;\n    goto Debut;\nFin:\n    return res;\n}\n\n// 2. boucle\nstatic long Puissance(int x, int n)\n{\n    long res = 1;                     // élément neutre du produit\n    for (int i = 0; i < n; i++) res *= x;\n    return res;\n}\n\n// 3. récursif : x^n = x * x^(n-1), x^0 = 1\nstatic long PuissanceRec(int x, int n)\n{\n    if (n == 0) return 1;             // cas d'arrêt\n    return x * PuissanceRec(x, n - 1);\n}\n```\n\n4. `Puissance(2, 10)` = **1024** (vérifié pour les trois versions). Les puissances grandissent très vite : 2^31 dépasse déjà un `int` et le dépassement est **silencieux** en C#. Un `long` (64 bits) repousse la limite à environ 9,2 × 10¹⁸ ; pour des réels, on utiliserait `double`."
+        },
+        {
+          "titre": "Corriger le module Math2d du support",
+          "niveau": 2,
+          "enonce": "Voici des extraits de la solution du support (session 2) :\n\n```csharp\ndouble distancePoint(Point p1, Point p2) {\n    return Math.sqrt((p2.X - p1.X) ^ 2 + (p2.Y - p1.Y) ^ 2);\n}\nvoid addVecteur(Vecteur, v1, v2) {\n    Res.x = v1.x + v2.x;\n    Res.y = v1.y + v2.y;\n}\n```\n\n1. Trouve les erreurs.\n2. Réécris les deux fonctions correctement (le premier vecteur reçoit le résultat, les trois sont passés par référence).\n3. Écris `static bool PointDansCercle(Point p, ref Cercle c)`.",
+          "correction": "1. Erreurs : `Math.sqrt` doit s'écrire `Math.Sqrt` ; `^` n'est pas la puissance (c'est le XOR) et ne compile même pas sur des `double` ; la signature `addVecteur(Vecteur, v1, v2)` n'a ni noms ni types corrects, et `Res` n'est déclaré nulle part ; il manque les `ref`.\n2. Correction :\n```csharp\nstatic double Distance(Point p1, Point p2)\n{\n    double dx = p2.X - p1.X, dy = p2.Y - p1.Y;\n    return Math.Sqrt(dx * dx + dy * dy);     // Pythagore\n}\n\nstatic void AdditionVecteur(ref Vecteur res, ref Vecteur v1, ref Vecteur v2)\n{\n    res.X = v1.X + v2.X;\n    res.Y = v1.Y + v2.Y;\n}\n```\n3. Un point est dans le cercle si sa distance au centre est inférieure ou égale au rayon :\n```csharp\nstatic bool PointDansCercle(Point p, ref Cercle c)\n{\n    return Distance(p, c.Centre) <= c.Rayon;\n}\n```\nVérifié : distance (0,0)-(3,4) = 5 ; (1,2) + (3,−1) = (4,1)."
+        },
+        {
+          "titre": "Entraînement type examen : ch(x) en trois versions",
+          "niveau": 3,
+          "enonce": "Le cosinus hyperbolique se calcule par la série :\n\nch(x) = Σ (n = 0 à ∞) x^(2n) / (2n)! = 1 + x²/2! + x⁴/4! + x⁶/6! + …\n\nAvec le prototype `double ch(double _x, int _n)` (où `_n` est le rang du dernier terme) :\n\n1. programme-la sans boucle (affectations, tests, sauts, étiquettes) ;\n2. avec une boucle ;\n3. de manière récursive.\n\nIndice : trouve par quoi multiplier un terme pour obtenir le suivant.",
+          "correction": "Terme de rang k : t(k) = x^(2k)/(2k)!, avec t(0) = 1. Rapport : t(k) = t(k−1) × x² / ((2k−1)(2k)).\n\n```csharp\n// 1. Sans boucle\ndouble ch(double _x, int _n)\n{\n    double terme = 1.0, somme = 0.0;   // t(0) = 1\n    int k = 0;\nDebut:\n    if (k > _n) goto Fin;\n    somme = somme + terme;\n    k = k + 1;\n    terme = terme * _x * _x / ((2 * k - 1) * (2 * k));\n    goto Debut;\nFin:\n    return somme;\n}\n\n// 2. Boucle\ndouble ch(double _x, int _n)\n{\n    double terme = 1.0, somme = 0.0;\n    for (int k = 0; k <= _n; k++)\n    {\n        somme += terme;\n        terme *= _x * _x / ((2 * k + 1) * (2 * k + 2));\n    }\n    return somme;\n}\n\n// 3. Récursif : ch(x, n) = ch(x, n-1) + x^(2n) / (2n)!\ndouble ch(double _x, int _n)\n{\n    if (_n == 0) return 1.0;                       // cas d'arrêt\n    return ch(_x, _n - 1) + Math.Pow(_x, 2 * _n) / Fact(2 * _n);\n}\ndouble Fact(int p) { return (p <= 1) ? 1.0 : p * Fact(p - 1); }  // double : pas de dépassement\n```\n\nVérifié : avec n = 15, les trois versions donnent `Math.Cosh(x)` (1,5430806348 pour x = 1) ; ch(1, 2) = 1 + 1/2 + 1/24 ≈ 1,541667. Même structure que sh(x) : seuls le premier terme et le facteur changent."
+        }
+      ]
+    },
+    {
+      "id": "fonctionnel",
+      "titre": "Programmation fonctionnelle et Lisp",
+      "resume": "Calculer sans changer d'état : fonctions pures, absence d'effet de bord, notation préfixée de Lisp et récursivité (factorielle, Fibonacci, listes).",
+      "seances": "Sessions 1 et 2",
+      "fiche": "03-fonctionnel.md",
+      "ressources": [
+        "ressources/7a/session-1-presentation-paradigmes.pdf",
+        "ressources/7a/session-2-imperatif-structure-procedural.pdf",
+        "ressources/7a/fiches-revision-paradigmes.pdf"
+      ],
+      "flashcards": [
+        {
+          "q": "Définition de la **programmation fonctionnelle** (cours).",
+          "r": "Elle considère le calcul comme l'**évaluation de fonctions mathématiques** et **rejette le changement d'état et la mutation des données**."
+        },
+        {
+          "q": "Ce qui **n'existe pas** en programmation fonctionnelle (2 éléments du cours).",
+          "r": "Pas d'**opération d'affectation** et pas de **machine à états** pour décrire le programme."
+        },
+        {
+          "q": "Comment le cours décrit-il un programme fonctionnel ?",
+          "r": "Un **emboîtement de fonctions**, des « boîtes noires » imbriquées les unes dans les autres. Chaque fonction a plusieurs paramètres possibles mais **une seule valeur de sortie**."
+        },
+        {
+          "q": "Principal avantage des fonctions sans effet de bord ?",
+          "r": "Elles sont **faciles à tester unitairement** : mêmes entrées = même sortie, aucun contexte à préparer."
+        },
+        {
+          "q": "Qu'est-ce qu'une **fonction pure** ?",
+          "r": "Une fonction dont le résultat ne dépend **que de ses paramètres** et qui ne modifie **rien** à l'extérieur (aucun effet de bord)."
+        },
+        {
+          "q": "Qu'est-ce que la **transparence référentielle** ?",
+          "r": "On peut remplacer un appel de fonction par sa valeur sans changer le comportement du programme. C'est vrai pour les fonctions pures."
+        },
+        {
+          "q": "Mutable ou immuable ?",
+          "r": "Un objet **mutable** peut être modifié après sa création (son état change) ; un objet **immuable** ne le peut pas. Le fonctionnel privilégie l'immuable."
+        },
+        {
+          "q": "Lisp : date, auteur, variantes, typage.",
+          "r": "**1958**, **John McCarthy** ; variantes **Scheme** et **Common Lisp** ; typage dynamique (on ne déclare pas les types, le cours dit « pas ou peu typés »)."
+        },
+        {
+          "q": "Comment s'écrit `1 + 2 + 3 + 4` en Lisp ?",
+          "r": "`(+ 1 2 3 4)` : notation **préfixée**, l'opérateur avant les opérandes, sans priorités."
+        },
+        {
+          "q": "Notation **polonaise** et notation polonaise **inversée** : différence ?",
+          "r": "Polonaise = **préfixée** (opérateur avant, Lisp : `(+ 1 2)`). Polonaise inversée (NPI) = **postfixée** (opérateur après : `1 2 +`). Le support emploie à tort « inversée » pour Lisp."
+        },
+        {
+          "q": "Comment évalue-t-on une expression en NPI ?",
+          "r": "Avec une **pile** : un nombre est empilé ; un opérateur dépile deux valeurs et empile le résultat. À la fin, la pile contient le résultat."
+        },
+        {
+          "q": "Syntaxe de définition d'une fonction en Lisp.",
+          "r": "`(defun nom (param1 param2) \"doc facultative\" corps)`, par exemple `(defun carre (x) (* x x))`."
+        },
+        {
+          "q": "Rôle de `cond` et de `t` en Lisp.",
+          "r": "`cond` est une conditionnelle à plusieurs branches `(cond (test1 v1) (test2 v2) (t v3))` ; `t` (vrai) sert de clause « sinon »."
+        },
+        {
+          "q": "Que font `car`, `cdr` et `null` ?",
+          "r": "`(car l)` : premier élément ; `(cdr l)` : la liste privée de son premier élément ; `(null l)` : vrai si la liste est vide."
+        },
+        {
+          "q": "En Lisp, quelle valeur est fausse ?",
+          "r": "Uniquement `nil` (la liste vide). **0 est vrai**, contrairement au C."
+        },
+        {
+          "q": "Pourquoi Fibonacci récursif naïf est-il si lent ?",
+          "r": "Sans état, rien n'est mémorisé : `fib(n-2)` est recalculé dans chaque branche. Le nombre d'appels explose (9 appels pour fib(4), 2 692 537 pour fib(30))."
+        },
+        {
+          "q": "En fonctionnel, qu'est-ce qui remplace la boucle ?",
+          "r": "La **récursivité** : une fonction qui s'appelle elle-même avec un cas d'arrêt."
+        },
+        {
+          "q": "Écrire une fonction anonyme (lambda) « carré » en C#.",
+          "r": "`Func<int, int> carre = x => x * x;` puis `carre(4)` vaut 16."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Que renvoie `(factorial 4)` avec la définition du cours ?\n\n```lisp\n(defun factorial (n)\n  (if (<= n 1)\n      1\n      (* n (factorial (- n 1)))))\n```",
+          "choix": [
+            "4",
+            "10",
+            "24",
+            "120"
+          ],
+          "bonne": 2,
+          "explication": "4 × 3 × 2 × 1 = **24**. 10 serait une somme (4+3+2+1), 120 est 5!. Le cas d'arrêt `(<= n 1)` renvoie 1."
+        },
+        {
+          "q": "Que vaut l'expression Lisp `(* (+ 2 3) (- 7 4))` ?",
+          "choix": [
+            "15",
+            "8",
+            "21",
+            "10"
+          ],
+          "bonne": 0,
+          "explication": "On évalue de l'intérieur : `(+ 2 3)` = 5, `(- 7 4)` = 3, puis `(* 5 3)` = **15**. Les autres valeurs proviennent d'une mauvaise lecture de l'ordre opérateur/opérandes."
+        },
+        {
+          "q": "Quelle est l'écriture Lisp de `(1 - 5) * 2 + 4` ?",
+          "choix": [
+            "(+ (* (- 1 5) 2) 4)",
+            "(1 5 - 2 * 4 +)",
+            "(- 1 5 * 2 + 4)",
+            "(* (- 1 5) (+ 2 4))"
+          ],
+          "bonne": 0,
+          "explication": "Notation préfixée : l'opérateur le plus externe est le `+` final, dont le premier opérande est `(* (- 1 5) 2)`. `1 5 - 2 * 4 +` est la NPI (postfixée) ; la dernière réponse calcule (1−5)×(2+4)."
+        },
+        {
+          "q": "Que vaut l'expression en NPI `2 3 + 4 *` ?",
+          "choix": [
+            "14",
+            "20",
+            "24",
+            "9"
+          ],
+          "bonne": 1,
+          "explication": "Pile : [2] → [2,3] → `+` → [5] → [5,4] → `*` → [**20**]. 14 correspondrait à 2 + 3 × 4 (priorités usuelles), qui n'existent pas en NPI."
+        },
+        {
+          "q": "Quelle notation Lisp utilise-t-il pour `(+ 1 2 3 4)` ?",
+          "choix": [
+            "Infixée",
+            "Préfixée (polonaise)",
+            "Postfixée (polonaise inversée)",
+            "Notation scientifique"
+          ],
+          "bonne": 1,
+          "explication": "L'opérateur est **avant** les opérandes : notation **préfixée**, dite polonaise. Le support parle de « polonaise inversée », mais l'inversée (NPI) place l'opérateur **après** : `1 2 3 4 + + +`."
+        },
+        {
+          "q": "Une fonction **pure** est une fonction :",
+          "choix": [
+            "qui n'a aucun paramètre",
+            "dont le résultat ne dépend que de ses paramètres et qui n'a pas d'effet de bord",
+            "écrite en Lisp",
+            "qui est récursive"
+          ],
+          "bonne": 1,
+          "explication": "Pureté = **même entrée, même sortie** et **aucune modification extérieure**. Elle peut avoir des paramètres, être écrite dans n'importe quel langage et n'est pas forcément récursive."
+        },
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nstatic int total = 0;\nstatic int AjouteImpur(int a) { total += a; return total; }\n// ...\nConsole.WriteLine(AjouteImpur(5) + \" \" + AjouteImpur(5));\n```",
+          "choix": [
+            "5 5",
+            "10 10",
+            "5 10",
+            "0 5"
+          ],
+          "bonne": 2,
+          "explication": "Le premier appel porte `total` à 5, le second à 10 : « **5 10** ». Le même appel donne deux résultats différents à cause de l'**effet de bord** sur `total` : la fonction n'est pas pure. Vérifié par exécution."
+        },
+        {
+          "q": "Combien d'appels à `fibonacci` provoque `(fibonacci 4)` (version récursive naïve, cas d'arrêt 0 et 1) ?",
+          "choix": [
+            "4",
+            "5",
+            "9",
+            "16"
+          ],
+          "bonne": 2,
+          "explication": "fib(4) → fib(3) + fib(2) ; fib(3) → fib(2) + fib(1) ; chaque fib(2) → fib(1) + fib(0). On compte **9** appels (vérifié en C# avec un compteur). C'est la répétition de fib(2) qui rend la version récursive exponentielle."
+        },
+        {
+          "q": "Que renvoie `(cdr '(1 2 3))` ?",
+          "choix": [
+            "1",
+            "(2 3)",
+            "3",
+            "(1 2)"
+          ],
+          "bonne": 1,
+          "explication": "`cdr` renvoie la liste **privée de son premier élément** : `(2 3)`. `car` renverrait 1. Aucune de ces fonctions ne renvoie le dernier élément ou la liste sans le dernier."
+        },
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nint[] t = { 1, 2, 3, 4, 5 };\nvar r = t.Where(x => x % 2 == 1).Select(x => x * x);\nConsole.WriteLine(string.Join(\",\", r));\n```",
+          "choix": [
+            "1,4,9,16,25",
+            "1,9,25",
+            "2,4",
+            "1,3,5"
+          ],
+          "bonne": 1,
+          "explication": "`Where` garde les impairs (1, 3, 5), `Select` les élève au carré : **1,9,25**. 1,3,5 oublierait le `Select`, 1,4,9,16,25 le `Where`. Le tableau `t` n'est pas modifié (style fonctionnel). Vérifié par exécution."
+        },
+        {
+          "q": "Quelles sont les deux variantes de Lisp citées en cours ?",
+          "choix": [
+            "Scheme et Common Lisp",
+            "Haskell et OCaml",
+            "Prolog et Smalltalk",
+            "Clojure et Python"
+          ],
+          "bonne": 0,
+          "explication": "Le cours cite **Scheme** et **Common Lisp**. Haskell et OCaml sont d'autres langages fonctionnels (pas des Lisp) ; Prolog est logique et Smalltalk objet."
+        },
+        {
+          "q": "Que renvoie `(somme-liste '(5 10 15))` ?\n\n```lisp\n(defun somme-liste (l)\n  (if (null l)\n      0\n      (+ (car l) (somme-liste (cdr l)))))\n```",
+          "choix": [
+            "15",
+            "30",
+            "5",
+            "(5 10 15)"
+          ],
+          "bonne": 1,
+          "explication": "5 + (10 + (15 + 0)) = **30**. La fonction ajoute le premier élément (`car`) à la somme du reste (`cdr`) jusqu'à la liste vide (cas d'arrêt : 0)."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Notations préfixée et postfixée",
+          "niveau": 1,
+          "enonce": "1. Écris `(8 - 2) / (1 + 2)` en notation préfixée (Lisp), puis en notation postfixée (NPI).\n2. Évalue la NPI avec une pile en montrant l'état de la pile à chaque étape.\n3. Que vaut `(- 10 (* 2 3) 1)` en Lisp ?",
+          "correction": "1. Préfixée : `(/ (- 8 2) (+ 1 2))`. Postfixée : `8 2 - 1 2 + /`.\n2. Pile :\n```text\n8  -> [8]\n2  -> [8, 2]\n-  -> [6]\n1  -> [6, 1]\n2  -> [6, 1, 2]\n+  -> [6, 3]\n/  -> [2]          résultat : 2\n```\n3. `(* 2 3)` = 6, puis `(- 10 6 1)` = 10 − 6 − 1 = **3** (en Lisp, `-` avec plusieurs arguments soustrait successivement)."
+        },
+        {
+          "titre": "Fonctions récursives sur les nombres et les listes",
+          "niveau": 2,
+          "enonce": "Écris en Lisp, de manière récursive :\n\n1. `(puissance x n)` qui calcule x^n (n entier positif) ;\n2. `(longueur l)` qui renvoie le nombre d'éléments d'une liste ;\n3. `(somme-liste l)` qui renvoie la somme des éléments d'une liste de nombres.\n\nDonne le résultat de `(puissance 2 10)`, `(longueur '(a b c))` et `(somme-liste '(1 2 3 4))`.",
+          "correction": "```lisp\n(defun puissance (x n)\n  (if (= n 0)\n      1                                  ; x^0 = 1\n      (* x (puissance x (- n 1)))))      ; x^n = x * x^(n-1)\n\n(defun longueur (l)\n  (if (null l)\n      0                                  ; liste vide\n      (+ 1 (longueur (cdr l)))))         ; 1 + longueur du reste\n\n(defun somme-liste (l)\n  (if (null l)\n      0\n      (+ (car l) (somme-liste (cdr l)))))\n\n(puissance 2 10)        ; => 1024\n(longueur '(a b c))     ; => 3\n(somme-liste '(1 2 3 4)); => 10\n```\n\nLe schéma est toujours le même : un **cas d'arrêt** (n = 0 ou liste vide), puis on traite un élément (`car`) et on rappelle la fonction sur un problème plus petit (`cdr`, n − 1). Aucune variable n'est modifiée."
+        },
+        {
+          "titre": "Pure ou impure ?",
+          "niveau": 2,
+          "enonce": "Pour chaque fonction C#, dis si elle est pure et justifie. Réécris les fonctions impures en fonctions pures.\n\n```csharp\nstatic double taux = 0.2;\nstatic double PrixTTC(double ht) { return ht * (1 + taux); }\n\nstatic int Carre(int x) { return x * x; }\n\nstatic List<int> historique = new List<int>();\nstatic int Double(int x) { historique.Add(x); return 2 * x; }\n\nstatic void AfficheSomme(int a, int b) { Console.WriteLine(a + b); }\n```",
+          "correction": "- `PrixTTC` : **impure** car son résultat dépend de la variable globale `taux` (si quelqu'un la modifie, le même appel change de résultat). Version pure : `static double PrixTTC(double ht, double taux) { return ht * (1 + taux); }`.\n- `Carre` : **pure** (ne dépend que de x, ne modifie rien).\n- `Double` : **impure**, effet de bord sur la liste `historique`. Version pure : `static int Double(int x) { return 2 * x; }` (l'historique se gère à l'extérieur).\n- `AfficheSomme` : **impure**, écrire à l'écran est un effet de bord. Version pure : `static int Somme(int a, int b) { return a + b; }`, l'affichage étant fait par l'appelant.\n\nIntérêt : les versions pures se testent en une ligne (`Carre(3) == 9`) sans préparer aucun contexte."
+        },
+        {
+          "titre": "sh(x) en Lisp",
+          "niveau": 3,
+          "enonce": "En réutilisant `factorial` et `puissance`, écris en Lisp une fonction récursive `(sh x n)` qui calcule la somme des termes de rang 0 à n de la série\n\nsh(x) = x + x³/3! + x⁵/5! + …\n\nQue renvoie `(sh 1.0 3)` (environ) ?",
+          "correction": "Même idée que la version récursive C# : sh(x, n) = sh(x, n−1) + x^(2n+1)/(2n+1)!, avec sh(x, 0) = x.\n\n```lisp\n(defun factorial (n)\n  (if (<= n 1) 1 (* n (factorial (- n 1)))))\n\n(defun puissance (x n)\n  (if (= n 0) 1 (* x (puissance x (- n 1)))))\n\n(defun sh (x n)\n  (if (= n 0)\n      x                                         ; cas d'arrêt\n      (+ (sh x (- n 1))                         ; termes 0 .. n-1\n         (/ (puissance x (+ (* 2 n) 1))         ; x^(2n+1)\n            (factorial (+ (* 2 n) 1))))))       ; (2n+1)!\n\n(sh 1.0 3)   ; => environ 1.1751984\n```\n\nPas de variable, pas d'affectation : uniquement des fonctions imbriquées. La valeur exacte de sh(1) est 1,1752012 ; avec 4 termes on est déjà à 3 × 10⁻⁶ près."
+        }
+      ]
+    },
+    {
+      "id": "poo-bases",
+      "titre": "POO (1) : classes, objets, encapsulation",
+      "resume": "Écrire une classe C# : attributs d'instance et de classe, méthodes, constructeurs, destructeur, propriétés, surcharge d'opérateurs et indexeur, avec le fil rouge Matrice.",
+      "seances": "Sessions 3 et 4",
+      "fiche": "04-poo-classes-objets.md",
+      "ressources": [
+        "ressources/7a/session-3-poo.pdf",
+        "ressources/7a/session-3-poo-exercices-solution.pdf",
+        "ressources/7a/resume-paradigmes.pdf"
+      ],
+      "flashcards": [
+        {
+          "q": "Définition d'un **objet** (cours).",
+          "r": "Il représente un concept, une idée ou une entité du monde physique (voiture, personne, page de livre), avec des **attributs** qui le caractérisent et des **méthodes** pour agir dessus."
+        },
+        {
+          "q": "Différence entre **classe** et **instance** ?",
+          "r": "La classe est le **type** (le moule) ; une instance est un **objet** de ce type, créé avec `new`."
+        },
+        {
+          "q": "Que contient réellement une variable de type classe ?",
+          "r": "Une **adresse** vers la zone mémoire de l'objet. Avant `new`, aucune zone n'existe : la variable vaut `null`. `b = a;` copie l'adresse, pas l'objet."
+        },
+        {
+          "q": "Définition de l'**encapsulation**.",
+          "r": "L'objet possède ses propres attributs et méthodes : il les encapsule et devient une **boîte noire** pour les autres objets, qui n'accèdent qu'à ce qui est exposé."
+        },
+        {
+          "q": "Les 3 niveaux de visibilité, du plus faible au plus fort.",
+          "r": "`public` (tout le monde) < `protected` (la classe et ses filles) < `private` (la classe seule)."
+        },
+        {
+          "q": "Visibilité par défaut d'un membre de classe en C# ?",
+          "r": "`private`."
+        },
+        {
+          "q": "Variable d'**instance** vs variable de **classe**.",
+          "r": "Instance : chaque objet a **sa propre** copie. Classe (`static`) : **une seule** valeur partagée par toutes les instances (ex. un compteur d'objets créés)."
+        },
+        {
+          "q": "Particularités d'une méthode `static`.",
+          "r": "Elle s'appelle sur la classe, sans instance (`Classe.Methode()`), et ne peut utiliser que des membres `static`."
+        },
+        {
+          "q": "Déclarer une constante en C# et en Java.",
+          "r": "C# : `const double PI = 3.14;` (ou `readonly` pour une valeur fixée dans le constructeur). Java : `final double PI = 3.14;`."
+        },
+        {
+          "q": "Les caractéristiques d'un **constructeur**.",
+          "r": "Appelé à l'instanciation (`new`), il porte **le nom de la classe** et **n'a pas de type de retour**. On peut en écrire plusieurs (surcharge)."
+        },
+        {
+          "q": "Le piège du constructeur par défaut.",
+          "r": "Dès qu'on écrit un constructeur **avec paramètres**, le constructeur sans paramètre **disparaît** : `new Classe()` ne compile plus, sauf si on le réécrit."
+        },
+        {
+          "q": "Destructeur en C# et en Java : syntaxe et appel.",
+          "r": "C# : `~MaClasse() { }` ; Java : `finalize()`. Appelé **automatiquement** à la destruction, par le ramasse-miettes (moment non déterminé)."
+        },
+        {
+          "q": "À quoi sert un destructeur ? (exemples du prof)",
+          "r": "Libérer ce que l'objet a réservé : port d'un serveur TCP, fichiers temporaires, `Mutex` à fermer. S'il n'y a rien à libérer, inutile de l'écrire."
+        },
+        {
+          "q": "Qu'est-ce qu'un **accesseur** ?",
+          "r": "Une méthode `public` qui lit (`get…`) ou modifie (`set…`) un attribut `private`. En C#, on utilise les **propriétés** `{ get; set; }`."
+        },
+        {
+          "q": "Écrire une propriété automatique `N` entière, initialisée à 0.",
+          "r": "`public int N { get; set; } = 0;`"
+        },
+        {
+          "q": "Où peut-on affecter une propriété `public int m { get; } = 0;` ?",
+          "r": "Uniquement à sa déclaration ou **dans le constructeur** : partout ailleurs, erreur de compilation (lecture seule)."
+        },
+        {
+          "q": "Pourquoi un accesseur plutôt qu'un attribut `public` ?",
+          "r": "Le `set` peut faire plus qu'une affectation : **contrôler** la valeur, ou déclencher une action (relancer l'écoute d'un serveur quand le port change)."
+        },
+        {
+          "q": "Qu'est-ce que la **surcharge** (overload) ?",
+          "r": "Plusieurs méthodes de **même nom** dans une classe, avec des **paramètres différents**. Le compilateur choisit selon les arguments (ex. deux constructeurs de `Matrice`)."
+        },
+        {
+          "q": "Syntaxe de la surcharge de l'opérateur `*` pour `Matrice`.",
+          "r": "`public static Matrice operator *(Matrice _m1, Matrice _m2) { … return mRes; }` : toujours `public static`."
+        },
+        {
+          "q": "Qu'est-ce qu'un **indexeur** en C# ?",
+          "r": "Une propriété `this[...]` qui permet d'écrire `m[1, 3] = 5.0;` : `public double this[int i, int j] { get {…} set {…} }`."
+        },
+        {
+          "q": "Symboles de visibilité en UML.",
+          "r": "`+` public, `-` private, `#` protected. Une classe UML = nom / attributs / méthodes."
+        },
+        {
+          "q": "Comment un constructeur en réutilise-t-il un autre ?",
+          "r": "Avec `: this(...)` : `public Compte(string t) : this(t, 0.0) { }` appelle le constructeur à deux paramètres."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nclass Compteur\n{\n    public static int Total = 0;\n    public int Valeur = 0;\n    public Compteur() { Total++; Valeur++; }\n}\n// ...\nCompteur c1 = new Compteur();\nCompteur c2 = new Compteur();\nCompteur c3 = new Compteur();\nConsole.WriteLine(Compteur.Total + \" \" + c3.Valeur);\n```",
+          "choix": [
+            "3 3",
+            "1 1",
+            "3 1",
+            "1 3"
+          ],
+          "bonne": 2,
+          "explication": "`Total` est `static` : **une seule** variable partagée, incrémentée trois fois (3). `Valeur` est une variable d'**instance** : chaque objet a la sienne, qui vaut 1. Résultat « **3 1** », vérifié par exécution."
+        },
+        {
+          "q": "Quel modificateur offre la protection la plus **forte** ?",
+          "choix": [
+            "public",
+            "protected",
+            "private",
+            "static"
+          ],
+          "bonne": 2,
+          "explication": "`private` : seules les méthodes de la classe elle-même y accèdent. `protected` ouvre aux filles, `public` à tous. `static` n'est pas un modificateur de visibilité (il signifie « partagé par la classe »)."
+        },
+        {
+          "q": "Un membre `protected` est accessible :",
+          "choix": [
+            "par tout le monde",
+            "par la classe et ses classes filles",
+            "uniquement par la classe",
+            "uniquement par les classes du même fichier"
+          ],
+          "bonne": 1,
+          "explication": "`protected` est lié à l'**héritage** : la classe et ses **filles**. Tout le monde = `public` ; la classe seule = `private`."
+        },
+        {
+          "q": "Que se passe-t-il ?\n\n```csharp\nclass Rectangle\n{\n    private int l;\n    public Rectangle(int x) { l = x; }\n}\n// ...\nRectangle r = new Rectangle();\n```",
+          "choix": [
+            "r est créé avec l = 0",
+            "Erreur de compilation",
+            "r vaut null",
+            "Exception à l'exécution"
+          ],
+          "bonne": 1,
+          "explication": "Dès qu'on écrit un constructeur avec paramètre, le constructeur par défaut **disparaît** : `new Rectangle()` provoque une **erreur de compilation** (CS1729, vérifiée). Il faudrait ajouter `public Rectangle() { }`."
+        },
+        {
+          "q": "Quelle est la syntaxe d'un destructeur en C# ?",
+          "choix": [
+            "public void finalize() { }",
+            "~MaClasse() { }",
+            "public void Dispose() { }",
+            "delete MaClasse() { }"
+          ],
+          "bonne": 1,
+          "explication": "En C#, le destructeur s'écrit `~MaClasse()`, sans type de retour ni visibilité. `finalize()` est la version Java ; `Dispose()` est une méthode de libération qu'on appelle soi-même (utilisée avec `Mutex`) ; `delete` n'existe pas en C#."
+        },
+        {
+          "q": "Que affiche ce code ? (`Point2` est une **classe**)\n\n```csharp\nclass Point2 { public int X; public Point2(int x) { X = x; } }\n// ...\nPoint2 pa = new Point2(1);\nPoint2 pb = pa;\npb.X = 42;\nConsole.WriteLine(pa.X);\n```",
+          "choix": [
+            "1",
+            "42",
+            "0",
+            "Erreur de compilation"
+          ],
+          "bonne": 1,
+          "explication": "Une variable objet contient une **adresse** : `pb = pa` copie l'adresse, pa et pb désignent **le même objet**. Modifier pb.X modifie donc pa.X : **42** (vérifié). Avec une `struct`, on aurait eu une copie et 1."
+        },
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nclass Temperature\n{\n    private double celsius;\n    public double Celsius\n    {\n        get { return celsius; }\n        set { if (value >= -273.15) celsius = value; }\n    }\n}\n// ...\nTemperature t = new Temperature();\nt.Celsius = 100;\nt.Celsius = -500;\nConsole.WriteLine(t.Celsius);\n```",
+          "choix": [
+            "-500",
+            "100",
+            "0",
+            "-273,15"
+          ],
+          "bonne": 1,
+          "explication": "Le `set` **refuse** les valeurs sous le zéro absolu : l'affectation de −500 est ignorée, la valeur reste **100** (vérifié). C'est l'intérêt d'une propriété par rapport à un attribut public : contrôler les valeurs."
+        },
+        {
+          "q": "Avec `public int m { get; } = 0;`, où peut-on affecter `m` ?",
+          "choix": [
+            "Partout dans la classe",
+            "Uniquement dans le constructeur (ou à la déclaration)",
+            "Partout, depuis n'importe quelle classe",
+            "Nulle part, sa valeur reste 0"
+          ],
+          "bonne": 1,
+          "explication": "Une propriété sans `set` est en **lecture seule** : on ne peut l'initialiser qu'à la déclaration ou **dans le constructeur**. Dans une autre méthode, le compilateur refuse (CS0200, vérifié). C'est ainsi que `Matrice` protège ses dimensions."
+        },
+        {
+          "q": "La **surcharge** d'une méthode, c'est :",
+          "choix": [
+            "redéfinir une méthode virtual dans une classe fille",
+            "déclarer plusieurs méthodes de même nom avec des paramètres différents",
+            "appeler une méthode de la classe mère avec base",
+            "rendre une méthode static"
+          ],
+          "bonne": 1,
+          "explication": "Surcharge = **même nom, paramètres différents**, choisie à la compilation (ex. `setData(int, int, double)` et `setData(double[,])`). Redéfinir une méthode `virtual` dans une fille, c'est la **redéfinition** (`override`)."
+        },
+        {
+          "q": "Avec m1 = {{1, 2, 3}, {4, 5, 6}} et m2 = {{7, 8}, {9, -1}, {-2, -3}}, que affiche `(m1 * m2).toString(\"m1*m2=\")` ?",
+          "choix": [
+            "m1*m2={{19, -3},{61, 9}}",
+            "m1*m2={{7, 16},{36, -5}}",
+            "Error dimension for Matrice *",
+            "m1*m2={{19, 61},{-3, 9}}"
+          ],
+          "bonne": 0,
+          "explication": "m1 (2×3) × m2 (3×2) donne une matrice 2×2. Case [1,1] : 1×7 + 2×9 + 3×(−2) = **19** ; [1,2] : 8 − 2 − 9 = −3 ; [2,1] : 28 + 45 − 12 = 61 ; [2,2] : 32 − 5 − 18 = 9. Les dimensions sont compatibles (3 = 3), donc pas d'exception. Vérifié par exécution."
+        },
+        {
+          "q": "Quel est le type de retour d'un constructeur ?",
+          "choix": [
+            "void",
+            "Le type de la classe",
+            "Il n'en a pas",
+            "object"
+          ],
+          "bonne": 2,
+          "explication": "Un constructeur **n'a pas de type de retour**, même pas `void` : il porte simplement le nom de la classe. Écrire `public void Matrice(...)` déclarerait une méthode ordinaire nommée comme la classe (d'ailleurs refusé par le compilateur)."
+        },
+        {
+          "q": "Que affiche `Console.WriteLine(new Rectangle(3, 4) == new Rectangle(3, 4));` (classe `Rectangle` sans surcharge de `==`) ?",
+          "choix": [
+            "True",
+            "False",
+            "Erreur de compilation",
+            "12"
+          ],
+          "bonne": 1,
+          "explication": "Pour une classe, `==` compare par défaut les **adresses** : deux `new` créent deux objets distincts, donc **False** (vérifié), même si leurs attributs sont égaux."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "De la structure Cercle à la classe Cercle",
+          "niveau": 1,
+          "enonce": "Dans le TP Math2d, on avait `struct Cercle { public Point Centre; public double Rayon; }` et des fonctions `Surface(ref Cercle c)` et `Perimetre(ref Cercle c)`.\n\n1. Transforme-le en **classe** `Cercle` avec des propriétés, un constructeur et des méthodes `Surface()`, `Perimetre()` et `Contient(Point p)`.\n2. Qu'est-ce qui change à l'appel ?",
+          "correction": "```csharp\nclass Point\n{\n    public double X { get; set; }\n    public double Y { get; set; }\n    public Point(double x, double y) { X = x; Y = y; }\n    public double Distance(Point p)\n    {\n        double dx = p.X - X, dy = p.Y - Y;\n        return Math.Sqrt(dx * dx + dy * dy);\n    }\n}\n\nclass Cercle\n{\n    public Point Centre { get; set; }      // attribut objet\n    public double Rayon { get; set; }\n\n    public Cercle(Point centre, double rayon) { Centre = centre; Rayon = rayon; }\n\n    public double Surface()   { return Math.PI * Rayon * Rayon; }\n    public double Perimetre() { return 2 * Math.PI * Rayon; }\n    public bool Contient(Point p) { return Centre.Distance(p) <= Rayon; }\n}\n\nCercle c = new Cercle(new Point(1, 2), 3);\ndouble s = c.Surface();          // 28,27 (avant : Math2d.Surface(ref c))\nbool dedans = c.Contient(new Point(3, 3));   // True\n```\n\n2. On n'appelle plus une fonction en lui passant le cercle : on **envoie un message** au cercle (`c.Surface()`). Données et comportements sont regroupés (**encapsulation**), et plus besoin de `ref` : une variable de classe contient déjà une adresse. Vérifié : surface 28,27, périmètre 18,85."
+        },
+        {
+          "titre": "Compte bancaire encapsulé",
+          "niveau": 2,
+          "enonce": "Écris une classe `CompteBancaire` :\n\n- `Titulaire` (lecture seule) et `Solde` (lisible par tous, modifiable seulement par la classe) ;\n- deux constructeurs : `(string titulaire)` avec un solde de 0 et `(string titulaire, double depotInitial)`, le premier réutilisant le second ;\n- `bool Deposer(double montant)` et `bool Retirer(double montant)` qui refusent les montants négatifs ou nuls et les retraits supérieurs au solde ;\n- un compteur `static` du nombre de comptes créés ;\n- `ToString()` qui renvoie « Alice : 30 € ».\n\nQu'affiche `Retirer(150)`, `Deposer(50)`, `Retirer(120)` sur un compte ouvert avec 100 € ?",
+          "correction": "```csharp\nclass CompteBancaire\n{\n    private static int nbComptes = 0;                 // variable de classe\n    public static int NbComptes { get { return nbComptes; } }\n\n    public string Titulaire { get; }                   // lecture seule\n    public double Solde { get; private set; }          // écriture réservée à la classe\n\n    public CompteBancaire(string titulaire) : this(titulaire, 0.0) { }\n    public CompteBancaire(string titulaire, double depotInitial)\n    {\n        Titulaire = titulaire;\n        Solde = depotInitial;\n        nbComptes++;\n    }\n\n    public bool Deposer(double montant)\n    {\n        if (montant <= 0) return false;\n        Solde += montant;\n        return true;\n    }\n\n    public bool Retirer(double montant)\n    {\n        if (montant <= 0 || montant > Solde) return false;\n        Solde -= montant;\n        return true;\n    }\n\n    public override string ToString() { return Titulaire + \" : \" + Solde + \" €\"; }\n}\n```\n\n`Retirer(150)` → **False** (solde insuffisant), `Deposer(50)` → **True** (150 €), `Retirer(120)` → **True** : il reste **30 €** (vérifié). Personne ne peut écrire `c.Solde = 1000000;` depuis l'extérieur : c'est l'encapsulation."
+        },
+        {
+          "titre": "Classe Vecteur avec surcharge d'opérateurs",
+          "niveau": 2,
+          "enonce": "Écris une classe `Vecteur` immuable (X et Y en lecture seule) avec :\n\n- un constructeur `Vecteur(double x, double y)` ;\n- l'opérateur `+` entre deux vecteurs ;\n- l'opérateur `*` entre un réel et un vecteur ;\n- `ToString()` renvoyant `(x, y)`.\n\nQu'affiche `Vecteur v = new Vecteur(1, 2) + new Vecteur(3, -1); Console.WriteLine(v + \" \" + (2 * v));` ?",
+          "correction": "```csharp\nclass Vecteur\n{\n    public double X { get; }\n    public double Y { get; }\n    public Vecteur(double x, double y) { X = x; Y = y; }\n\n    public static Vecteur operator +(Vecteur a, Vecteur b)\n    {\n        return new Vecteur(a.X + b.X, a.Y + b.Y);      // nouvel objet\n    }\n\n    public static Vecteur operator *(double k, Vecteur v)\n    {\n        return new Vecteur(k * v.X, k * v.Y);\n    }\n\n    public override string ToString() { return \"(\" + X + \", \" + Y + \")\"; }\n}\n```\n\nAffichage : **(4, 1) (8, 2)** (vérifié). Les opérateurs sont toujours `public static` et renvoient un **nouvel** objet : les vecteurs d'origine ne sont pas modifiés. L'ordre des paramètres compte : on a défini `2 * v`, pas `v * 2`."
+        },
+        {
+          "titre": "Addition de matrices avec contrôle des dimensions",
+          "niveau": 3,
+          "enonce": "On reprend la classe `Matrice` du TP (`m` et `n` en lecture seule, `data` privé, indexeur `this[int, int]` avec indices de 1 à m).\n\n1. Écris un constructeur `Matrice(int _m, int _n)`.\n2. Surcharge l'opérateur `+` : il lève une `IndexOutOfRangeException` si les dimensions diffèrent.\n3. Écris un `Main` qui additionne {{1, 2}, {3, 4}} et {{10, 20}, {30, 40}}, puis tente d'additionner une 2×2 et une 3×2 en affichant le message d'erreur.",
+          "correction": "```csharp\ninternal class Matrice\n{\n    public int m { get; } = 0;\n    public int n { get; } = 0;\n    private double[,] data;\n\n    public Matrice(int _m, int _n)\n    {\n        m = _m; n = _n;\n        data = new double[m, n];          // cases initialisées à 0.0\n    }\n\n    public double this[int _m, int _n]\n    {\n        get { return ((_m > 0) && (_m <= m) && (_n > 0) && (_n <= n)) ? data[_m - 1, _n - 1] : 0.0; }\n        set { if ((_m > 0) && (_m <= m) && (_n > 0) && (_n <= n)) data[_m - 1, _n - 1] = value; }\n    }\n\n    public static Matrice operator +(Matrice _m1, Matrice _m2)\n    {\n        if (_m1.m != _m2.m || _m1.n != _m2.n)\n            throw new IndexOutOfRangeException(\"Error dimension for Matrice +\");\n        Matrice mRes = new Matrice(_m1.m, _m1.n);\n        for (int i = 0; i < _m1.m; i++)\n            for (int j = 0; j < _m1.n; j++)\n                mRes.data[i, j] = _m1.data[i, j] + _m2.data[i, j];\n        return mRes;\n    }\n\n    public override string ToString()\n    {\n        string s = \"{\";\n        for (int i = 0; i < m; i++)\n        {\n            s += (i > 0 ? \",\" : \"\") + \"{\";\n            for (int j = 0; j < n; j++) s += (j > 0 ? \", \" : \"\") + data[i, j];\n            s += \"}\";\n        }\n        return s + \"}\";\n    }\n}\n\n// Main\nMatrice a = new Matrice(2, 2), b = new Matrice(2, 2);\na[1, 1] = 1;  a[1, 2] = 2;  a[2, 1] = 3;  a[2, 2] = 4;\nb[1, 1] = 10; b[1, 2] = 20; b[2, 1] = 30; b[2, 2] = 40;\nConsole.WriteLine(a + b);                       // {{11, 22},{33, 44}}\ntry\n{\n    Matrice c = a + new Matrice(3, 2);\n}\ncatch (IndexOutOfRangeException e)\n{\n    Console.WriteLine(e.Message);               // Error dimension for Matrice +\n}\n```\n\nPoints notés : `operator` toujours `public static` ; la méthode d'une classe a accès au `data` **privé** d'un autre objet de la même classe ; on lève l'exception **avant** de créer le résultat. Sorties vérifiées par exécution."
+        }
+      ]
+    },
+    {
+      "id": "poo-heritage",
+      "titre": "POO (2) : héritage, polymorphisme, exceptions, introspection",
+      "resume": "Spécialiser des classes, manipuler des objets via leur classe mère, classes abstraites et interfaces, héritage multiple, exceptions et introspection, avec le fil rouge Personne / Collaborateur / Stagiaire.",
+      "seances": "Sessions 3 et 4",
+      "fiche": "05-poo-heritage-polymorphisme.md",
+      "ressources": [
+        "ressources/7a/session-3-poo.pdf",
+        "ressources/7a/session-3-poo-exercices-solution.pdf",
+        "ressources/7a/code/exo.cs",
+        "ressources/7a/resume-paradigmes.pdf"
+      ],
+      "flashcards": [
+        {
+          "q": "Définition de l'**héritage**.",
+          "r": "Une classe **fille** reprend tout ce que contient sa classe **mère** et la **spécialise**. On met dans la mère ce qui est commun pour ne pas dupliquer le code."
+        },
+        {
+          "q": "Syntaxe de l'héritage en C#.",
+          "r": "Avec `:` : `class Teckel : Chien { … }`. Une classe n'a qu'**une seule** classe mère."
+        },
+        {
+          "q": "De quelle classe héritent toutes les classes C# ?",
+          "r": "De `Object`, implicitement. C'est elle qui fournit `ToString()`, `GetType()`, `Equals()`…"
+        },
+        {
+          "q": "Constructeurs et héritage : appel et ordre.",
+          "r": "La fille appelle le constructeur de la mère avec `: base(...)`. Le constructeur de la **mère s'exécute en premier** (`new Fille()` affiche « Mere Fille »)."
+        },
+        {
+          "q": "Définition du **polymorphisme** (cours).",
+          "r": "Issu de l'héritage, il permet de **manipuler des objets sans connaître exactement leur type**, grâce à la compatibilité mère/filles et à la redéfinition des méthodes."
+        },
+        {
+          "q": "Le polymorphisme dans quel sens ?",
+          "r": "Une `List<Animal>` accepte des `Chien`, `Chat`, `Oiseau`. L'inverse est faux : une `List<Chien>` refuse un `Oiseau` (erreur de compilation)."
+        },
+        {
+          "q": "Rôle de `virtual` et de `override`.",
+          "r": "`virtual` (mère) : la méthode peut être redéfinie. `override` (fille) : elle la redéfinit ; à l'exécution, c'est la version de l'**objet réel** qui est appelée."
+        },
+        {
+          "q": "À quoi sert `base.Methode()` ?",
+          "r": "À appeler la version de la classe mère depuis la fille, pour la **compléter** au lieu de tout réécrire : `return base.toString(p) + \", Ecole: \" + Ecole;`"
+        },
+        {
+          "q": "Surcharge vs redéfinition (3 différences).",
+          "r": "Surcharge : même classe, **paramètres différents**, choix à la **compilation**. Redéfinition : classe fille, **même signature**, `virtual`/`override`, choix à l'**exécution**."
+        },
+        {
+          "q": "Que se passe-t-il si la fille redéfinit une méthode **sans** `override` ?",
+          "r": "Elle **masque** la méthode de la mère (avertissement, mot-clé `new`). Appelée via une variable de type mère, c'est la version **mère** qui s'exécute."
+        },
+        {
+          "q": "Qu'est-ce qu'une **classe abstraite** ?",
+          "r": "Une classe `abstract` qu'on **ne peut pas instancier**. Elle sert de base commune et peut contenir des méthodes abstraites."
+        },
+        {
+          "q": "Qu'est-ce qu'une **méthode abstraite** ?",
+          "r": "Une signature sans corps, `public abstract double getSurface();`, que **toute fille concrète doit redéfinir** avec `override`. Elle n'existe que dans une classe abstraite."
+        },
+        {
+          "q": "Qu'est-ce qu'une **interface** ?",
+          "r": "Un **contrat** (méthodes/propriétés sans implémentation). Une classe peut implémenter **plusieurs** interfaces mais n'hérite que d'une classe : `class X : Mere, IA, IB`."
+        },
+        {
+          "q": "Quels langages proposent l'**héritage multiple** ?",
+          "r": "**C++** oui. C#, Java, Ada, Objective-C, Ruby, Swift, Visual Basic : non (on utilise les interfaces)."
+        },
+        {
+          "q": "Pourquoi l'héritage multiple pose-t-il problème ?",
+          "r": "Si les deux mères ont une méthode de **même nom**, laquelle appeler ? Quel **constructeur** appeler ? Avec un ancêtre commun, on obtient le **losange** (la classe hérite deux fois de l'ancêtre)."
+        },
+        {
+          "q": "Définition d'une **exception**.",
+          "r": "Un **signal** indiquant qu'un événement anormal est survenu. Un objet la **lève** (`throw`), un autre la **saisit** (`catch`) pour la traiter ; le programme peut continuer."
+        },
+        {
+          "q": "Rôle du bloc `finally`.",
+          "r": "Facultatif, il s'exécute **dans tous les cas**, exception ou non (même après un `return`) : on y ferme fichiers et connexions."
+        },
+        {
+          "q": "`throw;` et `throw new …` : différence ?",
+          "r": "`throw new IndexOutOfRangeException(\"msg\");` **lève** une nouvelle exception. `throw;` dans un `catch` **relance** l'exception en cours vers l'appelant."
+        },
+        {
+          "q": "Créer sa propre exception.",
+          "r": "Une classe qui **hérite d'`Exception`** : `public class MatriceDimensionException : Exception { public MatriceDimensionException(string message) : base(message) { } }`"
+        },
+        {
+          "q": "Qu'est-ce que l'**introspection** ? Outil C# du cours.",
+          "r": "La capacité d'examiner ses objets à l'exécution. `obj.GetType().Name` renvoie le nom de la classe réelle (méthode héritée d'`Object`)."
+        },
+        {
+          "q": "`GetType().Name == \"Collaborateur\"` ou `is Collaborateur` ?",
+          "r": "`GetType().Name` teste la classe **exacte** (un `Stagiaire` ne passe pas). `is Collaborateur` est vrai aussi pour les **filles**."
+        },
+        {
+          "q": "Le piège « paramètre par défaut + virtual » du TP.",
+          "r": "La valeur par défaut est choisie **à la compilation**, selon le type déclaré : `Personne p = new Collaborateur(); p.toString();` utilise le préfixe \"Personne\". D'où le `ToString()` redéfini dans chaque classe."
+        },
+        {
+          "q": "Qu'est-ce que la **généricité** ?",
+          "r": "Écrire un code valable pour n'importe quel type, précisé entre chevrons : `List<string>`, `List<Batiment>` (polymorphisme paramétrique)."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nclass A\n{\n    public virtual string Qui() { return \"A\"; }\n    public string Nom() { return \"A.Nom\"; }\n}\nclass B : A\n{\n    public override string Qui() { return \"B\"; }\n    public new string Nom() { return \"B.Nom\"; }\n}\n// ...\nA a = new B();\nConsole.WriteLine(a.Qui() + \" \" + a.Nom());\n```",
+          "choix": [
+            "A A.Nom",
+            "B B.Nom",
+            "B A.Nom",
+            "A B.Nom"
+          ],
+          "bonne": 2,
+          "explication": "`Qui()` est `virtual`/`override` : on appelle la version de l'**objet réel** (B). `Nom()` est seulement **masquée** (`new`) : via une variable de type A, c'est `A.Nom()`. Résultat « **B A.Nom** », vérifié par exécution."
+        },
+        {
+          "q": "Que affiche `new Fille();` ?\n\n```csharp\nclass Mere  { public Mere()  { Console.Write(\"Mere \"); } }\nclass Fille : Mere { public Fille() : base() { Console.Write(\"Fille \"); } }\n```",
+          "choix": [
+            "Fille Mere",
+            "Mere Fille",
+            "Fille",
+            "Mere"
+          ],
+          "bonne": 1,
+          "explication": "Le constructeur de la **mère s'exécute d'abord** (appelé par `base()`), puis le corps de celui de la fille : « **Mere Fille** » (vérifié). Même sans `: base()` explicite, le constructeur sans paramètre de la mère serait appelé."
+        },
+        {
+          "q": "Que affiche `Console.WriteLine(Diviser(10, 0));` ?\n\n```csharp\nstatic int Diviser(int a, int b)\n{\n    try { Console.Write(\"try \"); return a / b; }\n    catch (DivideByZeroException) { Console.Write(\"catch \"); return -1; }\n    finally { Console.Write(\"finally \"); }\n}\n```",
+          "choix": [
+            "try catch -1",
+            "try catch finally -1",
+            "try finally -1",
+            "try catch finally 0"
+          ],
+          "bonne": 1,
+          "explication": "La division par zéro lève `DivideByZeroException` : on passe dans le `catch` (valeur de retour −1), puis le `finally` s'exécute **toujours**, même après un `return`, avant que la valeur soit renvoyée et affichée : « **try catch finally -1** » (vérifié)."
+        },
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nclass Personne\n{\n    public string Nom = \"Dupont\";\n    public virtual string toString(string _strPrefixe = \"Personne\")\n    { return _strPrefixe + \" :\" + Nom; }\n}\nclass Collaborateur : Personne\n{\n    public override string toString(string _strPrefixe = \"Collaborateur\")\n    { return base.toString(_strPrefixe) + \", Poste\"; }\n}\n// ...\nPersonne p = new Collaborateur();\nConsole.WriteLine(p.toString());\n```",
+          "choix": [
+            "Collaborateur :Dupont, Poste",
+            "Personne :Dupont, Poste",
+            "Personne :Dupont",
+            "Collaborateur :Dupont"
+          ],
+          "bonne": 1,
+          "explication": "Le **polymorphisme** exécute bien `Collaborateur.toString` (d'où « , Poste »), mais la **valeur par défaut** du paramètre est choisie à la compilation selon le type déclaré `Personne` : préfixe \"Personne\". Résultat « **Personne :Dupont, Poste** » (vérifié). C'est pourquoi le TP redéfinit `ToString()` dans chaque classe."
+        },
+        {
+          "q": "Avec la liste du TP (une Personne, deux Collaborateurs à 30000 et 38000, un Stagiaire à 10000), que vaut la somme calculée avec le test `if (p.GetType().Name == \"Collaborateur\")` ?",
+          "choix": [
+            "78000",
+            "68000",
+            "10000",
+            "0"
+          ],
+          "bonne": 1,
+          "explication": "`GetType().Name` donne la classe **exacte** : le stagiaire a pour nom `Stagiaire` et n'est pas compté. 30000 + 38000 = **68000** (vérifié). Le prof teste `!= \"Personne\"` (78000) ; `is Collaborateur` inclurait aussi les filles."
+        },
+        {
+          "q": "Une classe abstraite :",
+          "choix": [
+            "ne peut pas être instanciée",
+            "ne peut pas avoir de classe fille",
+            "ne contient que des méthodes abstraites",
+            "est forcément une interface"
+          ],
+          "bonne": 0,
+          "explication": "`new Batiment()` est interdit (CS0144, vérifié). Elle est faite pour avoir des **filles** ; elle peut contenir attributs et méthodes concrètes en plus des abstraites ; ce n'est pas une interface (une classe n'hérite que d'une classe, mais implémente plusieurs interfaces)."
+        },
+        {
+          "q": "En C#, une classe peut-elle hériter de deux classes ?",
+          "choix": [
+            "Oui, comme en C++",
+            "Non, mais elle peut implémenter plusieurs interfaces",
+            "Oui, si les deux classes sont abstraites",
+            "Non, et elle ne peut implémenter qu'une seule interface"
+          ],
+          "bonne": 1,
+          "explication": "C# (comme Java) n'a **pas d'héritage multiple** de classes, même abstraites, à cause des conflits (losange, méthodes de même nom). On combine **une** classe mère et **plusieurs interfaces** : `class H_Univ_Specialise : Hopital, IUniversitaire, ISpecialise`."
+        },
+        {
+          "q": "Que affiche ce code ? (`Carre` hérite de `Rectangle`)\n\n```csharp\nForme c = new Carre(4);\nConsole.WriteLine((c is Rectangle) + \" \" + (c.GetType().Name == \"Rectangle\"));\n```",
+          "choix": [
+            "True True",
+            "False False",
+            "True False",
+            "False True"
+          ],
+          "bonne": 2,
+          "explication": "`is Rectangle` est vrai pour un Rectangle **ou une de ses filles** : True. `GetType().Name` vaut \"Carre\" (classe exacte) : False. Résultat « **True False** » (vérifié)."
+        },
+        {
+          "q": "La **redéfinition** (override) d'une méthode, c'est :",
+          "choix": [
+            "même nom, paramètres différents, dans la même classe",
+            "même signature dans une classe fille, version choisie à l'exécution",
+            "une méthode static appelée sans instance",
+            "une méthode sans corps dans une interface"
+          ],
+          "bonne": 1,
+          "explication": "Redéfinir = reprendre **la même signature** dans une fille (`override` d'une méthode `virtual` ou `abstract`) ; la version est choisie selon l'objet réel, à l'exécution. La première réponse décrit la **surcharge**."
+        },
+        {
+          "q": "Quand le bloc `finally` est-il exécuté ?",
+          "choix": [
+            "Seulement si une exception a été levée",
+            "Seulement si aucune exception n'a été levée",
+            "Toujours",
+            "Seulement si le catch relance l'exception"
+          ],
+          "bonne": 2,
+          "explication": "`finally` s'exécute **dans tous les cas**, avec ou sans exception, même après un `return` : c'est l'endroit pour fermer un fichier ou une connexion."
+        },
+        {
+          "q": "Que se passe-t-il à la compilation ?\n\n```csharp\ntry { int[] t = new int[3]; t[5] = 1; }\ncatch (Exception) { Console.WriteLine(\"autre\"); }\ncatch (IndexOutOfRangeException) { Console.WriteLine(\"indice\"); }\n```",
+          "choix": [
+            "Affiche « indice »",
+            "Affiche « autre »",
+            "Erreur de compilation",
+            "Affiche « autre » puis « indice »"
+          ],
+          "bonne": 2,
+          "explication": "`Exception` attrape déjà **toutes** les exceptions : le second `catch` ne serait jamais atteint, le compilateur refuse (CS0160, vérifié). Il faut ordonner les `catch` **du plus précis au plus général**."
+        },
+        {
+          "q": "Que vaut `typeof(Stagiaire).BaseType.Name` dans le TP (Stagiaire : Collaborateur : Personne) ?",
+          "choix": [
+            "\"Personne\"",
+            "\"Collaborateur\"",
+            "\"Object\"",
+            "\"Stagiaire\""
+          ],
+          "bonne": 1,
+          "explication": "`BaseType` donne la classe **mère directe** : \"Collaborateur\" (vérifié). Personne est la grand-mère, Object l'ancêtre de toutes les classes."
+        },
+        {
+          "q": "Que se passe-t-il avec `Collaborateur c = (Collaborateur)lstEffectifs[0];` si l'élément 0 est une simple `Personne` ?",
+          "choix": [
+            "c vaut null",
+            "Une InvalidCastException est levée",
+            "c est un Collaborateur vide",
+            "Erreur de compilation"
+          ],
+          "bonne": 1,
+          "explication": "Le transtypage compile (une Personne **peut** être un Collaborateur) mais échoue à l'exécution : **InvalidCastException** (vérifié). `as Collaborateur` renverrait `null` au lieu de lever une exception, d'où l'intérêt de tester avant (`is`, `GetType()`)."
+        },
+        {
+          "q": "Un zoo contient `new Chien(\"Rex\")`, `new Chat(\"Felix\")` et `new Teckel(\"Oscar\")` (Teckel : Chien). Combien d'éléments vérifient `an is Chien` ?",
+          "choix": [
+            "1",
+            "2",
+            "3",
+            "0"
+          ],
+          "bonne": 1,
+          "explication": "Rex est un Chien, Oscar est un Teckel donc **aussi** un Chien : **2** (vérifié). Felix est un Chat. Avec `GetType().Name == \"Chien\"`, on n'en compterait qu'un."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Corriger le brouillon Personne / Collaborateur",
+          "niveau": 1,
+          "enonce": "Voici un premier jet de l'exercice du cours (fichier `exo.cs`). Il ne compile pas. Trouve les erreurs et propose une version correcte (déclaration seulement, corps minimaux).\n\n```csharp\npublic class Personne{\n    public String Nom;\n    public String Prenom;\n    public Date DatedeNaissance;\n    public Personne (){}\n    public String ToString (){return \"\";}\n    public int Age (){return -1;}\n}\n\npublic class Collaborateur : Personne{\n    public String Poste;\n    public DateTime DateEmbauche;\n    public DateTime DateDepart;\n    public double Renumeration;\n    public String toString (){return\"\";}\n    public Double Ancienete ();\n    public Boolean Present ();\n}\n\npublic class Stagiaire : Collaborateur {\n    public String Ecole;\n}\n```",
+          "correction": "Erreurs (vérifiées avec le compilateur) :\n\n1. Il manque `using System;` : `String` et `DateTime` sont introuvables.\n2. Le type `Date` n'existe pas en C# : `DateTime`.\n3. `ToString()` masque `Object.ToString()` sans `override` (avertissement CS0114).\n4. `Ancienete()` et `Present()` n'ont pas de corps alors que la classe n'est pas abstraite (erreur CS0501).\n5. L'énoncé demande des attributs accessibles uniquement par accesseurs : utiliser des propriétés. Fautes de frappe : `Remuneration`, `Anciennete`.\n\n```csharp\nusing System;\n\npublic class Personne\n{\n    public string Nom { get; set; }\n    public string Prenom { get; set; }\n    public DateTime DateNaissance { get; set; }\n\n    public virtual string toString(string _strPrefixe = \"Personne\") { return \"\"; }\n    public override string ToString() { return toString(); }\n    public int Age() { return -1; }\n}\n\npublic class Collaborateur : Personne\n{\n    public string Poste { get; set; }\n    public DateTime DateEmbauche { get; set; }\n    public DateTime DateDepart { get; set; }\n    public double Remuneration { get; set; }\n\n    public override string toString(string _strPrefixe = \"Collaborateur\") { return \"\"; }\n    public override string ToString() { return toString(); }\n    public double Anciennete() { return 0.0; }\n    public bool Present() { return true; }\n}\n\npublic class Stagiaire : Collaborateur\n{\n    public string Ecole { get; set; }\n    public override string toString(string _strPrefixe = \"Stagiaire\") { return \"\"; }\n    public override string ToString() { return toString(); }\n}\n```\n\nCette version compile. Le constructeur vide `Personne() { }` est inutile : sans autre constructeur, C# fournit le constructeur par défaut."
+        },
+        {
+          "titre": "Zoo polymorphe",
+          "niveau": 2,
+          "enonce": "1. Écris une classe abstraite `Animal` (propriété `Nom`, constructeur, méthode abstraite `string Crier()`, méthode virtuelle `string Presenter()` qui renvoie « Je suis Rex et je fais Wouf »).\n2. Écris `Chien` et `Chat` ; `Chat` complète `Presenter()` avec « (et je ronronne) » sans recopier le texte de la mère. Écris `Teckel : Chien`.\n3. Dans `Main`, range un Chien, un Chat et un Teckel dans une `List<Animal>`, affiche pour chacun sa classe (introspection) et sa présentation, puis compte les chiens.",
+          "correction": "```csharp\nabstract class Animal\n{\n    public string Nom { get; set; }\n    public Animal(string nom) { Nom = nom; }\n    public abstract string Crier();                    // à redéfinir\n    public virtual string Presenter() { return \"Je suis \" + Nom + \" et je fais \" + Crier(); }\n}\nclass Chien : Animal\n{\n    public Chien(string nom) : base(nom) { }\n    public override string Crier() { return \"Wouf\"; }\n}\nclass Chat : Animal\n{\n    public Chat(string nom) : base(nom) { }\n    public override string Crier() { return \"Miaou\"; }\n    public override string Presenter() { return base.Presenter() + \" (et je ronronne)\"; }\n}\nclass Teckel : Chien\n{\n    public Teckel(string nom) : base(nom) { }       // hérite de Crier() de Chien\n}\n\n// Main\nList<Animal> zoo = new List<Animal> { new Chien(\"Rex\"), new Chat(\"Felix\"), new Teckel(\"Oscar\") };\nforeach (Animal an in zoo)\n    Console.WriteLine(an.GetType().Name + \" : \" + an.Presenter());\nint nbChiens = 0;\nforeach (Animal an in zoo)\n    if (an is Chien) nbChiens++;\nConsole.WriteLine(\"Chiens : \" + nbChiens);\n```\n\nSortie (vérifiée) :\n```text\nChien : Je suis Rex et je fais Wouf\nChat : Je suis Felix et je fais Miaou (et je ronronne)\nTeckel : Je suis Oscar et je fais Wouf\nChiens : 2\n```\n`Presenter()` (écrite une fois dans la mère) appelle `Crier()`, résolue à l'exécution selon l'objet réel : c'est le polymorphisme. Le Teckel est compté car `is Chien` inclut les filles."
+        },
+        {
+          "titre": "Effectifs et masse salariale",
+          "niveau": 2,
+          "enonce": "Avec les classes `Personne` (Nom, Prenom, DateNaissance), `Collaborateur : Personne` (Poste, DateEmbauche, DateDepart, Remuneration) et `Stagiaire : Collaborateur` (Ecole) :\n\n1. Écris les `toString(string _strPrefixe = \"…\")` en chaîne (chaque classe complète celle de sa mère avec `base.`) et le `ToString()` de chaque classe.\n2. Remplis une `List<Personne>` avec les données du cours (Dupont ; Louis, comptable, 30000 € ; Bon, webdesigner, 38000 € ; Roy, stagiaire ESUPEC, 10000 €) avec des initialiseurs d'objets.\n3. Calcule la masse salariale de deux façons : avec `GetType().Name` comme le prof, puis avec `is`.",
+          "correction": "```csharp\nclass Personne\n{\n    public string Nom { get; set; } = \"\";\n    public string Prenom { get; set; } = \"\";\n    public DateTime DateNaissance { get; set; }\n    public virtual string toString(string _strPrefixe = \"Personne\")\n    {\n        return _strPrefixe + \" :\" + Nom + \" \" + Prenom + \", né le \" + DateNaissance.ToString(\"dd/MM/yyyy\");\n    }\n    public override string ToString() { return toString(); }\n}\nclass Collaborateur : Personne\n{\n    public string Poste { get; set; } = \"\";\n    public DateTime DateEmbauche { get; set; }\n    public DateTime DateDepart { get; set; }\n    public double Remuneration { get; set; } = 0.0;\n    public override string toString(string _strPrefixe = \"Collaborateur\")\n    {\n        return base.toString(_strPrefixe) + \", Poste:\" + Poste\n             + \", Embauché le \" + DateEmbauche.ToString(\"dd/MM/yyyy\")   // DateEmbauche, pas DateNaissance\n             + \" au salaire de \" + Remuneration + \"€\";\n    }\n    public override string ToString() { return toString(); }\n}\nclass Stagiaire : Collaborateur\n{\n    public string Ecole { get; set; } = \"\";\n    public override string toString(string _strPrefixe = \"Stagiaire\")\n    {\n        return base.toString(_strPrefixe) + \", Ecole: \" + Ecole;\n    }\n    public override string ToString() { return toString(); }\n}\n\n// Main\nList<Personne> lst = new List<Personne>();\nlst.Add(new Personne { Nom = \"Dupont\", Prenom = \"Laurent\", DateNaissance = new DateTime(1971, 4, 13) });\nlst.Add(new Collaborateur { Nom = \"Louis\", Prenom = \"Phillipe\", DateNaissance = new DateTime(1975, 10, 25),\n    Poste = \"Comptable\", DateEmbauche = new DateTime(2021, 3, 3), Remuneration = 30000 });\nlst.Add(new Collaborateur { Nom = \"Bon\", Prenom = \"Jean\", DateNaissance = new DateTime(1988, 11, 1),\n    Poste = \"WebDesigner\", DateEmbauche = new DateTime(2015, 8, 8), Remuneration = 38000 });\nlst.Add(new Stagiaire { Nom = \"Roy\", Prenom = \"Eric\", DateNaissance = new DateTime(2001, 7, 23),\n    Poste = \"WebDesigner\", DateEmbauche = new DateTime(2021, 9, 1), Remuneration = 10000, Ecole = \"ESUPEC\" });\n\ndouble masse1 = 0, masse2 = 0;\nforeach (Personne p in lst)\n{\n    Console.WriteLine(p.ToString());                 // ToString, pas toString : bon préfixe\n    if (p.GetType().Name != \"Personne\")              // façon du prof\n        masse1 += ((Collaborateur)p).Remuneration;\n    if (p is Collaborateur c)                        // test + transtypage en une fois\n        masse2 += c.Remuneration;\n}\nConsole.WriteLine(\"Masse salariale : \" + masse1 + \" / \" + masse2);   // 78000 / 78000\n```\n\nVérifié : 78000 dans les deux cas. Attention : `p.toString()` (minuscule) via une variable `Personne` afficherait le préfixe « Personne » pour tout le monde (valeur par défaut fixée à la compilation) ; `p.ToString()` passe par la redéfinition de chaque classe et donne le bon préfixe. Le test `is` est plus robuste : il resterait juste si on ajoutait une nouvelle sous-classe de `Collaborateur`."
+        },
+        {
+          "titre": "Exercice type du cours : la flotte de véhicules",
+          "niveau": 3,
+          "enonce": "Exercice du même type que Bâtiments, corrigé en classe. `Vehicule`, `Voiture` et `Moto` sont **abstraites**.\n\n- `Vehicule` : `Immat` (string), méthode abstraite `int NbRoues()` ;\n- `Voiture : Vehicule` : `NbPortes` (int), 4 roues ;\n- `Moto : Vehicule` : 2 roues ;\n- classes concrètes : `Citadine` (3 portes) et `Berline` (5 portes) héritent de `Voiture` ; `Roadster` et `Trike` (3 roues) héritent de `Moto`.\n\n1. Déclare et implémente les classes.\n2. Crée une liste avec une Citadine, deux Berlines, un Roadster et un Trike.\n3. Calcule le nombre total de roues (polymorphisme).\n4. Calcule le nombre total de portes **par introspection**.",
+          "correction": "```csharp\nabstract class Vehicule\n{\n    public string Immat { get; set; }\n    public Vehicule(string immat) { Immat = immat; }\n    public abstract int NbRoues();\n}\nabstract class Voiture : Vehicule\n{\n    public int NbPortes { get; set; }\n    public Voiture(string immat, int nbPortes) : base(immat) { NbPortes = nbPortes; }\n    public override int NbRoues() { return 4; }\n}\nabstract class Moto : Vehicule\n{\n    public Moto(string immat) : base(immat) { }\n    public override int NbRoues() { return 2; }\n}\nclass Citadine : Voiture { public Citadine(string i) : base(i, 3) { } }\nclass Berline  : Voiture { public Berline(string i)  : base(i, 5) { } }\nclass Roadster : Moto    { public Roadster(string i) : base(i) { } }\nclass Trike : Moto\n{\n    public Trike(string i) : base(i) { }\n    public override int NbRoues() { return 3; }      // redéfinit celle de Moto\n}\n\nstatic int TotalPortes(List<Vehicule> flotte)\n{\n    int total = 0;\n    foreach (Vehicule v in flotte)\n        if (v.GetType().BaseType.Name == \"Voiture\")   // introspection : la mère est Voiture\n            total += ((Voiture)v).NbPortes;\n    return total;\n}\n\n// Main\nList<Vehicule> flotte = new List<Vehicule> {\n    new Citadine(\"AA-111-AA\"), new Berline(\"BB-222-BB\"), new Berline(\"CC-333-CC\"),\n    new Roadster(\"DD-444-DD\"), new Trike(\"EE-555-EE\") };\nint roues = 0;\nforeach (Vehicule v in flotte) roues += v.NbRoues();     // polymorphisme\nConsole.WriteLine(\"Roues : \" + roues + \", portes : \" + TotalPortes(flotte));\n```\n\nRésultat vérifié : **17 roues** (4 + 4 + 4 + 2 + 3) et **13 portes** (3 + 5 + 5). On ne peut pas tester `GetType().Name == \"Voiture\"` : aucune instance n'est exactement une `Voiture` (classe abstraite) ; on teste la mère (`BaseType`) ou, plus simplement, `v is Voiture voit`."
+        }
+      ]
+    },
+    {
+      "id": "concurrente",
+      "titre": "Programmation concurrente",
+      "resume": "Threads et processus, section critique et condition de course, exclusion mutuelle avec lock et Mutex, interblocage, et le pool de tâches producteur / consommateur.",
+      "seances": "Session 5",
+      "fiche": "06-concurrente.md",
+      "ressources": [
+        "ressources/7a/session-5-programmation-concurrente.pdf",
+        "ressources/7a/session-1-presentation-paradigmes.pdf",
+        "ressources/7a/resume-paradigmes.pdf"
+      ],
+      "flashcards": [
+        {
+          "q": "Définition de la **programmation concurrente** (cours).",
+          "r": "Un style de programmation avec **plusieurs piles d'exécution** (threads, processus, tâches), chacune matérialisée par une pile d'exécution et des données privées."
+        },
+        {
+          "q": "Les deux problématiques que la programmation concurrente doit résoudre.",
+          "r": "L'**accès concurrent aux données** et l'**accès concurrent aux ressources**."
+        },
+        {
+          "q": "Thread et processus : différence mémoire.",
+          "r": "Les **threads** d'un même processus partagent une zone mémoire ; les **processus** sont strictement isolés."
+        },
+        {
+          "q": "Concurrent vs parallèle, selon le cours.",
+          "r": "**Parallèle** : exécution de processus différents qui doivent être synchronisés. **Concurrent** : partage des données et des ressources au sein d'un même processus."
+        },
+        {
+          "q": "Qu'est-ce qu'une **section critique** ?",
+          "r": "Une portion de code accédant à une ressource partagée, qui **ne doit être exécutée que par un seul thread à la fois**."
+        },
+        {
+          "q": "Qu'est-ce que l'**exclusion mutuelle** ?",
+          "r": "Le mécanisme qui garantit qu'**un seul** thread à la fois est dans la section critique (outils : `lock`, `Mutex`)."
+        },
+        {
+          "q": "Qu'est-ce qu'une **condition de course** (race condition) ?",
+          "r": "Un résultat qui dépend de l'ordre imprévisible d'entrelacement des threads. Ex. : deux threads font `compteur++` et des incrémentations sont perdues."
+        },
+        {
+          "q": "Pourquoi `compteur++` n'est-il pas sûr entre threads ?",
+          "r": "Il se fait en 3 étapes (lire, ajouter 1, écrire). Deux threads peuvent lire la même valeur : une incrémentation est perdue."
+        },
+        {
+          "q": "Syntaxe de `lock` en C#.",
+          "r": "`private Object _lock = new Object();` dans la classe, puis `lock (_lock) { /* section critique */ }`."
+        },
+        {
+          "q": "Quand un `lock` est-il libéré ?",
+          "r": "À l'**accolade fermante** du bloc, y compris si une exception survient dans le bloc."
+        },
+        {
+          "q": "Que signifie **Mutex** ?",
+          "r": "**MUTual EXclusion** (exclusion mutuelle). En C#, la classe `Mutex` est un objet du système d'exploitation."
+        },
+        {
+          "q": "Que renvoie `mut.WaitOne(1000)` ?",
+          "r": "`true` si le mutex a été obtenu dans la seconde, `false` en cas de **timeout** (la ressource ne s'est pas libérée à temps)."
+        },
+        {
+          "q": "Et `mut.WaitOne()` sans argument ?",
+          "r": "Attente **infinie** : le thread reste bloqué jusqu'à obtenir le mutex (pas de timeout)."
+        },
+        {
+          "q": "Que se passe-t-il si on oublie `ReleaseMutex()` ?",
+          "r": "Le mutex n'est jamais libéré : tous les autres threads restent bloqués (ou tombent en timeout). À mettre dans un `finally` pour être sûr."
+        },
+        {
+          "q": "À quoi sert `mut.Dispose()` ?",
+          "r": "À libérer l'objet système quand on n'a plus besoin du mutex (par exemple dans le destructeur de la classe)."
+        },
+        {
+          "q": "3 différences entre `lock` et `Mutex`.",
+          "r": "Portée : `lock` intra-processus, `Mutex` interprocessus possible. Coût : `lock` très rapide, `Mutex` plus coûteux (objet système). Timeout : non pour `lock`, oui pour `Mutex` (`WaitOne(ms)`)."
+        },
+        {
+          "q": "Comment un Mutex synchronise-t-il plusieurs processus ?",
+          "r": "Il doit être **nommé** : `new Mutex(false, \"MonAppli\")`. Un `new Mutex()` sans nom reste local au processus."
+        },
+        {
+          "q": "Qu'est-ce qu'un **sémaphore** ?",
+          "r": "Un verrou à **N places** : au plus N threads simultanément dans la section (`SemaphoreSlim(2)`). Un mutex ressemble à un sémaphore à 1 place."
+        },
+        {
+          "q": "Qu'est-ce qu'un **interblocage** (deadlock) ? Parade ?",
+          "r": "T1 détient A et attend B, T2 détient B et attend A : plus personne n'avance. Parade : prendre les verrous **toujours dans le même ordre** ou utiliser des timeouts."
+        },
+        {
+          "q": "Principe du **pool de tâches**.",
+          "r": "Une liste de tâches **protégée** (mutex ou lock) ; le Main dépose des tâches (producteur), N threads les retirent et les traitent (consommateurs)."
+        },
+        {
+          "q": "Comment arrêter proprement les threads du pool ?",
+          "r": "Déposer **une tâche sentinelle par thread** (`num = -1`) : un thread qui la reçoit sort de sa boucle (`break`)."
+        },
+        {
+          "q": "Que fait `t.Join()` ?",
+          "r": "Le thread courant **attend la fin** du thread `t` avant de continuer."
+        },
+        {
+          "q": "Le programme principal est-il un thread ?",
+          "r": "Oui : le `Main` s'exécute dans le thread principal ; `new Thread(...).Start()` en crée d'autres qui tournent en même temps."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nstatic int total = 0;\nstatic readonly object _l = new object();\nstatic void Ajoute() { for (int i = 0; i < 1000; i++) lock (_l) total++; }\n// Dans Main :\nList<Thread> ths = new List<Thread>();\nfor (int i = 0; i < 4; i++) { Thread th = new Thread(Ajoute); ths.Add(th); th.Start(); }\nforeach (Thread th in ths) th.Join();\nConsole.WriteLine(\"total = \" + total);\n```",
+          "choix": [
+            "total = 4000",
+            "total = 1000",
+            "Une valeur variable, souvent inférieure à 4000",
+            "total = 0"
+          ],
+          "bonne": 0,
+          "explication": "Chaque incrémentation est protégée par `lock` : aucune n'est perdue, et `Join` attend la fin des 4 threads avant l'affichage. Résultat **toujours 4000** (vérifié). Sans `lock`, on aurait une valeur variable ; sans `Join`, on risquerait d'afficher avant la fin."
+        },
+        {
+          "q": "Que affiche ce code ?\n\n```csharp\nThread t = new Thread(() => Console.WriteLine(\"dans le thread\"));\nt.Start();\nt.Join();\nConsole.WriteLine(\"après Join\");\n```",
+          "choix": [
+            "« après Join » puis « dans le thread »",
+            "« dans le thread » puis « après Join »",
+            "Un ordre imprévisible",
+            "Seulement « après Join »"
+          ],
+          "bonne": 1,
+          "explication": "`Join()` bloque le Main jusqu'à la **fin** du thread : « dans le thread » est forcément affiché avant « après Join ». Sans `Join`, l'ordre serait imprévisible."
+        },
+        {
+          "q": "Deux threads exécutent chacun 1 000 000 fois `compteur++` **sans protection**, puis le Main les attend. Que vaut `compteur` ?",
+          "choix": [
+            "Toujours 2 000 000",
+            "Toujours 1 000 000",
+            "Une valeur variable, généralement inférieure à 2 000 000",
+            "Une exception est levée"
+          ],
+          "bonne": 2,
+          "explication": "`compteur++` (lire, ajouter, écrire) n'est pas atomique : des incrémentations se perdent (**condition de course**). Lors d'un essai : 1 120 567. Le résultat change à chaque exécution ; C# ne lève aucune exception pour cela."
+        },
+        {
+          "q": "Pour synchroniser **deux programmes différents** (deux processus), on utilise :",
+          "choix": [
+            "lock",
+            "un Mutex nommé",
+            "une variable static",
+            "Thread.Sleep"
+          ],
+          "bonne": 1,
+          "explication": "`lock` ne fonctionne qu'entre threads d'un même processus. Le **Mutex** est un objet du système d'exploitation, partageable entre processus s'il est **nommé**. Une variable static n'est pas partagée entre processus ; `Sleep` ne synchronise rien."
+        },
+        {
+          "q": "`if (mut.WaitOne(2000)) { … } else { … }` : quand passe-t-on dans le `else` ?",
+          "choix": [
+            "Quand le mutex est obtenu",
+            "Quand le mutex n'a pas pu être obtenu en 2 secondes (timeout)",
+            "Quand le thread a fini son travail",
+            "Jamais, WaitOne attend indéfiniment"
+          ],
+          "bonne": 1,
+          "explication": "`WaitOne(2000)` renvoie `false` si le mutex n'a pas été obtenu dans les **2000 ms** : c'est le **timeout**. Seul `WaitOne()` sans argument attend indéfiniment."
+        },
+        {
+          "q": "Exercice du cours : 5 threads font `WaitOne(2000)`, travaillent 2 s (`Sleep(2000)`) puis `ReleaseMutex()`. Que se passe-t-il typiquement ?",
+          "choix": [
+            "Les 5 threads travaillent en même temps",
+            "Un thread travaille, un autre prend le mutex à sa libération, les autres tombent en timeout",
+            "Les 5 threads tombent en timeout",
+            "Les threads travaillent chacun leur tour sans timeout"
+          ],
+          "bonne": 1,
+          "explication": "Un seul thread obtient le mutex ; à sa libération (après 2 s), **un** des threads en attente le prend (pas forcément le suivant dans l'ordre de création) ; les autres atteignent leurs 2 s d'attente et tombent en **timeout**. Le passage « chacun son tour » correspond à `WaitOne()` sans argument."
+        },
+        {
+          "q": "Une **section critique** est :",
+          "choix": [
+            "une partie du code qui plante souvent",
+            "une portion de code qu'un seul thread à la fois doit exécuter",
+            "le code du thread principal",
+            "un bloc finally"
+          ],
+          "bonne": 1,
+          "explication": "C'est la portion qui accède à une ressource partagée et doit être exécutée en **exclusion mutuelle**. Elle n'a rien à voir avec les erreurs, le thread principal ou `finally`."
+        },
+        {
+          "q": "T1 fait `lock(A) { lock(B) {…} }` et T2 fait `lock(B) { lock(A) {…} }`. Quel est le risque ?",
+          "choix": [
+            "Une condition de course",
+            "Un interblocage (deadlock)",
+            "Une fuite mémoire",
+            "Aucun"
+          ],
+          "bonne": 1,
+          "explication": "Si T1 prend A et T2 prend B en même temps, chacun attend le verrou de l'autre pour toujours : **interblocage**. Parade : prendre les verrous **dans le même ordre** dans tous les threads (vérifié : en inversant l'ordre de T2, les deux threads terminent)."
+        },
+        {
+          "q": "Selon le cours, la programmation **concurrente** s'intéresse :",
+          "choix": [
+            "à l'exécution de processus différents qui doivent être synchronisés",
+            "au partage des données et des ressources au sein d'un même processus",
+            "à l'exécution sur plusieurs ordinateurs",
+            "aux interfaces graphiques"
+          ],
+          "bonne": 1,
+          "explication": "Le cours distingue : **parallèle** = processus différents à synchroniser (première réponse) ; **concurrent** = partage de données et de ressources dans **un même processus**. Les interfaces graphiques relèvent plutôt du réactif."
+        },
+        {
+          "q": "Les threads d'un même processus :",
+          "choix": [
+            "sont strictement isolés en mémoire",
+            "partagent une zone mémoire",
+            "ne peuvent pas lire les variables static",
+            "s'exécutent toujours dans l'ordre de création"
+          ],
+          "bonne": 1,
+          "explication": "Les threads **partagent** la mémoire du processus (d'où le besoin d'exclusion mutuelle). Ce sont les processus qui sont isolés. L'OS ordonnance les threads comme il veut : l'ordre n'est pas garanti."
+        },
+        {
+          "q": "Un thread qui **ne possède pas** un Mutex appelle `ReleaseMutex()` sur celui-ci. Que se passe-t-il ?",
+          "choix": [
+            "Le mutex est libéré",
+            "Rien",
+            "Une exception est levée",
+            "Le programme se bloque"
+          ],
+          "bonne": 2,
+          "explication": "Seul le thread **propriétaire** peut libérer un mutex : sinon .NET lève une exception (`ApplicationException`, vérifié). C'est une différence avec un sémaphore, qui n'a pas de propriétaire."
+        },
+        {
+          "q": "Avec `SemaphoreSlim sem = new SemaphoreSlim(2);`, combien de threads au maximum entre `sem.Wait()` et `sem.Release()` ?",
+          "choix": [
+            "1",
+            "2",
+            "Illimité",
+            "0"
+          ],
+          "bonne": 1,
+          "explication": "Le sémaphore compte **2 places** : au plus 2 threads simultanément (vérifié avec 6 threads : maximum observé 2). Un mutex correspond à 1 place."
+        },
+        {
+          "q": "Dans le pool de tâches du cours, à quoi sert la tâche `num = -1` ?",
+          "choix": [
+            "À signaler une erreur de calcul",
+            "À demander à un thread de s'arrêter (sentinelle)",
+            "À vider la liste",
+            "À libérer le mutex"
+          ],
+          "bonne": 1,
+          "explication": "C'est une **sentinelle** : un thread qui la récupère sort de sa boucle infinie (`break`) et se termine. Le Main en dépose une **par thread** pour tous les arrêter proprement."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Protéger l'accès à la liste du pool",
+          "niveau": 1,
+          "enonce": "Plusieurs threads appellent ces méthodes en même temps :\n\n```csharp\nclass MyPoolTask\n{\n    private List<MyTask> lst = new List<MyTask>();\n    public void AddMyTask(MyTask t) { lst.Add(t); }\n    public bool GetMyTask(out MyTask t)\n    {\n        if (lst.Count > 0) { t = lst[0]; lst.RemoveAt(0); return true; }\n        t = null;\n        return false;\n    }\n}\n```\n\n1. Quel est le problème ?\n2. Protège les deux méthodes avec un `Mutex` (attente infinie pour l'ajout, 100 ms pour la lecture).\n3. Protège-les ensuite avec `lock`.",
+          "correction": "1. La liste est une **ressource partagée** : deux threads peuvent par exemple lire `lst.Count > 0` en même temps, prendre la même tâche ou faire `RemoveAt(0)` sur une liste devenue vide. `List<T>` n'est pas prévue pour les accès simultanés : il faut une **section critique**.\n\n2. Avec `Mutex` :\n```csharp\nprivate Mutex mut = new Mutex();\n\npublic bool AddMyTask(MyTask t)\n{\n    bool bRes = false;\n    if (mut.WaitOne())               // attente infinie\n    {\n        lst.Add(t);\n        bRes = true;\n        mut.ReleaseMutex();          // toujours libérer\n    }\n    return bRes;\n}\n\npublic bool GetMyTask(out MyTask t)\n{\n    bool bRes = false;\n    t = null;                        // out : toujours affecter\n    if (mut.WaitOne(100))            // 100 ms max\n    {\n        if (lst.Count > 0) { t = lst[0]; lst.RemoveAt(0); bRes = true; }\n        mut.ReleaseMutex();\n    }\n    return bRes;\n}\n~MyPoolTask() { mut.Dispose(); }\n```\n\n3. Avec `lock` (plus simple, suffisant à l'intérieur d'un processus) :\n```csharp\nprivate readonly object _lock = new object();\n\npublic void AddMyTask(MyTask t) { lock (_lock) { lst.Add(t); } }\n\npublic bool GetMyTask(out MyTask t)\n{\n    lock (_lock)\n    {\n        if (lst.Count > 0) { t = lst[0]; lst.RemoveAt(0); return true; }\n        t = null;\n        return false;\n    }                                // libéré même avec return\n}\n```\nLes deux versions ont été testées (100 tâches traitées une seule fois chacune)."
+        },
+        {
+          "titre": "Le compteur partagé",
+          "niveau": 2,
+          "enonce": "```csharp\nstatic int compteur = 0;\nstatic void Incremente() { for (int i = 0; i < 1000000; i++) compteur++; }\n\nstatic void Main()\n{\n    Thread t1 = new Thread(Incremente), t2 = new Thread(Incremente);\n    t1.Start(); t2.Start();\n    Console.WriteLine(compteur);\n}\n```\n\n1. Ce programme a **deux** défauts. Lesquels ?\n2. Corrige-les avec `lock`.\n3. Propose une autre solution sans `lock`.",
+          "correction": "1. Défauts :\n   - le Main affiche `compteur` **sans attendre** la fin des threads (il manque `Join`) : il peut afficher 0 ou une valeur intermédiaire ;\n   - `compteur++` n'est **pas atomique** : condition de course, des incrémentations se perdent (essai : 1 120 567 au lieu de 2 000 000).\n2. Correction :\n```csharp\nstatic int compteur = 0;\nstatic readonly object _lock = new object();\n\nstatic void Incremente()\n{\n    for (int i = 0; i < 1000000; i++)\n        lock (_lock) { compteur++; }       // section critique\n}\n\nstatic void Main()\n{\n    Thread t1 = new Thread(Incremente), t2 = new Thread(Incremente);\n    t1.Start(); t2.Start();\n    t1.Join(); t2.Join();                  // attendre la fin\n    Console.WriteLine(compteur);           // 2000000 à chaque fois\n}\n```\n3. `Interlocked.Increment(ref compteur);` réalise l'incrémentation de façon **atomique**, sans verrou explicite (plus rapide pour une simple opération). Vérifié : 2 000 000 avec `lock`."
+        },
+        {
+          "titre": "Analyser et corriger un interblocage",
+          "niveau": 2,
+          "enonce": "```csharp\nstatic readonly object verrouA = new object();\nstatic readonly object verrouB = new object();\n\nstatic void Transfert1() { lock (verrouA) { Thread.Sleep(100); lock (verrouB) { Console.WriteLine(\"T1\"); } } }\nstatic void Transfert2() { lock (verrouB) { Thread.Sleep(100); lock (verrouA) { Console.WriteLine(\"T2\"); } } }\n```\n\nOn lance `Transfert1` et `Transfert2` dans deux threads.\n\n1. Que se passe-t-il ? Pourquoi ?\n2. Propose deux corrections.",
+          "correction": "1. T1 prend A, T2 prend B ; après la pause, T1 attend B (tenu par T2) et T2 attend A (tenu par T1). Attente circulaire : **interblocage**, le programme ne se termine jamais (rien n'est affiché).\n\n2. Corrections :\n- **Même ordre d'acquisition** partout : Transfert2 prend aussi A puis B.\n```csharp\nstatic void Transfert2() { lock (verrouA) { Thread.Sleep(100); lock (verrouB) { Console.WriteLine(\"T2\"); } } }\n```\n- **Timeout** : tenter le second verrou avec une limite et abandonner (ou réessayer) en cas d'échec, par exemple `Monitor.TryEnter(verrouB, 500)` ou un `Mutex` avec `WaitOne(500)`.\n\nVérifié : avec des `TryEnter(…, 500)`, les deux threads signalent l'interblocage ; avec le même ordre, « T1 » puis « T2 » s'affichent."
+        },
+        {
+          "titre": "Pool de tâches complet",
+          "niveau": 3,
+          "enonce": "Écris un programme console :\n\n- une classe `MyTask` (attribut `num`) ;\n- une classe `MyPoolTask` contenant une `List<MyTask>` protégée (au choix `Mutex` ou `lock`) avec `AddMyTask` et `GetMyTask` ;\n- une fonction `MyWork()` exécutée par chaque thread : boucle infinie qui récupère une tâche, l'affiche avec le nom du thread et « travaille » 200 ms ; s'il n'y a rien, elle attend ; la tâche `num = -1` arrête le thread ;\n- un `Main` qui lance 4 threads nommés, dépose 20 tâches, puis une sentinelle par thread, et attend la fin de tous les threads.",
+          "correction": "```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Threading;\n\nclass MyTask { public int num { get; set; } }\n\nclass MyPoolTask\n{\n    private readonly List<MyTask> lst = new List<MyTask>();\n    private readonly object _lock = new object();\n\n    public void AddMyTask(MyTask t) { lock (_lock) { lst.Add(t); } }\n\n    public bool GetMyTask(out MyTask t)\n    {\n        lock (_lock)\n        {\n            if (lst.Count > 0) { t = lst[0]; lst.RemoveAt(0); return true; }\n            t = null;\n            return false;\n        }\n    }\n}\n\nclass Program\n{\n    static MyPoolTask myPool = new MyPoolTask();\n\n    static void MyWork()\n    {\n        MyTask m;\n        while (true)\n        {\n            if (myPool.GetMyTask(out m))\n            {\n                if (m.num == -1) break;                       // sentinelle\n                Console.WriteLine(\"{0} traite la tâche {1}\", Thread.CurrentThread.Name, m.num);\n                Thread.Sleep(200);                            // travail simulé\n            }\n            else\n                Thread.Sleep(50);                             // rien à faire\n        }\n        Console.WriteLine(\"{0} Bye\", Thread.CurrentThread.Name);\n    }\n\n    static void Main()\n    {\n        int nbThread = 4;\n        List<Thread> threads = new List<Thread>();\n        for (int i = 0; i < nbThread; i++)\n        {\n            Thread t = new Thread(new ThreadStart(MyWork));\n            t.Name = \"Thread\" + (i + 1);\n            threads.Add(t);\n            t.Start();\n        }\n        for (int i = 1; i <= 20; i++) myPool.AddMyTask(new MyTask { num = i });\n        for (int i = 0; i < nbThread; i++) myPool.AddMyTask(new MyTask { num = -1 });\n        foreach (Thread t in threads) t.Join();\n        Console.WriteLine(\"--- Fin ---\");\n    }\n}\n```\n\nLes sentinelles sont déposées **après** les 20 tâches : la liste étant traitée dans l'ordre (FIFO), chaque thread ne rencontre une sentinelle qu'une fois les vraies tâches distribuées. L'ordre des lignes affichées change d'une exécution à l'autre (ordonnancement de l'OS), mais chaque tâche est traitée **une seule fois** (vérifié)."
+        }
+      ]
+    },
+    {
+      "id": "examen",
+      "titre": "Préparer l'examen",
+      "resume": "Méthode, copies modèles des deux exercices notés (sh(x) sur 5 points, Bâtiments sur 7 points) avec barème probable, question de concurrence type et pièges fréquents.",
+      "seances": "Toutes les sessions",
+      "fiche": "07-preparer-examen.md",
+      "ressources": [
+        "ressources/7a/exercice-1-iteratif-procedural-recursif.pdf",
+        "ressources/7a/exercice-poo-batiments.pdf",
+        "ressources/7a/code/ex5.cs",
+        "ressources/7a/code/exo4.cs",
+        "ressources/7a/resume-paradigmes.pdf",
+        "ressources/7a/fiches-revision-paradigmes.pdf"
+      ],
+      "flashcards": [
+        {
+          "q": "Quand a lieu l'examen de USSI 7A ?",
+          "r": "Le **vendredi 15 janvier 2027 au matin** (planning prévisionnel, susceptible de changer)."
+        },
+        {
+          "q": "Quels exercices notés connaît-on ?",
+          "r": "**sh(x)** en trois versions (goto, boucle, récursif) sur **5 points** et **Bâtiments** (POO) sur **7 points**."
+        },
+        {
+          "q": "« Déclarer » une classe ou « l'implémenter » : différence ?",
+          "r": "**Déclarer** = la classe, ses attributs et les **signatures** des méthodes, sans le code. **Implémenter** = écrire le code des méthodes."
+        },
+        {
+          "q": "Prototype imposé dans l'exercice sh(x).",
+          "r": "`double sh(double _x, int _n);`, le même pour les trois versions."
+        },
+        {
+          "q": "Quelle hypothèse écrire sur `_n` dans sh(x) ?",
+          "r": "Par exemple : « `_n` est le rang du dernier terme, on somme les termes k = 0 à `_n` ». L'autre lecture (nombre de termes) est acceptable si elle est annoncée."
+        },
+        {
+          "q": "sh(x) : premier terme et passage au terme suivant.",
+          "r": "t(0) = x ; t(k) = t(k−1) × x² / ((2k)(2k+1))."
+        },
+        {
+          "q": "sh(x) récursif : cas d'arrêt et appel récursif.",
+          "r": "`if (_n == 0) return _x;` puis `return sh(_x, _n - 1) + Math.Pow(_x, 2*_n + 1) / Fact(2*_n + 1);`"
+        },
+        {
+          "q": "Pourquoi la factorielle doit-elle être en `double` dans sh(x) ?",
+          "r": "(2n+1)! dépasse un `int` dès 13!, c'est-à-dire dès le terme de rang 6, et le dépassement est silencieux en C#."
+        },
+        {
+          "q": "Ce qui est interdit à la question 1 de sh(x).",
+          "r": "Toute **boucle** (`for`, `while`, `do`), même cachée dans une fonction appelée : seulement affectations, tests, `goto` et étiquettes."
+        },
+        {
+          "q": "Bâtiments : surfaces utilisées par `getSurface()`.",
+          "r": "**230 m²** par service, **190 m²** par spécialité. Univ. spécialisé = services × 230 + spécialités × 190."
+        },
+        {
+          "q": "Bâtiments : quelles classes sont abstraites ?",
+          "r": "Les classes grises du schéma : **Batiment, Hopital et HLM** (l'énoncé cite par erreur Véhicule/Voiture/Moto, copié d'un autre exercice)."
+        },
+        {
+          "q": "Bâtiments Q4 : comment calculer la surface totale ?",
+          "r": "`foreach (Batiment b in lst) total += b.getSurface();` : grâce au **polymorphisme**, chaque objet appelle sa propre version."
+        },
+        {
+          "q": "Bâtiments Q5 : test d'introspection.",
+          "r": "`b.GetType().Name == \"H_Specialise\" || b.GetType().Name == \"H_Univ_Specialise\"` (ou par réflexion : `GetProperty(\"NbSpecialites\") != null`)."
+        },
+        {
+          "q": "Bâtiments Q6 : modèle avec héritage multiple.",
+          "r": "`H_Univ_Specialise` hérite de `H_Universitaire` **et** de `H_Specialise` (plus besoin de redéclarer NbServices et NbSpecialites). On obtient un **losange** avec `Hopital`."
+        },
+        {
+          "q": "Comment simuler l'héritage multiple en C# ?",
+          "r": "Avec des **interfaces** : `class H_Univ_Specialise : Hopital, IUniversitaire, ISpecialise`."
+        },
+        {
+          "q": "Les 3 étapes pour protéger un accès concurrent avec un Mutex.",
+          "r": "`if (mut.WaitOne()) {` → section critique (`lst.Add(t);`) → `mut.ReleaseMutex(); }`. Ne jamais oublier la libération."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Avec l'hypothèse « `_n` = rang du dernier terme », que vaut sh(1, 1) ?",
+          "choix": [
+            "1",
+            "1 + 1/6 ≈ 1,1667",
+            "1 + 1/2 = 1,5",
+            "1/6 ≈ 0,1667"
+          ],
+          "bonne": 1,
+          "explication": "On somme les termes de rang 0 et 1 : x + x³/3! = 1 + 1/6 ≈ **1,1667** (vérifié : 1,166667). 1 serait sh(1, 0) ; 1,5 confond 3! avec 2 ; 0,1667 oublie le premier terme."
+        },
+        {
+          "q": "Quelle est la surface d'un `H_Univ_Specialise` avec 6 services et 4 spécialités ?",
+          "choix": [
+            "1380 m²",
+            "2140 m²",
+            "2300 m²",
+            "760 m²"
+          ],
+          "bonne": 1,
+          "explication": "6 × 230 + 4 × 190 = 1380 + 760 = **2140 m²** (vérifié). 1380 ne compte que les services, 760 que les spécialités ; 2300 = (6 + 4) × 230 applique à tort la surface d'un service aux spécialités."
+        },
+        {
+          "q": "Dans la question 1 de sh(x) (« sans boucle »), lequel de ces éléments est **interdit** ?",
+          "choix": [
+            "une étiquette Debut:",
+            "goto Debut;",
+            "if (k > _n) goto Fin;",
+            "for (int k = 0; k <= _n; k++)"
+          ],
+          "bonne": 3,
+          "explication": "La question impose de n'utiliser que des **affectations, tests, sauts et étiquettes** : la boucle `for` est réservée à la question 2. Les trois autres éléments sont exactement ceux attendus."
+        },
+        {
+          "q": "Quelle instruction est **invalide** dans le modèle Bâtiments ?",
+          "choix": [
+            "Batiment b = new H_Specialise(\"Clinique\", 5);",
+            "Hopital h = new H_Universitaire(\"CHU\", 12);",
+            "Hopital h = new Hopital(\"X\");",
+            "List<Batiment> l = new List<Batiment>();"
+          ],
+          "bonne": 2,
+          "explication": "`Hopital` est **abstraite** : on ne peut pas l'instancier (erreur de compilation). Les deux premières lignes sont du polymorphisme valide (une variable de type mère contient un objet fille) ; la dernière crée une liste générique."
+        },
+        {
+          "q": "Pour la question 5 (introspection), quel test sélectionne les bâtiments ayant des spécialités ?",
+          "choix": [
+            "b is Hopital",
+            "b.GetType().Name == \"H_Specialise\" || b.GetType().Name == \"H_Univ_Specialise\"",
+            "b.getSurface() > 0",
+            "b.GetType().BaseType.Name == \"Hopital\""
+          ],
+          "bonne": 1,
+          "explication": "Seules ces deux classes ont un attribut `NbSpecialites`. `is Hopital` et `BaseType.Name == \"Hopital\"` sélectionnent **tous** les hôpitaux (y compris les universitaires) ; la surface positive ne dit rien sur les spécialités."
+        },
+        {
+          "q": "Avec l'héritage multiple, comment modifier le modèle des hôpitaux ?",
+          "choix": [
+            "H_Universitaire hérite de H_Specialise",
+            "H_Univ_Specialise hérite de H_Universitaire et de H_Specialise",
+            "Hopital hérite de Batiment et de HLM",
+            "On supprime la classe Hopital"
+          ],
+          "bonne": 1,
+          "explication": "`H_Univ_Specialise` cumule services et spécialités : avec l'héritage multiple, elle hériterait des **deux** autres hôpitaux et n'aurait plus à redéclarer leurs attributs (losange avec Hopital). Les autres propositions n'ont pas de sens métier."
+        },
+        {
+          "q": "Si la factorielle est calculée en `int` dans sh(x), à partir de quel rang de terme le calcul devient-il faux ?",
+          "choix": [
+            "Rang 3 (7!)",
+            "Rang 6 (13!)",
+            "Rang 10 (21!)",
+            "Jamais"
+          ],
+          "bonne": 1,
+          "explication": "Le terme de rang n utilise (2n+1)! ; 12! tient dans un `int` mais **13!** (rang 6) déborde silencieusement (1 932 053 504 au lieu de 6 227 020 800, vérifié). 21! est la limite du `long`."
+        },
+        {
+          "q": "« Déclarer les classes (sans implémenter les méthodes) » signifie :",
+          "choix": [
+            "écrire uniquement le diagramme UML",
+            "écrire les classes avec attributs et signatures, sans le code des méthodes",
+            "écrire le Main",
+            "écrire le code complet des méthodes"
+          ],
+          "bonne": 1,
+          "explication": "Le prof l'a précisé : **déclarer** = classes, attributs, signatures ; **implémenter** = code des méthodes (question 3 de Bâtiments). Une méthode abstraite se termine par `;`, une méthode concrète reçoit un corps minimal."
+        },
+        {
+          "q": "Que affiche ce code (classes de la correction Bâtiments) ?\n\n```csharp\nList<Batiment> l = new List<Batiment>();\nl.Add(new H_Universitaire(\"A\", 2));\nl.Add(new H_Specialise(\"B\", 3));\nConsole.WriteLine(SurfaceTotale(l));\n```",
+          "choix": [
+            "460",
+            "570",
+            "1030",
+            "5"
+          ],
+          "bonne": 2,
+          "explication": "2 × 230 + 3 × 190 = 460 + 570 = **1030** (vérifié). Chaque objet appelle sa propre `getSurface()` (polymorphisme) ; 460 et 570 sont les surfaces individuelles, 5 le total des services et spécialités."
+        },
+        {
+          "q": "Combien d'appels à `sh` provoque `sh(x, 3)` en version récursive (cas d'arrêt `_n == 0`) ?",
+          "choix": [
+            "3",
+            "4",
+            "7",
+            "8"
+          ],
+          "bonne": 1,
+          "explication": "sh(x,3) → sh(x,2) → sh(x,1) → sh(x,0) : **4** appels (vérifié avec un compteur). Un seul appel récursif par niveau, donc un coût linéaire (contrairement à Fibonacci)."
+        },
+        {
+          "q": "Dans les classes filles, comment doit être déclarée `getSurface()` ?",
+          "choix": [
+            "public virtual double getSurface()",
+            "public override double getSurface()",
+            "public new double getSurface()",
+            "public static double getSurface()"
+          ],
+          "bonne": 1,
+          "explication": "Elle redéfinit la méthode **abstraite** de `Batiment` : `override` est obligatoire. `new` masquerait sans redéfinir (et ne compilerait pas face à une méthode abstraite non implémentée) ; `static` empêcherait le polymorphisme."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Sujet noté : sh(x) en trois versions (5 points)",
+          "niveau": 3,
+          "enonce": "La formule du calcul est, pour tout x réel :\n\nsh(x) = Σ (n = 0 à ∞) x^(2n+1) / (2n+1)! = x + x³/3! + x⁵/5! + x⁷/7! + …\n\n1. Programme de manière itérative **sans boucle**, avec uniquement des affectations, tests, sauts et étiquettes (`goto`, `label:`), avec le prototype `double sh(double _x, int _n);`\n2. Avec le même prototype, implémente la formule avec une **boucle**.\n3. Avec le même prototype, implémente la formule de manière **récursive**.\n\nTravaille 30 minutes sur papier avant de regarder la correction.",
+          "correction": "Barème probable (estimé) : Q1 2 pts, Q2 1 pt, Q3 2 pts.\n\n```csharp\n// Hypothèse : _n = rang du dernier terme (termes k = 0 .. _n).\n// t(0) = x ; t(k) = t(k-1) * x² / ((2k)(2k+1))\n\n// 1) Sans boucle\ndouble sh(double _x, int _n)\n{\n    double terme = _x;\n    double somme = 0.0;\n    int k = 0;\nDebut:\n    if (k > _n) goto Fin;\n    somme = somme + terme;\n    k = k + 1;\n    terme = terme * _x * _x / ((2 * k) * (2 * k + 1));\n    goto Debut;\nFin:\n    return somme;\n}\n\n// 2) Boucle\ndouble sh(double _x, int _n)\n{\n    double terme = _x, somme = 0.0;\n    for (int k = 0; k <= _n; k++)\n    {\n        somme += terme;\n        terme *= _x * _x / ((2 * k + 2) * (2 * k + 3));\n    }\n    return somme;\n}\n\n// 3) Récursif\ndouble sh(double _x, int _n)\n{\n    if (_n == 0) return _x;                         // cas d'arrêt\n    return sh(_x, _n - 1) + Math.Pow(_x, 2 * _n + 1) / Fact(2 * _n + 1);\n}\ndouble Fact(int p) { return (p <= 1) ? 1.0 : p * Fact(p - 1); }\n```\n\nCe que le correcteur regarde : en Q1, **aucune** boucle et un test de sortie correct (pas de boucle infinie) ; en Q2, des bornes justes (`k <= _n` avec cette hypothèse) ; en Q3, un **cas d'arrêt** explicite et un appel sur `_n - 1`. Partout : types `double`, prototype respecté.\n\nAutocontrôle (valeurs exécutées) : sh(1, 0) = 1 ; sh(1, 3) ≈ 1,175198 ; sh(2, 15) ≈ 3,62686041 = `Math.Sinh(2)`."
+        },
+        {
+          "titre": "Sujet noté : les Bâtiments (7 points)",
+          "niveau": 3,
+          "enonce": "Modèle : `Batiment` (`String Nom`, `Double getSurface()`) a deux filles, `Hopital` et `HLM`. `Hopital` a trois filles : `H_Universitaire` (`int NbServices`), `H_Univ_Specialise` (`int NbServices`, `int NbSpecialites`) et `H_Specialise` (`int NbSpecialites`), chacune avec `getSurface()`. Batiment, Hopital et HLM sont **abstraites**.\n\n1. Déclare (sans implémenter les méthodes) les classes.\n2. Crée une fonction `Main` qui crée une liste de bâtiments avec 2 hôpitaux universitaires, 2 hôpitaux universitaires spécialisés et 2 hôpitaux spécialisés aux caractéristiques différentes.\n3. Implémente `getSurface()` pour tous les bâtiments (230 m² par service, 190 m² par spécialité).\n4. Écris une fonction qui calcule, pour l'assureur, la surface des bâtiments.\n5. Les spécialités devant répondre à des normes particulières, calcule **par introspection** la surface occupée par les bâtiments ayant des spécialités.\n6. Si l'héritage multiple était possible, comment modifierais-tu le modèle UML des hôpitaux ?",
+          "correction": "Barème probable (estimé) : Q1 1,5 ; Q2 1 ; Q3 1 ; Q4 1 ; Q5 1,5 ; Q6 1.\n\n**Q1 et Q3**\n```csharp\nabstract class Batiment\n{\n    public string Nom { get; set; }\n    public Batiment(string nom) { Nom = nom; }\n    public abstract double getSurface();\n}\nabstract class Hopital : Batiment\n{\n    public const double SURFACE_SERVICE = 230.0;\n    public const double SURFACE_SPECIALITE = 190.0;\n    public Hopital(string nom) : base(nom) { }\n}\nabstract class HLM : Batiment\n{\n    public HLM(string nom) : base(nom) { }\n}\nclass H_Universitaire : Hopital\n{\n    public int NbServices { get; set; }\n    public H_Universitaire(string nom, int nbServices) : base(nom) { NbServices = nbServices; }\n    public override double getSurface() { return NbServices * SURFACE_SERVICE; }\n}\nclass H_Univ_Specialise : Hopital\n{\n    public int NbServices { get; set; }\n    public int NbSpecialites { get; set; }\n    public H_Univ_Specialise(string nom, int nbServices, int nbSpecialites) : base(nom)\n    { NbServices = nbServices; NbSpecialites = nbSpecialites; }\n    public override double getSurface()\n    { return NbServices * SURFACE_SERVICE + NbSpecialites * SURFACE_SPECIALITE; }\n}\nclass H_Specialise : Hopital\n{\n    public int NbSpecialites { get; set; }\n    public H_Specialise(string nom, int nbSpecialites) : base(nom) { NbSpecialites = nbSpecialites; }\n    public override double getSurface() { return NbSpecialites * SURFACE_SPECIALITE; }\n}\n```\n(En Q1 seule, les `getSurface()` concrètes ont un corps minimal `{ return 0.0; }`.)\n\n**Q2, Q4, Q5**\n```csharp\nstatic double SurfaceTotale(List<Batiment> lst)\n{\n    double total = 0.0;\n    foreach (Batiment b in lst) total += b.getSurface();   // polymorphisme\n    return total;\n}\n\nstatic double SurfaceSpecialites(List<Batiment> lst)\n{\n    double total = 0.0;\n    foreach (Batiment b in lst)\n    {\n        string nomClasse = b.GetType().Name;                 // introspection\n        if (nomClasse == \"H_Specialise\" || nomClasse == \"H_Univ_Specialise\")\n            total += b.getSurface();\n    }\n    return total;\n}\n\nstatic void Main()\n{\n    List<Batiment> lst = new List<Batiment>();\n    lst.Add(new H_Universitaire(\"CHU Nord\", 12));\n    lst.Add(new H_Universitaire(\"CHU Sud\", 8));\n    lst.Add(new H_Univ_Specialise(\"CHU Cardio\", 6, 4));\n    lst.Add(new H_Univ_Specialise(\"CHU Neuro\", 10, 3));\n    lst.Add(new H_Specialise(\"Clinique Ophtalmo\", 5));\n    lst.Add(new H_Specialise(\"Institut Cancer\", 7));\n    Console.WriteLine(\"Surface totale : \" + SurfaceTotale(lst));            // 11890\n    Console.WriteLine(\"Surface à spécialités : \" + SurfaceSpecialites(lst)); // 7290\n}\n```\nRésultats vérifiés : 11 890 m² et 7 290 m² (ou 3 610 m² si l'on ne compte que la part « spécialités », 19 × 190 : annoncer l'interprétation).\n\n**Q6** : `H_Univ_Specialise` hériterait à la fois de `H_Universitaire` et de `H_Specialise` ; elle ne redéclarerait plus `NbServices` ni `NbSpecialites`. Le schéma forme un **losange** (deux chemins vers `Hopital`), avec le risque d'ambiguïté sur `getSurface()` et `Nom` ; c'est pourquoi C# ne l'autorise pas et propose des **interfaces** (`IUniversitaire`, `ISpecialise`)."
+        },
+        {
+          "titre": "Sujet blanc : le zoo (même structure que Bâtiments)",
+          "niveau": 3,
+          "enonce": "`Animal` (abstraite : `Nom`, méthode abstraite `double getNourriture()` en kg par jour) a deux filles abstraites, `Mammifere` et `Oiseau`. Classes concrètes :\n\n- `Lion : Mammifere` (`Poids`) : mange 5 % de son poids ;\n- `ChauveSouris : Mammifere` (`NbInsectes`) : 1 g par insecte ;\n- `Aigle : Oiseau` (`Poids`) : mange 10 % de son poids.\n\n1. Déclare et implémente les classes.\n2. Crée une liste : lions Simba (190 kg) et Nala (130 kg), aigle Altaïr (6 kg), chauve-souris Bruce (600 insectes).\n3. Calcule la nourriture totale par jour.\n4. Par introspection, calcule la nourriture des animaux **volants**.\n5. La chauve-souris est un mammifère qui vole. Avec l'héritage multiple, comment modifier le modèle ? Et en C# ?",
+          "correction": "```csharp\nabstract class Animal\n{\n    public string Nom { get; set; }\n    public Animal(string nom) { Nom = nom; }\n    public abstract double getNourriture();\n}\nabstract class Mammifere : Animal { public Mammifere(string nom) : base(nom) { } }\nabstract class Oiseau : Animal { public Oiseau(string nom) : base(nom) { } }\n\nclass Lion : Mammifere\n{\n    public double Poids { get; set; }\n    public Lion(string nom, double poids) : base(nom) { Poids = poids; }\n    public override double getNourriture() { return Poids * 0.05; }\n}\nclass ChauveSouris : Mammifere\n{\n    public int NbInsectes { get; set; }\n    public ChauveSouris(string nom, int nbInsectes) : base(nom) { NbInsectes = nbInsectes; }\n    public override double getNourriture() { return NbInsectes * 0.001; }\n}\nclass Aigle : Oiseau\n{\n    public double Poids { get; set; }\n    public Aigle(string nom, double poids) : base(nom) { Poids = poids; }\n    public override double getNourriture() { return Poids * 0.1; }\n}\n\nstatic double NourritureTotale(List<Animal> zoo)\n{\n    double total = 0.0;\n    foreach (Animal a in zoo) total += a.getNourriture();     // polymorphisme\n    return total;\n}\nstatic double NourritureVolants(List<Animal> zoo)\n{\n    double total = 0.0;\n    foreach (Animal a in zoo)\n    {\n        string nom = a.GetType().Name;                        // introspection\n        if (nom == \"Aigle\" || nom == \"ChauveSouris\") total += a.getNourriture();\n    }\n    return total;\n}\n\n// Main\nList<Animal> zoo = new List<Animal> {\n    new Lion(\"Simba\", 190), new Lion(\"Nala\", 130),\n    new Aigle(\"Altaïr\", 6), new ChauveSouris(\"Bruce\", 600) };\nConsole.WriteLine(NourritureTotale(zoo) + \" kg ; volants : \" + NourritureVolants(zoo) + \" kg\");\n```\n\nRésultats (vérifiés) : 9,5 + 6,5 + 0,6 + 0,6 = **17,2 kg** par jour ; volants : **1,2 kg**. Ici, on ne peut pas tester `is Oiseau` : la chauve-souris vole mais n'est pas un oiseau.\n\nQ5 : avec l'héritage multiple, on créerait une classe `Volant` et `ChauveSouris` hériterait de `Mammifere` **et** de `Volant` (`Aigle` hériterait d'`Oiseau` et de `Volant`). En C#, on crée une **interface** `IVolant` que `ChauveSouris` et `Aigle` implémentent : `class ChauveSouris : Mammifere, IVolant`. La question 4 devient alors simplement `if (a is IVolant)`, sans écrire les noms de classes en dur."
+        }
+      ]
+    }
+  ]
+}
