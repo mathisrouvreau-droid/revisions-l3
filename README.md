@@ -2,6 +2,8 @@
 
 Site de révision entre étudiants de la **Licence L3 Informatique générale** (CNAM · ESUPEC, 2026-2027).
 
+**En ligne : https://mathisrouvreau-droid.github.io/revisions-l3/**
+
 Pour chaque matière du planning :
 
 - **Fiches de cours** claires, avec encadrés « à retenir », pièges classiques, schémas et code ;
@@ -21,13 +23,9 @@ node tools/serve.mjs
 
 Puis ouvrir http://localhost:8000. (Ou `python3 -m http.server 8000` depuis ce dossier.)
 
-## Mettre en ligne avec GitHub Pages
+## Mise en ligne (GitHub Pages)
 
-1. Créer un dépôt sur GitHub (par exemple `revisions-l3`) et y pousser ce dossier.
-2. Dans le dépôt : **Settings → Pages → Build and deployment → Source : Deploy from a branch**, branche `main`, dossier `/ (root)`.
-3. Le site est en ligne quelques minutes plus tard sur `https://<ton-pseudo>.github.io/revisions-l3/`.
-
-Aucune étape de build : chaque `git push` met le site à jour.
+Le site est publié par GitHub Pages depuis la branche `main`, dossier `/ (root)` (**Settings → Pages**). Aucune étape de build : chaque `git push` sur `main` met le site à jour en une ou deux minutes.
 
 ## Ajouter du contenu
 

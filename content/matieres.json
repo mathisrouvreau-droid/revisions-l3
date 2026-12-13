@@ -4,7 +4,7 @@
   "lieu": "ESUPEC (CNAM Pays de la Loire)",
   "horaires": "9h00–12h30 et 13h30–17h00",
   "planning": "ressources/commun/planning-l3-2026-2027.pdf",
-  "depot": "",
+  "depot": "https://github.com/mathisrouvreau-droid/revisions-l3",
   "groupes": [
     { "id": "tronc", "titre": "Tronc commun", "description": "Les UE communes aux deux spécialisations." },
     { "id": "dev", "titre": "Spécialisation Développement Web / logiciel", "description": "Programmation avancée, SGBD, algorithmique, génie logiciel." },
