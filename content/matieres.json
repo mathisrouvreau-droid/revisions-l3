@@ -41,7 +41,7 @@
       "court": "Systèmes d'exploitation",
       "ects": 3, "seances": 7, "heures": 24.5,
       "examen": { "date": "2026-12-17", "creneau": "après-midi" },
-      "contenu": false
+      "contenu": true
     },
     {
       "id": "7c", "code": "USSI 7C", "groupe": "tronc", "couleur": "#0891b2", "icone": "network",
