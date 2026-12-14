@@ -14,6 +14,11 @@
       "type": "exercice"
     },
     {
+      "titre": "Séquence 1 : étude de cas « une station Linux en activité » (corrigé, rédigé entre étudiants)",
+      "fichier": "ressources/79/etude-de-cas-sequence-1-corrige.pdf",
+      "type": "corrige"
+    },
+    {
       "titre": "Séquence 2, chapitre 1 : gestion de processus",
       "fichier": "ressources/79/cours-2-gestion-des-processus.pdf",
       "type": "cours"
@@ -48,7 +53,8 @@
       "fiche": "01-structure-ordinateur.md",
       "ressources": [
         "ressources/79/cours-1-introduction-structure-ordinateur.pdf",
-        "ressources/79/etude-de-cas-sequence-1-sujet.pdf"
+        "ressources/79/etude-de-cas-sequence-1-sujet.pdf",
+        "ressources/79/etude-de-cas-sequence-1-corrige.pdf"
       ],
       "flashcards": [
         {
