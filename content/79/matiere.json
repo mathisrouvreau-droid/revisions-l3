@@ -42,6 +42,11 @@
       "titre": "ED1, exercice 2 question 1 : gabarit des chronogrammes",
       "fichier": "ressources/79/ed1-exercice2-chronogrammes-psw.pdf",
       "type": "exercice"
+    },
+    {
+      "titre": "ED1 : ordonnancement de processus (corrigé, rédigé entre étudiants)",
+      "fichier": "ressources/79/ed1-ordonnancement-corrige.pdf",
+      "type": "corrige"
     }
   ],
   "chapitres": [
@@ -901,7 +906,8 @@
       "ressources": [
         "ressources/79/cours-3-algorithmes-ordonnancement.pdf",
         "ressources/79/ed1-ordonnancement-sujet.pdf",
-        "ressources/79/ed1-exercice2-chronogrammes-psw.pdf"
+        "ressources/79/ed1-exercice2-chronogrammes-psw.pdf",
+        "ressources/79/ed1-ordonnancement-corrige.pdf"
       ],
       "flashcards": [
         {
