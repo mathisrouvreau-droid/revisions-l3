@@ -1,7 +1,7 @@
 {
   "id": "79",
-  "intro": "Cette matière (USSI 79, formateur **Pierre Sweid**, cours national de Joëlle Delacroix) explique ce qui se passe **sous** tes programmes : la structure de l'ordinateur, puis la façon dont le système d'exploitation **crée, fait vivre et partage le processeur entre les processus**. Suis les chapitres dans l'ordre : l'ordonnancement s'appuie sur le modèle d'états des processus, et Linux met tout ça en pratique.\n\nSur Moodle, seules les **séquences 1 et 2** ont des supports pour l'instant. Les séquences 3 (synchronisation et communication entre processus) et 4 (gestion de la mémoire centrale) seront ajoutées quand les supports seront publiés.",
-  "examen": "**Date prévue : jeudi 17 décembre 2026, l'après-midi** (planning prévisionnel, susceptible de changer).\n\nLe format de l'épreuve n'a pas été communiqué dans les supports. Ce qui revient le plus dans le cours et les exercices dirigés :\n\n- **Ordonnancement** : dérouler une politique (FIFO, SJF, priorités, tourniquet…) sur un jeu de processus, tracer le **chronogramme** et calculer les **temps de réponse** et la **moyenne**, au format du gabarit du prof (tableau Début / Fin / Durée par segment) ;\n- **États d'un processus** : graphe d'états, transitions possibles ou non, rôle des files d'attente, contenu du PCB ;\n- **Définitions de cours** (exercice 1 de l'ED1) : processus, chaîne de production de programmes, rôle de l'ordonnanceur, temps de réponse et d'attente ;\n- **Architecture** : les trois couches, processeur, mémoires, Von Neumann, calculs d'unités (étude de cas de la séquence 1) ;\n- **Linux** : `fork`, `exec`, `wait`, compter les processus créés, prédire un affichage.\n\nMéthode conseillée : refais les exercices de l'ED1 **sans regarder la correction**, en traçant le chronogramme à la main, puis vérifie.",
+  "intro": "Cette matière (USSI 79, formateur **Pierre Sweid**, cours national de Joëlle Delacroix) explique ce qui se passe **sous** tes programmes : la structure de l'ordinateur, puis la façon dont le système d'exploitation **crée, fait vivre et partage le processeur entre les processus**, comment il les **synchronise** et comment il **gère la mémoire centrale**. Suis les chapitres dans l'ordre : l'ordonnancement s'appuie sur le modèle d'états des processus, Linux met tout ça en pratique, puis viennent la synchronisation (sémaphores) et la mémoire (pagination).\n\nLes supports des **séquences 1 à 4** publiés sur Moodle sont intégrés, ainsi que l'**annexe Linux** de Pierre Sweid (commandes `ps` et `kill`), rattachée au chapitre Linux.",
+  "examen": "**Date prévue : jeudi 17 décembre 2026, l'après-midi** (planning prévisionnel, susceptible de changer).\n\nLe format de l'épreuve n'a pas été communiqué dans les supports. Ce qui revient le plus dans le cours et les exercices dirigés :\n\n- **Ordonnancement** : dérouler une politique (FIFO, SJF, priorités, tourniquet…) sur un jeu de processus, tracer le **chronogramme** et calculer les **temps de réponse** et la **moyenne**, au format du gabarit du prof (tableau Début / Fin / Durée par segment) ;\n- **États d'un processus** : graphe d'états, transitions possibles ou non, rôle des files d'attente, contenu du PCB ;\n- **Définitions de cours** (exercice 1 de l'ED1) : processus, chaîne de production de programmes, rôle de l'ordonnanceur, temps de réponse et d'attente ;\n- **Architecture** : les trois couches, processeur, mémoires, Von Neumann, calculs d'unités (étude de cas de la séquence 1) ;\n- **Linux** : `fork`, `exec`, `wait`, compter les processus créés, prédire un affichage.\n- **Séquences 3 et 4** (sémaphores, mémoire) : leurs supports ont été publiés le 15 décembre, deux jours avant l'épreuve, et on ne sait pas s'ils en font partie. Si c'est le cas, entraîne-toi à suivre les **valeurs des sémaphores pas à pas** (producteur/consommateur, lecteurs/rédacteurs), à **découper une adresse** en page et déplacement, et à dérouler une **trace FIFO** de remplacement de pages.\n\nMéthode conseillée : refais les exercices de l'ED1 **sans regarder la correction**, en traçant le chronogramme à la main, puis vérifie.",
   "ressources": [
     {
       "titre": "Séquence 1 : introduction, structure de base de l'ordinateur",
@@ -39,6 +39,16 @@
       "type": "cours"
     },
     {
+      "titre": "Annexe Linux : le processus Linux, commandes de base (fork, ps, kill)",
+      "fichier": "ressources/79/linux-processus-commandes-de-base.pdf",
+      "type": "cours"
+    },
+    {
+      "titre": "Annexe Linux : diapos « Le processus dans UNIX » (fork, chaîne de processus, exec, wait)",
+      "fichier": "ressources/79/linux-processus-unix-diapos.pdf",
+      "type": "cours"
+    },
+    {
       "titre": "ED1 : ordonnancement de processus (sujet)",
       "fichier": "ressources/79/ed1-ordonnancement-sujet.pdf",
       "type": "exercice"
@@ -52,6 +62,16 @@
       "titre": "ED1 : ordonnancement de processus (corrigé, rédigé entre étudiants)",
       "fichier": "ressources/79/ed1-ordonnancement-corrige.pdf",
       "type": "corrige"
+    },
+    {
+      "titre": "Séquence 3 : synchronisation et communication entre processus (sémaphores)",
+      "fichier": "ressources/79/cours-5-synchronisation-semaphores.pdf",
+      "type": "cours"
+    },
+    {
+      "titre": "Séquence 4 : gestion de la mémoire centrale (pagination, remplacement de pages)",
+      "fichier": "ressources/79/cours-6-gestion-memoire-centrale.pdf",
+      "type": "cours"
     }
   ],
   "chapitres": [
@@ -1340,11 +1360,13 @@
     {
       "id": "linux",
       "titre": "Processus et threads sous Linux",
-      "resume": "Le processus UNIX et sa table, l'arbre des processus, fork, exec, exit et wait, zombies et orphelins, puis les threads POSIX (pthread_create, pthread_join) et ce qu'ils partagent.",
+      "resume": "Le processus UNIX et sa table, l'arbre des processus, fork (et ce que fait le noyau), exec, exit et wait, zombies et orphelins, les commandes ps et kill, puis les threads POSIX (pthread_create, pthread_join) et ce qu'ils partagent.",
       "seances": "Séquence 2",
       "fiche": "04-processus-threads-linux.md",
       "ressources": [
-        "ressources/79/cours-4-processus-threads-linux.pdf"
+        "ressources/79/cours-4-processus-threads-linux.pdf",
+        "ressources/79/linux-processus-commandes-de-base.pdf",
+        "ressources/79/linux-processus-unix-diapos.pdf"
       ],
       "flashcards": [
         {
@@ -1486,6 +1508,46 @@
         {
           "q": "Rôle de `pthread_join` et de `pthread_exit` ?",
           "r": "`pthread_join(id, &ret)` **attend la fin** du thread `id` (comme `waitpid`). `void pthread_exit(void *ret)` **termine le thread appelant**."
+        },
+        {
+          "q": "Que fait le noyau lors d'un `fork()` (primitive interne `do_fork`), d'après le document « Le processus Linux » ?",
+          "r": "1. Il alloue un **PCB** et trouve une **entrée libre** dans la table des processus.\n2. Il **copie le PCB du père**, sauf le **PID** et le **PPID**.\n3. Il attribue un **PID unique** au fils.\n4. Il **duplique le contexte mémoire** : code, données, pile.\n5. Il met le fils dans l'état **`TASK_RUNNING`**.\n6. Il renvoie le **PID du fils au père** et **0 au fils**."
+        },
+        {
+          "q": "De quoi un processus fils **n'hérite-t-il pas** (« génétique des processus ») ?",
+          "r": "- de l'**identifiant** de son père : il a son propre **PID** ;\n- du **PPID** du père : son PPID est le PID de son père ;\n- des **temps d'exécution** : ses statistiques repartent de **zéro** ;\n- des **verrous sur fichiers** du père, qui restent au père.\n\nTout le reste est hérité (copie de la mémoire, fichiers ouverts, répertoire courant…)."
+        },
+        {
+          "q": "Quelle différence entre `ps` et `top` ?",
+          "r": "`ps` donne une **photographie** des processus **à un instant donné**. `top` **suit l'activité en continu** et se met à jour tout seul."
+        },
+        {
+          "q": "Que signifient les états **`R`** et **`S`** dans la sortie de `ps` ?",
+          "r": "**`R`** (*running/runnable*) : **en exécution ou prêt**. **`S`** (*sleeping*) : **endormi**, en attente d'un événement (bloqué). En complément : `Z` = zombie, `T` = stoppé."
+        },
+        {
+          "q": "`ps -u pierre` et `ps u` : quelle différence ?",
+          "r": "`ps -u pierre` (style UNIX, avec tiret) **sélectionne** les processus de l'utilisateur pierre. `ps u` (style BSD, sans tiret) **change le format** d'affichage (propriétaire, CPU, mémoire…). Une même lettre change de sens selon le style."
+        },
+        {
+          "q": "Quelle commande affiche **tous** les processus avec leur **PPID** ? Et sous forme d'**arbre** ?",
+          "r": "`ps -ef` (format détaillé, avec PID et PPID). En arbre : **`ps -ef --forest`** (ou `ps axf`)."
+        },
+        {
+          "q": "Quel signal envoie **`kill PID`** ? Et **`kill -9 PID`** ?",
+          "r": "`kill PID` envoie **SIGTERM (15)**, le signal par défaut : le processus peut **terminer proprement** (et peut l'intercepter). `kill -9 PID` envoie **SIGKILL (9)** : le **noyau** tue le processus immédiatement ; ce signal ne peut être **ni intercepté, ni ignoré, ni bloqué**."
+        },
+        {
+          "q": "Comment **suspendre** puis **reprendre** un processus avec `kill` ? Comment lister les signaux ?",
+          "r": "`kill -STOP PID` le suspend, `kill -CONT PID` le fait reprendre. `kill -l` liste les signaux disponibles."
+        },
+        {
+          "q": "Pourquoi envoyer **SIGTERM avant SIGKILL** ?",
+          "r": "SIGTERM laisse le processus **se terminer proprement** : libérer ses ressources, fermer ses fichiers, sauvegarder. SIGKILL l'arrête net : **perte de données** possible, fichiers incohérents. SIGKILL est donc le **dernier recours**."
+        },
+        {
+          "q": "Le programme `chaine.c` du cours (n = 5, le père fait `break` après le `fork`) : combien de processus, combien de lignes ?",
+          "r": "Une **chaîne de 5 processus** (l'original + 4 fils, chacun fils du précédent) et **4 lignes** « Processus X avec pere Y » : l'original n'affiche rien. Sans les boucles d'attente finales, les pères meurent tout de suite : les fils, **orphelins**, affichent souvent **pere 1** (init)."
         }
       ],
       "quiz": [
@@ -1708,6 +1770,61 @@
           ],
           "bonne": 0,
           "explication": "Le processus 0 (**swapper**, PID **0**) crée **init (PID 1)** (et le démon des pages, PID 2). Tous les autres processus sont ensuite créés à partir d'init : getty (un par terminal), login, puis le shell. Le **shell** n'est l'ancêtre que des commandes lancées par l'utilisateur pendant sa session, pas de getty ni de login. Sur un Linux récent, le PID 1 s'appelle souvent systemd, mais il joue le même rôle."
+        },
+        {
+          "q": "Quel signal envoie la commande `kill 2367`, sans option ?",
+          "choix": [
+            "SIGKILL (9)",
+            "SIGTERM (15)",
+            "SIGSTOP",
+            "SIGINT (2)"
+          ],
+          "bonne": 1,
+          "explication": "Sans option, `kill` envoie **SIGTERM (15)** : une demande de terminaison propre. **SIGKILL (9)** demande l'option `-9`. **SIGSTOP** (`kill -STOP`) suspend le processus sans le terminer. **SIGINT (2)** est le signal envoyé par **Ctrl+C**, pas par `kill`."
+        },
+        {
+          "q": "Quel signal un processus ne peut-il **ni intercepter, ni ignorer, ni bloquer** ?",
+          "choix": [
+            "SIGTERM (15)",
+            "SIGINT (2)",
+            "SIGKILL (9)",
+            "SIGCHLD"
+          ],
+          "bonne": 2,
+          "explication": "**SIGKILL (9)** est traité directement par le **noyau**, qui tue le processus immédiatement. **SIGTERM** peut être intercepté : c'est ce qui permet une terminaison propre. **SIGINT** (Ctrl+C) peut aussi être capturé ou ignoré. **SIGCHLD** (fin d'un fils) est ignoré par défaut et peut être capturé."
+        },
+        {
+          "q": "Quelle commande affiche tous les processus de l'utilisateur `pierre` ?",
+          "choix": [
+            "`ps -p pierre`",
+            "`ps u`",
+            "`ps -u pierre`",
+            "`kill -l pierre`"
+          ],
+          "bonne": 2,
+          "explication": "**`ps -u pierre`** sélectionne les processus de cet utilisateur. `ps -p` attend un **PID**, pas un nom. `ps u` (style BSD) **change seulement le format** d'affichage. `kill -l` **liste les signaux** et n'affiche aucun processus."
+        },
+        {
+          "q": "Dans la sortie de `ps -o state,pid,ppid,pri,time,comm`, que signifie la ligne `S  593  592  61  00:00:00  essai` ?",
+          "choix": [
+            "`essai` est en exécution et il a créé le processus 592",
+            "`essai` est stoppé et son PID est 592",
+            "`essai` est un zombie de priorité 592",
+            "`essai` est endormi (en attente), son PID est 593 et son père est le processus 592"
+          ],
+          "bonne": 3,
+          "explication": "Les colonnes sont, dans l'ordre : **état** (`S` = endormi), **PID** (593), **PPID** (592 = le père), priorité (61), temps CPU, commande. « En exécution » s'écrirait `R`, et 592 est le **père**, pas un fils. « Stoppé » s'écrirait `T`. « Zombie » s'écrirait `Z`, et 592 n'est pas une priorité."
+        },
+        {
+          "q": "Le programme `chaine.c` du cours (n = 5 ; après chaque `fork`, le **père** fait `break`) crée au total :",
+          "choix": [
+            "32 processus (\\( 2^5 \\))",
+            "5 processus en chaîne, et 4 lignes affichées",
+            "5 fils directs de l'original",
+            "4 processus et 4 lignes"
+          ],
+          "bonne": 1,
+          "explication": "Seul le **fils** continue la boucle (4 tours) : on obtient une **chaîne** original → fils → petit-fils… soit **5 processus**. Chaque fils affiche une ligne (4 lignes) ; l'original sort de la boucle sans rien afficher. \\( 2^5 \\) correspondrait à des `fork` exécutés par **tous** les processus. Des fils directs supposeraient que le **fils** sorte de la boucle (éventail). « 4 processus » oublie l'original."
         }
       ],
       "exercices": [
@@ -1770,6 +1887,912 @@
           "niveau": 3,
           "enonce": "La diapo 16 du cours donne ce programme :\n\n```c\nMain ()\n{\n    pid_t pid ;\n    int i, j;\n    for(i=0; i<8; i++)\n        i = i + j;\n    pid= fork();\n    if (pid == 0)\n    {\n        printf(\" je suis le fils \");\n        exit(); }\n    else\n    {\n        printf (\"je suis le père\");\n        printf (\"pid de mon fils, %d\" , pid)\n        wait();\n    }\n}\n```\n\n1. Relève les erreurs qui empêchent la compilation, et le problème de la boucle `for`.\n2. Écris une version correcte, avec un `\\n` à la fin de chaque message et un message `mon fils est terminé` après le `wait`. Quelles sorties sont possibles ? Quelle ligne est forcément la dernière ?\n3. Bonus : avec les `printf` d'origine (sans `\\n`), on obtient toujours ` je suis le fils je suis le pèrepid de mon fils, 1001` (le fils en premier). Pourquoi ?",
           "correction": "1. Erreurs :\n- `Main` avec une majuscule : il faut `int main(void)` ;\n- **`exit()`** sans argument : il faut un code retour, `exit(0)` (et `#include <stdlib.h>`) ;\n- **`wait()`** sans argument : il faut `wait(NULL)` ou `wait(&status)` (et `#include <sys/wait.h>`) ;\n- un `;` manque après le 2e `printf` du père ; il manque aussi `<stdio.h>` et `<unistd.h>` ;\n- la boucle `for` utilise **`j` non initialisé** (comportement indéfini) et ne sert qu'à simuler un calcul : on la supprime.\n\n2. Version corrigée :\n```c\n#include <stdio.h>\n#include <stdlib.h>\n#include <unistd.h>\n#include <sys/wait.h>\n\nint main(void)\n{\n    pid_t pid = fork();\n    if (pid == 0) {\n        printf(\"je suis le fils\\n\");\n        exit(0);\n    } else {\n        printf(\"je suis le père\\n\");\n        printf(\"pid de mon fils, %d\\n\", pid);\n        wait(NULL);                 /* bloque jusqu'à la fin du fils */\n        printf(\"mon fils est terminé\\n\");\n    }\n    return 0;\n}\n```\n`je suis le fils` peut sortir **avant, entre ou après** les deux premières lignes du père (ordre non déterministe ; à l'essai, le père passait souvent le premier). Mais **`mon fils est terminé` est toujours la dernière** : `wait` ne rend la main qu'après le `exit` du fils. C'est le sens de la flèche de la diapo, du `exit()` du fils vers le `wait()` du père.\n\n3. Sans `\\n`, les messages restent dans le **tampon** de chaque processus. Le fils vide son tampon à son **`exit`** ; le père ne vide le sien qu'à la **fin de `main`**, donc **après** son `wait`, lui-même après la fin du fils. Le texte du fils sort donc toujours en premier, même si le père a appelé `printf` avant lui (vérifié). Et comme le dernier message n'a pas de `\\n`, l'invite du shell s'affiche au bout de la ligne."
+        },
+        {
+          "titre": "Lire une sortie de ps",
+          "niveau": 1,
+          "enonce": "Voici une sortie de `ps -o state,pid,ppid,pri,time,comm` sur une machine monoprocesseur :\n\n```text\nS   PID  PPID  PRI      TIME  COMMAND\nS  1200  1100   80  00:00:02  bash\nS  1310  1200   80  00:00:00  serveur\nR  1311  1310   80  00:00:05  calcul\nZ  1312  1310   80  00:00:00  calcul\nR  1400  1200   80  00:00:00  ps\n```\n\n1. Dessine l'arbre des processus à partir de `bash`.\n2. Quels processus peuvent utiliser le processeur ? Combien s'exécutent réellement au même instant ?\n3. Que signifie l'état du processus 1312 ? Que devrait faire son père ?\n4. Quelle commande affiche uniquement le processus 1311 ?\n5. Comment arrêter `serveur` proprement, puis de force s'il ne répond pas ? Que deviennent alors 1311 et 1312 ?",
+          "correction": "1. On relie chaque PPID au PID correspondant :\n\n```text\nbash (1200)\n├── serveur (1310)\n│   ├── calcul (1311)\n│   └── calcul (1312, zombie)\n└── ps (1400)\n```\n\n2. Les processus à l'état **`R`** : 1311 et 1400 (en exécution **ou prêts**). Sur un **monoprocesseur**, **un seul** s'exécute à un instant donné ; l'autre est prêt et attend. Les processus à l'état `S` sont endormis : ils attendent un événement.\n\n3. **`Z` = zombie** : le processus 1312 est **terminé**, mais son père (1310) n'a pas encore récupéré son code retour. Il garde son entrée dans la table des processus. Le père doit faire **`wait`** ou **`waitpid`**.\n\n4. `ps -p 1311`.\n\n5. `kill 1310` (SIGTERM). S'il est toujours là (`ps -p 1310` affiche encore une ligne) : `kill -9 1310` (SIGKILL). Les fils de `serveur` ne sont **pas** tués avec lui. **1311** devient **orphelin** et est adopté par **init (PID 1)**. Le **zombie 1312** est lui aussi adopté par init, qui fait le `wait` : il disparaît de la table."
+        },
+        {
+          "titre": "Arrêter un programme qui ne répond plus",
+          "niveau": 1,
+          "enonce": "L'utilisateur `pierre` a lancé un programme `boucle` qui ne répond plus. Il ne connaît pas son PID.\n\n1. Donne la suite de commandes pour trouver le PID, demander l'arrêt du programme, vérifier, puis forcer l'arrêt si besoin.\n2. Pourquoi ne pas commencer directement par `kill -9` ?\n3. `pierre` peut-il arrêter un processus appartenant à `paul` ?\n4. Comment suspendre `boucle` sans le tuer, puis le relancer ? Quel état `ps` affiche-t-il pendant la suspension ?",
+          "correction": "1. Une suite possible :\n\n```bash\nps -u pierre          # repérer la ligne de « boucle » et son PID, par exemple 2367\nkill 2367             # SIGTERM : demande de terminaison propre\nps -p 2367            # encore une ligne ? le processus résiste\nkill -9 2367          # SIGKILL : terminaison forcée par le noyau\nps -p 2367            # plus de ligne : terminé\n```\n\n2. **SIGTERM** laisse le programme **se terminer proprement** : il peut fermer ses fichiers, libérer ses ressources et sauvegarder ses données. **SIGKILL** l'arrête net : on risque une **perte de données** ou des **fichiers incohérents**. C'est le **dernier recours**.\n\n3. **Non** : un utilisateur ne peut envoyer de signal qu'à **ses propres processus**. Seul l'administrateur (**root**) peut agir sur ceux des autres.\n\n4. `kill -STOP 2367` le suspend, `kill -CONT 2367` le fait reprendre. Pendant la suspension, `ps` affiche l'état **`T`** (stoppé)."
+        },
+        {
+          "titre": "La chaîne de processus du cours",
+          "niveau": 2,
+          "enonce": "On reprend le programme `chaine.c` du cours :\n\n```c\n#include <stdio.h>\n#include <sys/types.h>\n#include <unistd.h>\n\nint main(void)\n{\n    int i, j, k, n = 5;\n    pid_t fils_pid;\n    for (i = 1; i < n; i++) {\n        fils_pid = fork();\n        if (fils_pid > 0)              /* c'est le père */\n            break;\n        printf(\"Processus %d avec pere %d\\n\", getpid(), getppid());\n    }\n    for (j = 1; j < 100000; j++)       /* pour perdre du temps */\n        for (k = 1; k < 1000; k++)\n            ;\n    return 0;\n}\n```\n\nLe processus original a le PID 23706, et les PID suivants sont attribués dans l'ordre.\n\n1. Combien de processus sont créés au total ? Combien de lignes sont affichées ? Dessine la filiation.\n2. Donne la sortie attendue dans un terminal.\n3. Même question avec `n = 4`.\n4. On supprime les deux boucles finales. Qu'affichent souvent les fils, et pourquoi ?\n5. Avec `n = 5`, `./chaine > out.txt` produit 10 lignes. Explique.",
+          "correction": "1. Après chaque `fork`, **le père sort de la boucle** et seul le **fils continue**. On obtient une **chaîne** : 23706 → 23707 → 23708 → 23709 → 23710, soit **5 processus** (l'original + 4 créés). Chaque fils affiche une ligne : **4 lignes**. L'original n'affiche rien, car il fait `break` dès le premier tour.\n\n2. La sortie du cours (vérifiée dans un terminal) :\n\n```text\nProcessus 23707 avec pere 23706\nProcessus 23708 avec pere 23707\nProcessus 23709 avec pere 23708\nProcessus 23710 avec pere 23709\n```\n\n3. Avec `n = 4`, la boucle fait 3 tours : **4 processus** et **3 lignes**.\n\n4. Chaque père sort de la boucle et **se termine aussitôt**, souvent **avant** que son fils n'appelle `getppid()`. Le fils est alors **orphelin**, adopté par **init** : il affiche `avec pere 1` (c'est la sortie du cours). C'est une **course** : selon l'exécution, tous, certains ou aucun des fils affichent 1.\n\n5. Redirigée vers un fichier, la sortie de `printf` est gardée en **tampon** au lieu d'être écrite à chaque `\\n`. Chaque `fork` **copie le tampon**, donc les lignes déjà « écrites » mais pas encore vidées. La ligne du 1er fils se retrouve chez lui et chez ses 3 descendants (4 fois), celle du 2e 3 fois, etc. : 4 + 3 + 2 + 1 = **10 lignes** (vérifié)."
+        }
+      ]
+    },
+    {
+      "id": "synchronisation",
+      "titre": "Synchronisation et communication entre processus",
+      "resume": "Entrelacement et condition de course, ressources critiques, section critique et exclusion mutuelle, attente active ou passive, sémaphores de Dijkstra (mutex, synchronisation), puis le producteur/consommateur et les lecteurs/rédacteurs, avec leurs traces.",
+      "seances": "Séquence 3",
+      "fiche": "05-synchronisation.md",
+      "ressources": [
+        "ressources/79/cours-5-synchronisation-semaphores.pdf"
+      ],
+      "flashcards": [
+        {
+          "q": "Qu'appelle-t-on la **trace** d'un programme ?",
+          "r": "La **suite d'instructions** exécutées par le processeur. Un programme **correct** doit être **reproductible**, donc avoir une trace particulière et distinctive."
+        },
+        {
+          "q": "Pourquoi deux programmes exécutés « en parallèle » ne progressent-ils pas à un rythme constant ? (causes du cours)",
+          "r": "Une séquence peut accélérer puis ralentir. Causes données en cours : la **mémoire virtuelle** (délai variable selon que la page est en mémoire ou non) et le **temps d'accès au disque**, variable. S'y ajoute l'ordonnanceur, qui peut interrompre un processus n'importe où."
+        },
+        {
+          "q": "Les deux conclusions du cours sur des programmes **indépendants** ou **dépendants**.",
+          "r": "1. **Indépendants** : les variations de rythme sont sans importance.\n2. **Dépendants** : il faut savoir si une instruction de l'un a eu lieu **avant ou après** une instruction de l'autre ; l'exécution est un **entrelacement** et il faut **considérer tous les entrelacements possibles**."
+        },
+        {
+          "q": "Combien d'entrelacements pour P1 = S1, S2 et P2 = S3, S4 ?",
+          "r": "**6** : S1 S2 S3 S4, S1 S3 S2 S4, S1 S3 S4 S2, S3 S1 S2 S4, S3 S1 S4 S2, S3 S4 S1 S2. (Complément : \\( \\binom{n+m}{n} \\) en général, donc 20 pour deux séquences de 3.)"
+        },
+        {
+          "q": "Que montre l'exemple `echo` (`static char a; cin >> a; cout << a;`) ?",
+          "r": "Si P1 est interrompu après `cin` et que P2 s'exécute au complet, P2 **écrase `a`** : P1 affiche à la reprise le caractère lu par P2. Le résultat **dépend de l'ordre d'entrelacement**. La variable `a` partagée est une **ressource critique**."
+        },
+        {
+          "q": "Que montre l'exemple `crediter_compte(1233, 1000)` et `crediter_compte(1233, 500)` ?",
+          "r": "Chaque crédit fait **lire, ajouter, écrire**. Si les deux lectures ont lieu avant les écritures, un crédit est **perdu**. Avec un solde initial de 1000, on peut finir à 2500 (correct), 2000 ou 1500 : sur 20 entrelacements, 2 seulement sont corrects."
+        },
+        {
+          "q": "Qu'est-ce qu'une **condition de course** (race condition) ?",
+          "r": "Une situation où **le résultat d'une exécution concurrente dépend de l'ordre d'entrelacement** des instructions. Elle vient de **conflits d'accès** à une même donnée en **lecture et en écriture** ; il n'y a aucun conflit si tous les accès sont en **lecture seule**."
+        },
+        {
+          "q": "Définition d'une **ressource** et ses deux caractéristiques (cours).",
+          "r": "Toute **entité dont un processus a besoin pour s'exécuter** : matérielle (processeur, périphérique) ou logicielle (variable). Elle est caractérisée par un **état** (libre ou occupée) et par son **nombre de points d'accès** (nombre de processus qui peuvent l'utiliser en même temps)."
+        },
+        {
+          "q": "Les **trois étapes** de l'utilisation d'une ressource, et la contrainte associée.",
+          "r": "**Allocation**, **utilisation**, **restitution**. L'allocation et la restitution doivent garantir que la ressource est utilisée **conformément à son nombre de points d'accès**."
+        },
+        {
+          "q": "Qu'est-ce qu'une **ressource critique** ?",
+          "r": "Une ressource qui **ne peut pas être accédée simultanément** : elle a **un seul point d'accès**. Exemples du cours : imprimantes, mémoire, fichiers, variables."
+        },
+        {
+          "q": "Qu'est-ce qu'une **section critique** ?",
+          "r": "La partie d'un programme **dont l'exécution ne doit pas s'entrelacer** avec d'autres programmes : là où se produit le **conflit d'accès**. Plus précisément, des suites d'instructions qui opèrent sur des objets critiques et peuvent produire des **résultats imprévisibles** si elles sont exécutées simultanément."
+        },
+        {
+          "q": "Qu'est-ce que l'**exclusion mutuelle** ?",
+          "r": "Des processus en compétition **assurent l'exclusion mutuelle** si l'on **empêche les autres** d'accéder à un objet partagé pendant qu'un processus l'utilise : **au plus un processus** en section critique à la fois."
+        },
+        {
+          "q": "Le **protocole d'accès** à une section critique.",
+          "r": "```text\nrepeat\n    <entrer_Section_Critique>     (prologue : demande, attente si occupée)\n    <Section_Critique>\n    <Quitter_Section_Critique>    (épilogue)\n    section restante\nforever\n```"
+        },
+        {
+          "q": "Les **cinq propriétés** attendues d'une solution à l'exclusion mutuelle.",
+          "r": "1. **Exclusion mutuelle** (au plus un en SC).\n2. **Absence de blocage** (si personne n'est en SC, un demandeur entre en un temps fini).\n3. **Condition de progression** (un processus hors SC et hors protocole n'empêche personne d'entrer).\n4. **Absence de famine** (borne sur le nombre de passages des autres).\n5. **Code identique** pour tous."
+        },
+        {
+          "q": "Différence entre **blocage** (interblocage) et **famine** ?",
+          "r": "**Blocage** : **plus personne** n'avance, tous attendent. **Famine** : le système avance, mais **un processus** n'obtient jamais son tour car d'autres passent sans cesse devant lui."
+        },
+        {
+          "q": "Qu'est-ce que l'**attente active** ?",
+          "r": "`entrer_Section_Critique` est une **boucle** « tant que non (C) » qui teste des variables indiquant si un processus est en SC. Le processus **consomme du processeur** pour rien pendant qu'il attend."
+        },
+        {
+          "q": "Qu'est-ce que l'**attente passive** ?",
+          "r": "Le processus passe à l'état **endormi** (bloqué) dans une **file**, et n'est **réveillé** que lorsqu'il est autorisé à entrer en section critique. Le processeur est libéré pour les autres."
+        },
+        {
+          "q": "Les solutions au problème de la section critique citées en cours.",
+          "r": "**Matérielles** : inhibition des interruptions, instruction **Test and Set**. **Logicielles** : les **sémaphores**, outils mis à disposition des utilisateurs par le système d'exploitation."
+        },
+        {
+          "q": "Définition d'un **sémaphore** (Dijkstra, 1965).",
+          "r": "Un **type abstrait** (un compteur, plus une file de processus bloqués pour l'attente passive) qui, sauf pour son **initialisation**, n'est accessible que par **deux opérations atomiques et mutuellement exclusives** : `wait(S)` = **P(S)** et `signal(S)` = **V(S)**."
+        },
+        {
+          "q": "Que signifient **P** et **V** ?",
+          "r": "**P** (*proberen*, tester) = `wait` : **demander** un élément de la ressource (attend s'il n'y en a plus). **V** (*verhogen*, incrémenter) = `signal` : **libérer** un élément de la ressource."
+        },
+        {
+          "q": "`wait(S)` et `signal(S)` dans la diapo 14 (attente active).",
+          "r": "```text\nwait(S) :   while S <= 0 { } ;\n            S = S - 1\nsignal(S) : S = S + 1\n```\nLe test et la décrémentation doivent être **atomiques**."
+        },
+        {
+          "q": "`wait(S)` et `signal(S)` en **attente passive**.",
+          "r": "`wait` : si S > 0, S = S − 1 ; sinon le processus est **mis dans la file de S et endormi**.\n`signal` : si la file n'est pas vide, **réveiller un processus** (il franchit son `wait`) ; sinon S = S + 1."
+        },
+        {
+          "q": "Que représente la **valeur** d'un sémaphore (convention du cours) ?",
+          "r": "Le **nombre de processus qui peuvent encore franchir `wait` sans se bloquer** (nombre d'éléments de ressource disponibles). Elle n'est **jamais négative** : à 0, un `wait` bloque."
+        },
+        {
+          "q": "Quelle **valeur initiale** pour un sémaphore de mutex ? de ressource à N accès ? de synchronisation ?",
+          "r": "**1** pour l'exclusion mutuelle (mutex), **N** pour laisser N processus utiliser la ressource à la fois, **0** pour attendre un événement (« X avant Y »)."
+        },
+        {
+          "q": "Convention à **compteur négatif** (manuels) : que signifie S = −3 ?",
+          "r": "Que **3 processus sont bloqués** dans la file de S. Dans cette convention, `wait` fait S − 1 puis bloque si S < 0, et `signal` fait S + 1 puis réveille un processus si S ≤ 0. Les blocages sont les mêmes que dans la convention du cours, seules les valeurs affichées changent."
+        },
+        {
+          "q": "Schéma d'un **mutex** pour N processus.",
+          "r": "```text\nSemaphore exm = 1;\nrepeat\n    wait(exm);\n    Section Critique\n    signal(exm);\n    Section Restante\nforever\n```\nLe premier qui fait `wait` entre (exm = 0), les autres sont bloqués ; chaque `signal` débloque **un seul** processus."
+        },
+        {
+          "q": "Comment imposer que S1 (dans P1) s'exécute **avant** S2 (dans P2) ?",
+          "r": "Un sémaphore `Synch` **initialisé à 0** :\n```text\nP1 : S1; signal(Synch);      P2 : wait(Synch); S2;\n```\nSi P2 arrive le premier, il se bloque jusqu'au `signal` de P1."
+        },
+        {
+          "q": "L'**alternance forcée** HI / HO : sémaphores et code.",
+          "r": "`S1 = 1`, `S2 = 0`. HI : `S1.wait(); printf(\"HI\"); S2.signal();` ; HO : `S2.wait(); printf(\"HO\"); S1.signal();`. Affiche toujours **HI HO HI HO…**. Avec S1 = S2 = 0 : interblocage."
+        },
+        {
+          "q": "Producteur/consommateur : les **trois règles** pour ne perdre aucun message.",
+          "r": "1. Le producteur ne produit pas si le tampon est **plein**.\n2. Le consommateur ne retire pas si le tampon est **vide**.\n3. Producteur et consommateur ne travaillent **jamais dans la même case**."
+        },
+        {
+          "q": "Producteur/consommateur : quels sémaphores, avec quelles **valeurs initiales** ?",
+          "r": "**VIDE = N** (cases libres), **PLEIN = 0** (cases pleines), **S = 1** (exclusion mutuelle sur le tampon). VIDE et PLEIN sont des sémaphores de **synchronisation** : ils ne font pas l'exclusion mutuelle."
+        },
+        {
+          "q": "Code du **producteur** et du **consommateur** (cours, corrigé).",
+          "r": "```text\nProducteur : produire v; wait(VIDE); wait(S);\n             b[in] = v; in = (in + 1) mod N;\n             signal(S); signal(PLEIN);\nConsommateur : wait(PLEIN); wait(S);\n               w = b[out]; out = (out + 1) mod N;\n               signal(S); signal(VIDE); consommer w;\n```"
+        },
+        {
+          "q": "Pourquoi faut-il faire `wait(VIDE)` (ou `wait(PLEIN)`) **avant** `wait(S)` ?",
+          "r": "Sinon un processus peut **se bloquer en gardant S** : par exemple le consommateur prend S puis attend PLEIN (tampon vide) ; le producteur ne peut plus entrer pour déposer : **interblocage**. L'ordre des `signal`, lui, n'a pas d'importance."
+        },
+        {
+          "q": "Lecteurs/rédacteurs : qui exclut qui ?",
+          "r": "Un **rédacteur** exclut les **rédacteurs** et les **lecteurs** (il accède toujours seul). Un **lecteur** exclut les **rédacteurs** mais **pas les autres lecteurs** : écriture seule, lectures simultanées."
+        },
+        {
+          "q": "Lecteurs/rédacteurs : variables, sémaphores et valeurs initiales.",
+          "r": "`n_lec = 0` : nombre de lecteurs en train de lire. `exm = 1` : protège la mise à jour de `n_lec`. `wrt = 1` : exclusion mutuelle entre rédacteurs et lecteurs."
+        },
+        {
+          "q": "Code du **lecteur** (solution du cours).",
+          "r": "```text\nwait(exm); n_lec++; if (n_lec == 1) wait(wrt); signal(exm);\nLECTURE\nwait(exm); n_lec--; if (n_lec == 0) signal(wrt); signal(exm);\n```\nLe **premier** lecteur bloque les rédacteurs, le **dernier** les libère. Le rédacteur fait `wait(wrt); ÉCRITURE; signal(wrt);`."
+        },
+        {
+          "q": "Pourquoi la solution lecteurs/rédacteurs du cours peut-elle affamer les rédacteurs ?",
+          "r": "Les lecteurs sont prioritaires : tant qu'au moins un lecteur lit, les nouveaux entrent directement. Si les lecteurs se relaient, `n_lec` ne revient **jamais à 0** et le rédacteur bloqué sur `wrt` attend indéfiniment (**famine**)."
+        },
+        {
+          "q": "Correspondance entre le cours et l'API **POSIX**.",
+          "r": "`sem_t S;` · `Init(S, v)` → `sem_init(&S, 0, v)` · `wait(S)` → `sem_wait(&S)` · `signal(S)` → `sem_post(&S)` · mutex → `pthread_mutex_lock(&m)` / `pthread_mutex_unlock(&m)`. Attention : `sem_init` n'est pas implémenté sur macOS."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Exemple `echo` du cours : P1 et P2 partagent `static char a`. P1 exécute `cin >> a` (il tape `x`) puis est interrompu ; P2 exécute `echo()` au complet (il tape `y`). Qu'affiche P1 à la reprise ?",
+          "choix": [
+            "`x`",
+            "Rien : P1 est bloqué jusqu'à la fin de P2",
+            "`y`",
+            "`x` puis `y`"
+          ],
+          "bonne": 2,
+          "explication": "`a` est **partagée** : le `cin` de P2 a écrasé le `x` de P1, donc P1 affiche **`y`** (vérifié par simulation). `x` serait la bonne réponse si `a` était protégée par une section critique ou propre à chaque processus. P1 n'est pas bloqué : aucun mécanisme de synchronisation n'est utilisé, il a juste perdu le processeur. Et `cout << a` n'affiche qu'**un** caractère."
+        },
+        {
+          "q": "Le compte 1233 contient 1000 €. P0 exécute `crediter_compte(1233, 1000)` et P1 `crediter_compte(1233, 500)` (lire, ajouter, écrire), **sans protection**. Quels soldes finaux sont possibles ?",
+          "choix": [
+            "2500 seulement",
+            "1500, 2000 ou 2500",
+            "1500 ou 2000 seulement",
+            "1000, 1500, 2000 ou 2500"
+          ],
+          "bonne": 1,
+          "explication": "Si l'un des crédits se fait entièrement avant l'autre : **2500**. Si les deux lectures ont lieu avant les écritures, le dernier qui écrit l'emporte : **2000** (crédit de 500 perdu) ou **1500** (crédit de 1000 perdu). Sur les 20 entrelacements : 2 donnent 2500, 9 donnent 2000, 9 donnent 1500 (vérifié). « 2500 seulement » ignore la condition de course ; « 1500 ou 2000 seulement » oublie les deux ordres séquentiels ; 1000 est impossible, car le dernier qui écrit ajoute toujours son montant."
+        },
+        {
+          "q": "P1 exécute S1 puis S2, P2 exécute S3 puis S4, sans synchronisation. Combien de séquences d'exécution sont possibles ?",
+          "choix": [
+            "24",
+            "4",
+            "2",
+            "6"
+          ],
+          "bonne": 3,
+          "explication": "On choisit les 2 positions de S1 et S2 parmi 4, l'ordre interne étant imposé : \\( \\binom{4}{2} = \\) **6** (la liste de la diapo 4, vérifiée). 24 = 4! compte aussi les ordres où S2 passe avant S1, impossibles. 2 est le nombre de séquences quand les deux blocs sont protégés par un mutex. 4 ne correspond à rien."
+        },
+        {
+          "q": "Même P1 (S1, S2) et P2 (S3, S4), mais chaque bloc est encadré par `wait(ex)` … `signal(ex)` avec `ex = 1`. Combien de séquences restent possibles ?",
+          "choix": [
+            "2",
+            "1",
+            "6",
+            "0 : interblocage"
+          ],
+          "bonne": 0,
+          "explication": "Les blocs ne peuvent plus se mélanger : il reste **S1 S2 S3 S4** et **S3 S4 S1 S2** (vérifié). « 1 » serait vrai si l'on imposait aussi l'ordre entre P1 et P2 (c'est le rôle des sémaphores `a` et `b` initialisés à 0 dans la diapo 9). 6 est le cas sans protection. Il n'y a pas d'interblocage : chacun fait `signal(ex)` en sortant."
+        },
+        {
+          "q": "Quelle propriété d'une solution à l'exclusion mutuelle énonce : « un processus hors de sa section critique et hors du protocole ne doit pas empêcher un autre d'entrer » ?",
+          "choix": [
+            "L'absence de famine",
+            "L'absence de blocage",
+            "La condition de progression",
+            "L'exclusion mutuelle"
+          ],
+          "bonne": 2,
+          "explication": "C'est la **condition de progression** (propriété 3 du cours). L'**absence de famine** parle d'une borne sur le nombre de fois où les autres passent avant un demandeur. L'**absence de blocage** exige qu'un demandeur entre en un temps fini quand personne n'est en SC. L'**exclusion mutuelle** dit qu'au plus un processus est en SC."
+        },
+        {
+          "q": "Qu'est-ce qui caractérise l'**attente active** ?",
+          "choix": [
+            "Le processus est endormi dans la file du sémaphore",
+            "Le processus boucle en testant une condition, et consomme du processeur",
+            "Le processus est suspendu et recopié sur disque",
+            "Le processus est détruit puis recréé"
+          ],
+          "bonne": 1,
+          "explication": "En attente active, `entrer_Section_Critique` est une **boucle** « tant que non (C) » : le processus **occupe le processeur** à tester (diapo 13). Être endormi dans une file, c'est l'**attente passive**. La suspension sur disque relève du swapping (chapitre Processus), sans rapport. Personne ne détruit le processus."
+        },
+        {
+          "q": "Convention du cours (valeur jamais négative) : un processus exécute `wait(S)` alors que `S = 0`. Que se passe-t-il ?",
+          "choix": [
+            "Il est bloqué dans la file de S, et S reste à 0",
+            "S passe à −1 et le processus continue",
+            "S passe à 1 et le processus continue",
+            "Il entre en section critique, puis S passe à −1"
+          ],
+          "bonne": 0,
+          "explication": "À 0, aucune unité n'est disponible : le processus est **mis en attente** (bloqué) et **S reste à 0** (diapo 15 : « Mutex = 0, mise en attente »). « S passe à −1 » mélange les conventions : dans la convention à compteur négatif, S passerait bien à −1, mais le processus serait **bloqué**, pas autorisé à continuer. `wait` ne fait jamais monter S."
+        },
+        {
+          "q": "On veut que l'énoncé S1 de P1 s'exécute **avant** l'énoncé S2 de P2. Quel code convient ?",
+          "choix": [
+            "`Synch = 1` ; P1 : `S1; signal(Synch);` ; P2 : `wait(Synch); S2;`",
+            "`Synch = 0` ; P1 : `wait(Synch); S1;` ; P2 : `S2; signal(Synch);`",
+            "`Synch = 0` ; P1 : `S1; signal(Synch);` ; P2 : `wait(Synch); S2;`",
+            "`Synch = 0` ; P1 : `S1; wait(Synch);` ; P2 : `signal(Synch); S2;`"
+          ],
+          "bonne": 2,
+          "explication": "Sémaphore **à 0**, `signal` **après S1**, `wait` **avant S2** (diapo 18) : si P2 arrive le premier, il se bloque jusqu'au `signal` de P1. Avec `Synch = 1`, P2 passe son `wait` sans attendre et S2 peut précéder S1. La deuxième proposition impose l'ordre **inverse** (S2 avant S1). La dernière n'impose rien sur S2 : P2 fait `signal` puis S2 tout de suite."
+        },
+        {
+          "q": "Alternance HI / HO de la diapo 19, mais avec **S1 = 0 et S2 = 0**. Qu'affiche le programme ?",
+          "choix": [
+            "HI HO HI HO…",
+            "Rien : les deux processus se bloquent",
+            "HO HI HO HI…",
+            "HI et HO dans un ordre quelconque"
+          ],
+          "bonne": 1,
+          "explication": "HI commence par `S1.wait()` et HO par `S2.wait()` : les deux sémaphores valent 0, les deux processus se bloquent et personne ne fera jamais de `signal` : **interblocage**, rien ne s'affiche (vérifié). HI HO… correspond à S1 = 1, S2 = 0 (le cours) ; HO HI… à S1 = 0, S2 = 1 ; un ordre quelconque à S1 = S2 = 1."
+        },
+        {
+          "q": "Producteur/consommateur avec un tampon de N cases : valeurs initiales des sémaphores ?",
+          "choix": [
+            "VIDE = 0, PLEIN = N, S = 1",
+            "VIDE = N, PLEIN = 0, S = 0",
+            "VIDE = 1, PLEIN = 1, S = N",
+            "VIDE = N, PLEIN = 0, S = 1"
+          ],
+          "bonne": 3,
+          "explication": "Au départ, les **N cases sont vides** (VIDE = N), **aucune n'est pleine** (PLEIN = 0), et S est un **mutex** (1). Inverser VIDE et PLEIN ferait lire au consommateur des cases vides. S = 0 bloquerait tout le monde au premier `wait(S)`. La dernière combinaison ne correspond à aucune ressource."
+        },
+        {
+          "q": "Le consommateur exécute `wait(S)` **puis** `wait(PLEIN)` (ordre inversé). Le tampon est vide et le consommateur passe le premier. Que se passe-t-il ?",
+          "choix": [
+            "Interblocage : il attend PLEIN en gardant S, et le producteur se bloque sur `wait(S)`",
+            "Il lit une case vide",
+            "Rien de grave : l'ordre des `wait` n'a pas d'importance",
+            "Le producteur écrase un message non lu"
+          ],
+          "bonne": 0,
+          "explication": "Le consommateur prend S (S = 0) puis se bloque sur PLEIN = 0 **sans rendre S**. Le producteur passe `wait(VIDE)` mais se bloque sur `wait(S)` : il ne pourra jamais déposer le message attendu : **interblocage** (vérifié en simulation et avec de vrais threads). Il ne lit pas de case vide : il est bloqué avant. L'ordre des `wait` compte ; c'est celui des `signal` qui est indifférent. Aucun dépôt n'a lieu, donc aucun écrasement."
+        },
+        {
+          "q": "Dans le producteur, on écrit `signal(PLEIN)` **avant** `signal(S)` (ordre des deux `signal` inversé). Conséquence ?",
+          "choix": [
+            "Interblocage dès que le tampon est plein",
+            "Perte d'un message",
+            "Aucun problème : l'ordre des `signal` n'a pas d'importance",
+            "Le consommateur lit deux fois le même message"
+          ],
+          "bonne": 2,
+          "explication": "Un `signal` ne bloque jamais. Au pire, le consommateur réveillé par `signal(PLEIN)` attendra un court instant sur `wait(S)` que le producteur fasse `signal(S)` : le résultat est **correct** (vérifié sur tous les entrelacements). Les interblocages viennent de `wait` mal ordonnés, pas des `signal`. S protège toujours `in` et `out` : ni perte ni double lecture."
+        },
+        {
+          "q": "Le consommateur **oublie `signal(VIDE)`**. Tampon de N = 2 cases, le producteur veut envoyer 3 messages m1, m2, m3. Que se passe-t-il ?",
+          "choix": [
+            "Le consommateur reçoit les 3 messages",
+            "Interblocage avant le premier message",
+            "Le producteur écrase m1 avec m3",
+            "Le consommateur reçoit m1 et m2, puis les deux processus restent bloqués"
+          ],
+          "bonne": 3,
+          "explication": "Les cases vidées ne sont jamais rendues : VIDE passe de 2 à 0 et n'y remonte jamais. Le producteur dépose m1 et m2, puis se bloque sur `wait(VIDE)` ; le consommateur lit m1 et m2, puis se bloque sur `wait(PLEIN)` (vérifié). m3 n'est jamais déposé, donc les 3 messages ne peuvent pas être reçus. Les deux premiers dépôts réussissent, donc pas d'interblocage immédiat. VIDE empêche le producteur d'écrire dans une case pleine : pas d'écrasement."
+        },
+        {
+          "q": "Trace des diapos 28-29 (N = 2, VIDE = 2, PLEIN = 0). Le consommateur s'est bloqué sur `wait(PLEIN)` ; le producteur dépose m1 et fait `signal(PLEIN)`, puis dépose m2 et fait `signal(PLEIN)`, **avant** que le consommateur reprenne le processeur. Combien valent alors VIDE et PLEIN (convention du cours) ?",
+          "choix": [
+            "VIDE = 0, PLEIN = 2",
+            "VIDE = 1, PLEIN = 1",
+            "VIDE = 0, PLEIN = 1",
+            "VIDE = −1, PLEIN = 1"
+          ],
+          "bonne": 2,
+          "explication": "Deux `wait(VIDE)` : VIDE = **0**. Le premier `signal(PLEIN)` a **réveillé le consommateur** (qui franchit son `wait`) sans incrémenter PLEIN ; seul le second fait monter PLEIN à **1** (vérifié). Il y a pourtant 2 cases pleines : l'une est déjà « réservée » par le consommateur réveillé. PLEIN = 2 oublie ce réveil ; VIDE = 1 oublie le second dépôt ; une valeur négative n'existe pas dans la convention du cours."
+        },
+        {
+          "q": "Lecteurs/rédacteurs : à quoi sert le sémaphore `exm` ?",
+          "choix": [
+            "À protéger la variable `n_lec`, modifiée par tous les lecteurs",
+            "À exclure les rédacteurs entre eux",
+            "À compter les lecteurs",
+            "À bloquer les lecteurs pendant une écriture"
+          ],
+          "bonne": 0,
+          "explication": "`exm` est un **mutex** qui protège la SC où `n_lec` est mis à jour (diapo 35) : sans lui, deux lecteurs pourraient modifier `n_lec` en même temps (condition de course). Exclure les rédacteurs entre eux et bloquer les lecteurs pendant une écriture, c'est le rôle de **`wrt`**. Compter les lecteurs, c'est le rôle de la **variable** `n_lec`, pas d'un sémaphore."
+        },
+        {
+          "q": "Dans la solution lecteurs/rédacteurs du cours, quels lecteurs utilisent le sémaphore `wrt` ?",
+          "choix": [
+            "Tous les lecteurs, à l'entrée et à la sortie",
+            "Le premier fait `wait(wrt)` et `signal(wrt)`",
+            "Aucun : seuls les rédacteurs utilisent `wrt`",
+            "Le premier fait `wait(wrt)`, le dernier fait `signal(wrt)`"
+          ],
+          "bonne": 3,
+          "explication": "`if (n_lec == 1) wait(wrt)` : seul le **premier** lecteur bloque les rédacteurs ; `if (n_lec == 0) signal(wrt)` : seul le **dernier** les libère. Si tous les lecteurs faisaient `wait(wrt)`, le deuxième se bloquerait en gardant `exm` et on obtiendrait un interblocage (vérifié). Le premier lecteur ne rend pas `wrt` s'il n'est pas aussi le dernier. Sans `wrt` côté lecteurs, un rédacteur pourrait écrire pendant une lecture."
+        },
+        {
+          "q": "Diapo 40 : R1 écrit. L1 arrive, fait `wait(exm)`, passe `n_lec` à 1 et se bloque sur `wait(wrt)`. Puis L2 arrive. Sur quoi L2 se bloque-t-il ?",
+          "choix": [
+            "Sur `wrt`",
+            "Sur `exm`",
+            "Sur rien : il lit tout de suite",
+            "Sur `n_lec`"
+          ],
+          "bonne": 1,
+          "explication": "L1 s'est bloqué sur `wrt` **sans rendre `exm`** (il n'a pas encore fait `signal(exm)`). L2 commence par `wait(exm)` : `exm = 0`, il se bloque donc sur **`exm`** (vérifié). Il n'atteint jamais le test sur `n_lec`, et seul le premier lecteur ferait `wait(wrt)`. Il ne peut pas lire : un rédacteur écrit. `n_lec` est une variable, pas un sémaphore : on ne se bloque pas dessus."
+        },
+        {
+          "q": "Dans la solution lecteurs/rédacteurs du cours, qui risque la **famine** ?",
+          "choix": [
+            "Les rédacteurs",
+            "Les lecteurs",
+            "Personne",
+            "Le premier lecteur"
+          ],
+          "bonne": 0,
+          "explication": "Les lecteurs sont prioritaires : tant qu'un lecteur lit, les suivants entrent directement. Si des lecteurs se relaient, `n_lec` ne revient jamais à 0 et un **rédacteur** bloqué sur `wrt` attend indéfiniment (vérifié). Un lecteur, lui, n'attend que la fin d'**une** écriture. « Personne » est faux : la propriété d'absence de famine n'est pas garantie. Le premier lecteur attend au plus la fin de l'écriture en cours."
+        },
+        {
+          "q": "En POSIX, quelle fonction correspond à `signal(S)` (V) ?",
+          "choix": [
+            "`sem_wait(&S)`",
+            "`sem_post(&S)`",
+            "`sem_init(&S, 0, 1)`",
+            "`pthread_mutex_lock(&m)`"
+          ],
+          "bonne": 1,
+          "explication": "`sem_post` **incrémente** le sémaphore ou réveille un thread en attente : c'est **V**. `sem_wait` est **P** (`wait`). `sem_init` est l'**initialisation** (`Init(S, 1)`). `pthread_mutex_lock` correspond au `wait` d'un mutex ; le `signal` d'un mutex est `pthread_mutex_unlock`."
+        },
+        {
+          "q": "Convention à **compteur négatif** (`wait` : S − 1 puis blocage si S < 0). `exm = 1`, et trois processus font `wait(exm)` l'un après l'autre, sans qu'aucun ne sorte. Quelles valeurs prend `exm` ?",
+          "choix": [
+            "0, 0, 0",
+            "1, 0, −1",
+            "0, −1, −2",
+            "0, 1, 2"
+          ],
+          "bonne": 2,
+          "explication": "1 − 1 = **0** (le premier entre), puis **−1** et **−2** : les deux suivants sont bloqués, et −2 signifie **2 processus en attente** (vérifié). « 0, 0, 0 » est la suite dans la **convention du cours**, où la valeur ne descend pas sous 0. « 1, 0, −1 » oublie que le premier `wait` décrémente déjà. Un `wait` ne fait jamais monter la valeur."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Entrelacements et section critique",
+          "niveau": 1,
+          "enonce": "Deux processus s'exécutent en parallèle : P1 exécute S1 puis S2, P2 exécute S3 puis S4.\n\n1. Donne toutes les séquences d'exécution possibles. Combien y en a-t-il ?\n2. On encadre chaque bloc par un mutex `ex` initialisé à 1 :\n\n   ```text\n   P1 : wait(ex); S1; S2; signal(ex);        P2 : wait(ex); S3; S4; signal(ex);\n   ```\n\n   Quelles séquences restent possibles ?\n\n3. On remplace le mutex par deux sémaphores `a` et `b` initialisés à 0 (diapo 9) :\n\n   ```text\n   P1 : S1; signal(a); wait(b); S2;          P2 : wait(a); S3; S4; signal(b);\n   ```\n\n   Quelles séquences restent possibles ? Justifie.\n\n4. Combien d'entrelacements y aurait-il, sans synchronisation, avec 3 instructions dans chaque processus ?",
+          "correction": "1. Chaque processus garde son ordre interne (S1 avant S2, S3 avant S4). On obtient **6** séquences :\n```text\nS1 S2 S3 S4    S1 S3 S2 S4    S1 S3 S4 S2\nS3 S1 S2 S4    S3 S1 S4 S2    S3 S4 S1 S2\n```\n2. Un seul processus à la fois peut être entre son `wait(ex)` et son `signal(ex)` : les blocs ne se mélangent plus. Il reste **S1 S2 S3 S4** (P1 prend `ex` le premier) et **S3 S4 S1 S2** (P2 le prend le premier).\n\n3. Une seule séquence : **S1 S3 S4 S2**.\n- S3 est précédé de `wait(a)`, et `a` ne passe à 1 qu'après `signal(a)`, donc après S1 : **S1 avant S3**.\n- S2 est précédé de `wait(b)`, et `b` ne passe à 1 qu'après `signal(b)`, donc après S4 : **S4 avant S2**.\n- Avec S1 avant S2 et S3 avant S4, il ne reste que S1 S3 S4 S2.\n\n4. On choisit les 3 positions de P1 parmi 6 : \\( \\binom{6}{3} = 20 \\) entrelacements.\n\nToutes ces réponses ont été vérifiées en énumérant les entrelacements par programme."
+        },
+        {
+          "titre": "Le compte bancaire",
+          "niveau": 1,
+          "enonce": "Le compte 1233 contient 1000 €. Deux processus créditent le compte en même temps :\n```text\nP0 : crediter_compte(1233, 1000)          P1 : crediter_compte(1233, 500)\n1. solde = lire_dans_fichier(1233)        1. solde = lire_dans_fichier(1233)\n2. solde = solde + 1000                   2. solde = solde + 500\n3. ecrire_dans_fichier(1233, solde)       3. ecrire_dans_fichier(1233, solde)\n```\n`solde` est une variable locale à chaque processus ; le fichier est partagé.\n\n1. Quel solde final attend-on ?\n2. Donne un entrelacement qui aboutit à 2000 €, puis un autre qui aboutit à 1500 €.\n3. Sur les 20 entrelacements possibles, combien donnent le bon résultat ?\n4. Quelle est la ressource critique ? Où est la section critique ? Corrige le code avec un sémaphore.\n5. Si les deux processus se contentaient de **lire** le solde, y aurait-il un problème ?",
+          "correction": "1. 1000 + 1000 + 500 = **2500 €**.\n\n2. **Résultat 2000 €** (le crédit de 500 est perdu) :\n\n| Étape | Processus | Instruction | `solde` de P0 | `solde` de P1 | Fichier |\n|---|---|---|---|---|---|\n| 1 | P1 | lire | | 1000 | 1000 |\n| 2 | P0 | lire | 1000 | 1000 | 1000 |\n| 3 | P1 | + 500 | 1000 | 1500 | 1000 |\n| 4 | P1 | écrire | 1000 | 1500 | 1500 |\n| 5 | P0 | + 1000 | 2000 | 1500 | 1500 |\n| 6 | P0 | écrire | 2000 | 1500 | **2000** |\n\n**Résultat 1500 €** (le crédit de 1000 est perdu) : P0 lit, P1 lit, P0 ajoute et écrit 2000, puis P1 ajoute et écrit **1500**. Dans les deux cas, les deux processus ont lu **l'ancien solde** et le dernier qui écrit efface le travail de l'autre.\n\n3. **2 seulement** : P0 entièrement avant P1, ou P1 entièrement avant P0. Les 18 autres donnent 2000 (9 cas) ou 1500 (9 cas). Vérifié en énumérant les 20 entrelacements.\n\n4. La ressource critique est l'**enregistrement du compte 1233 dans le fichier**. La section critique est la suite **lire, ajouter, écrire** : elle doit s'exécuter sans entrelacement. Avec un mutex `m` initialisé à 1, le même code pour les deux processus :\n```text\ncrediter_compte(compte, montant) :\n    wait(m);\n    solde = lire_dans_fichier(compte);\n    solde = solde + montant;\n    ecrire_dans_fichier(compte, solde);\n    signal(m);\n```\nVérifié : avec le mutex, les entrelacements donnent tous 2500.\n\n5. **Non** : le cours le rappelle, il n'y a pas de conflit si les accès ne sont qu'**en lecture**. Le problème vient d'accès en lecture **et** en écriture."
+        },
+        {
+          "titre": "Choisir les valeurs initiales",
+          "niveau": 1,
+          "enonce": "Pour chaque situation, indique combien de sémaphores il faut, leur rôle et leur **valeur initiale**.\n\n1. Cinq processus impriment sur la même imprimante, une impression à la fois.\n2. Un parking de 20 places : chaque voiture (un processus) doit obtenir une place pour entrer et la libère en sortant.\n3. P2 ne doit afficher un résultat qu'après que P1 l'a calculé.\n4. Un producteur et un consommateur communiquent par un tampon de 8 cases.\n5. Des lecteurs et des rédacteurs partagent un fichier (solution du cours).\n6. Pour le parking, que se passe-t-il si le sémaphore est initialisé à 0 ? À 21 ?",
+          "correction": "Règle : la valeur initiale est le **nombre d'éléments de ressource disponibles au départ**, c'est-à-dire le nombre de processus qui peuvent franchir `wait` sans se bloquer.\n\n1. Un **mutex** `imp = 1` : `wait(imp)` avant d'imprimer, `signal(imp)` après. L'imprimante est une ressource critique (un seul point d'accès).\n2. Un sémaphore `places = 20` : `wait(places)` à l'entrée, `signal(places)` à la sortie. C'est une ressource à 20 points d'accès : le 21e conducteur se bloque jusqu'au départ d'une voiture.\n3. Un sémaphore de synchronisation `fini = 0` : P1 fait `calcul; signal(fini);`, P2 fait `wait(fini); affichage;`.\n4. Trois sémaphores : **VIDE = 8** (cases libres), **PLEIN = 0** (cases pleines), **S = 1** (exclusion mutuelle sur le tampon).\n5. Deux sémaphores et un compteur : **`exm = 1`** (protège `n_lec`), **`wrt = 1`** (exclusion entre rédacteurs et lecteurs), et la variable **`n_lec = 0`**.\n6. À **0**, aucune voiture n'entre jamais : chaque `wait(places)` bloque et personne ne fera de `signal`. À **21**, le sémaphore laisse entrer **21** voitures pour 20 places : la contrainte du cours (utiliser la ressource « conformément à son nombre de points d'accès ») n'est plus respectée."
+        },
+        {
+          "titre": "Imposer un ordre d'exécution",
+          "niveau": 2,
+          "enonce": "Quatre processus exécutent chacun une instruction : P1 exécute A, P2 exécute B, P3 exécute C et P4 exécute D. On impose :\n- A doit être terminé avant que B **et** C commencent ;\n- D ne doit commencer qu'une fois B **et** C terminés.\n\n1. Dessine le graphe de précédence.\n2. Écris le code des quatre processus avec des sémaphores (donne leurs valeurs initiales).\n3. Quelles exécutions sont possibles ?\n4. Peut-on n'utiliser que **deux** sémaphores ?\n5. Un étudiant écrit, avec deux sémaphores, `P1 : A; signal(sA);` (un seul `signal`). Que se passe-t-il ?",
+          "correction": "1. Graphe de précédence :\n```mermaid\nflowchart LR\n  A[\"P1 : A\"] --> B[\"P2 : B\"]\n  A --> C[\"P3 : C\"]\n  B --> D[\"P4 : D\"]\n  C --> D\n```\n\n2. Méthode du cours : **un sémaphore à 0 par flèche**, `signal` après l'origine, `wait` avant la destination.\n```text\nSemaphore ab = 0, ac = 0, bd = 0, cd = 0;\nP1 : A; signal(ab); signal(ac);\nP2 : wait(ab); B; signal(bd);\nP3 : wait(ac); C; signal(cd);\nP4 : wait(bd); wait(cd); D;\n```\n\n3. **A B C D** et **A C B D** : B et C sont indépendants l'un de l'autre.\n\n4. **Oui** : `sA = 0` compte les autorisations données par A, `sD = 0` compte les fins de B et de C.\n```text\nP1 : A; signal(sA); signal(sA);      /* deux autorisations : une pour B, une pour C */\nP2 : wait(sA); B; signal(sD);\nP3 : wait(sA); C; signal(sD);\nP4 : wait(sD); wait(sD); D;          /* attend deux fins */\n```\n\n5. Un seul `signal(sA)` ne laisse passer **qu'un** des deux processus P2 ou P3. L'autre reste bloqué sur `wait(sA)`, ne fait jamais son `signal(sD)`, et P4 reste bloqué sur son second `wait(sD)` : on obtient seulement « A B » ou « A C », puis plus rien n'avance.\n\nLes versions des questions 2 et 4 et l'erreur de la question 5 ont été vérifiées sur tous les entrelacements."
+        },
+        {
+          "titre": "Alternance forcée à trois processus",
+          "niveau": 2,
+          "enonce": "En t'inspirant de l'exemple HI / HO du cours (diapo 19), écris trois processus PA, PB et PC qui bouclent et affichent respectivement `A`, `B` et `C`, de façon que la sortie soit **toujours** `ABCABCABC…`.\n\n1. Combien de sémaphores faut-il ? Avec quelles valeurs initiales ?\n2. Écris le code.\n3. Déroule les six premières opérations en supposant que PC, puis PB, puis PA demandent le processeur dans cet ordre.\n4. Que se passe-t-il si tous les sémaphores sont initialisés à 0 ?",
+          "correction": "1. **Trois** sémaphores, un par processus : « c'est ton tour ». `SA = 1` (A commence), `SB = 0`, `SC = 0`.\n\n2.\n```text\nSemaphore SA = 1, SB = 0, SC = 0;\nPA : LOOP  SA.wait();  printf(\"A\");  SB.signal();\nPB : LOOP  SB.wait();  printf(\"B\");  SC.signal();\nPC : LOOP  SC.wait();  printf(\"C\");  SA.signal();\n```\nChacun attend son tour, affiche, puis donne le tour au suivant. À tout instant, la somme SA + SB + SC vaut au plus 1 : un seul processus peut afficher.\n\n3.\n\n| # | Processus | Opération | SA | SB | SC | Affiché |\n|---|---|---|---|---|---|---|\n| 0 | | initialisation | 1 | 0 | 0 | |\n| 1 | PC | `SC.wait()` : bloqué | 1 | 0 | 0 | |\n| 2 | PB | `SB.wait()` : bloqué | 1 | 0 | 0 | |\n| 3 | PA | `SA.wait()` | 0 | 0 | 0 | |\n| 4 | PA | `printf(\"A\")` | 0 | 0 | 0 | A |\n| 5 | PA | `SB.signal()` : réveille PB | 0 | 0 | 0 | A |\n| 6 | PB | `printf(\"B\")`, puis `SC.signal()` : réveille PC | 0 | 0 | 0 | AB |\n\nPuis PC affiche C et fait `SA.signal()` (SA = 1, ou réveil de PA s'il attend déjà), et le cycle recommence.\n\n4. Les trois processus se bloquent sur leur premier `wait` et personne ne fait de `signal` : **interblocage**, rien ne s'affiche.\n\nVérifié sur tous les entrelacements de 3 tours : seule la sortie `ABCABCABC` est possible avec SA = 1, SB = SC = 0."
+        },
+        {
+          "titre": "Trace d'un producteur/consommateur",
+          "niveau": 2,
+          "enonce": "Producteur et consommateur du cours, avec un tampon de **N = 3** cases et les trois sémaphores :\n```text\nInit : VIDE = 3 ; PLEIN = 0 ; S = 1 ; in = 0 ; out = 0\n\nProducteur : wait(VIDE); wait(S); b[in] = v; in = (in + 1) mod 3; signal(S); signal(PLEIN);\nConsommateur : wait(PLEIN); wait(S); w = b[out]; out = (out + 1) mod 3; signal(S); signal(VIDE);\n```\nScénario :\n1. le consommateur démarre le premier ;\n2. le producteur dépose m1, m2 et m3 sans être interrompu, puis essaie de déposer m4 ;\n3. le consommateur retire alors deux messages ;\n4. le producteur termine le dépôt de m4.\n\nQuestions :\n1. Dresse le tableau de la trace (VIDE, PLEIN, S, contenu des cases, `in`, `out`, processus bloqués). Tu peux regrouper `wait(S); dépôt; signal(S)` sur une ligne.\n2. Donne l'état final. Quel message le consommateur lira-t-il ensuite ?\n3. Vérifie la relation entre VIDE, PLEIN et N quand aucun processus n'est au milieu d'un dépôt ou d'un retrait.",
+          "correction": "1. Convention du cours (valeurs jamais négatives) :\n\n| # | Processus | Opération | VIDE | PLEIN | S | b[0] | b[1] | b[2] | in | out | Remarque |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| 0 | | initialisation | 3 | 0 | 1 | | | | 0 | 0 | |\n| 1 | Cons | `wait(PLEIN)` | 3 | 0 | 1 | | | | 0 | 0 | PLEIN = 0 : **consommateur bloqué** |\n| 2 | Prod | `wait(VIDE)` | 2 | 0 | 1 | | | | 0 | 0 | |\n| 3 | Prod | `wait(S)`, dépôt de m1, `signal(S)` | 2 | 0 | 1 | m1 | | | 1 | 0 | |\n| 4 | Prod | `signal(PLEIN)` | 2 | 0 | 1 | m1 | | | 1 | 0 | **réveille le consommateur** (PLEIN reste à 0) |\n| 5 | Prod | `wait(VIDE)`, dépôt de m2, `signal(PLEIN)` | 1 | 1 | 1 | m1 | m2 | | 2 | 0 | |\n| 6 | Prod | `wait(VIDE)`, dépôt de m3, `signal(PLEIN)` | 0 | 2 | 1 | m1 | m2 | m3 | 0 | 0 | tampon plein |\n| 7 | Prod | `wait(VIDE)` | 0 | 2 | 1 | m1 | m2 | m3 | 0 | 0 | VIDE = 0 : **producteur bloqué** |\n| 8 | Cons | `wait(S)`, retrait de b[0], `signal(S)` | 0 | 2 | 1 | | m2 | m3 | 0 | 1 | reçoit m1 |\n| 9 | Cons | `signal(VIDE)` | 0 | 2 | 1 | | m2 | m3 | 0 | 1 | **réveille le producteur** (VIDE reste à 0) |\n| 10 | Cons | `wait(PLEIN)`, retrait de b[1], `signal(VIDE)` | 1 | 1 | 1 | | | m3 | 0 | 2 | reçoit m2 |\n| 11 | Prod | `wait(S)`, dépôt de m4 dans b[0], `signal(S)` | 1 | 1 | 1 | m4 | | m3 | 1 | 2 | |\n| 12 | Prod | `signal(PLEIN)` | 1 | 2 | 1 | m4 | | m3 | 1 | 2 | |\n\nÀ l'étape 8, le consommateur reprend là où il avait été réveillé (étape 4) : il a déjà franchi son `wait(PLEIN)`. À l'étape 11, le producteur reprend après son `wait(VIDE)` de l'étape 7.\n\n2. État final : **VIDE = 1, PLEIN = 2, S = 1**, tampon `[m4, –, m3]`, `in = 1`, `out = 2`. Le consommateur lira ensuite **m3** (case `out = 2`), puis **m4** : l'ordre FIFO m1, m2, m3, m4 est respecté grâce au tampon circulaire.\n\n3. **VIDE + PLEIN = N** : 1 + 2 = 3. Pendant une opération, la somme peut valoir N − 1 (une case « réservée » entre le `wait` et le `signal`), et un processus réveillé « emporte » une unité sans faire monter le compteur (étapes 4 et 9).\n\nTrace vérifiée par simulation."
+        },
+        {
+          "titre": "Trace lecteurs/rédacteurs",
+          "niveau": 2,
+          "enonce": "On utilise la solution lecteurs/rédacteurs du cours (`n_lec = 0`, `exm = 1`, `wrt = 1`). Scénario :\n1. le rédacteur R1 commence à écrire ;\n2. pendant qu'il écrit, le lecteur L1 arrive, puis le lecteur L2 ;\n3. R1 termine son écriture ;\n4. pendant que L1 et L2 lisent, le rédacteur R2 arrive ;\n5. L1 termine sa lecture, puis L2 termine la sienne.\n\nQuestions :\n1. Dresse la trace : valeurs de `exm`, `wrt`, `n_lec` et files d'attente après chaque opération.\n2. Sur quel sémaphore L2 est-il bloqué à l'étape 2 ? Pourquoi ?\n3. Qui réveille R2, et à quel moment R2 peut-il écrire ?",
+          "correction": "1. Convention du cours :\n\n| # | Processus | Opération | exm | wrt | n_lec | Files d'attente | Remarque |\n|---|---|---|---|---|---|---|---|\n| 0 | | initialisation | 1 | 1 | 0 | | |\n| 1 | R1 | `wait(wrt)` | 1 | 0 | 0 | | R1 écrit |\n| 2 | L1 | `wait(exm)`, `n_lec++` | 0 | 0 | 1 | | L1 est le premier lecteur |\n| 3 | L1 | `wait(wrt)` | 0 | 0 | 1 | wrt : L1 | **L1 bloqué, il garde `exm`** |\n| 4 | L2 | `wait(exm)` | 0 | 0 | 1 | exm : L2 ; wrt : L1 | **L2 bloqué sur `exm`** |\n| 5 | R1 | fin d'écriture, `signal(wrt)` | 0 | 0 | 1 | exm : L2 | réveille L1 |\n| 6 | L1 | `signal(exm)`, puis lecture | 0 | 0 | 1 | | réveille L2 |\n| 7 | L2 | `n_lec++` (pas de `wait(wrt)`), `signal(exm)`, puis lecture | 1 | 0 | 2 | | L1 et L2 lisent ensemble |\n| 8 | R2 | `wait(wrt)` | 1 | 0 | 2 | wrt : R2 | **R2 bloqué** : des lecteurs lisent |\n| 9 | L1 | fin de lecture, `wait(exm)`, `n_lec--`, `signal(exm)` | 1 | 0 | 1 | wrt : R2 | pas le dernier : pas de `signal(wrt)` |\n| 10 | L2 | fin de lecture, `wait(exm)`, `n_lec--` | 0 | 0 | 0 | wrt : R2 | L2 est le dernier |\n| 11 | L2 | `signal(wrt)`, `signal(exm)` | 1 | 0 | 0 | | **réveille R2**, qui écrit |\n| 12 | R2 | fin d'écriture, `signal(wrt)` | 1 | 1 | 0 | | état initial retrouvé |\n\n2. Sur **`exm`**. L1 a fait `wait(exm)` puis s'est bloqué sur `wait(wrt)` **avant** son `signal(exm)` : il garde `exm`. L2 commence par `wait(exm)` et se bloque donc dessus, sans même atteindre le test sur `n_lec`. C'est voulu : quand L1 entrera, L2 le suivra immédiatement (« les suivants entrent librement »).\n\n3. R2 est réveillé par le **dernier lecteur**, L2, quand `n_lec` revient à 0 (étape 11). Il écrit alors seul, une fois **toutes** les lectures terminées.\n\nTrace vérifiée par simulation (réveils dans l'ordre d'arrivée)."
+        },
+        {
+          "titre": "Le producteur/consommateur en C",
+          "niveau": 2,
+          "enonce": "Voici le producteur/consommateur du cours écrit avec l'API POSIX (Linux) :\n```c\n#include <stdio.h>\n#include <pthread.h>\n#include <semaphore.h>\n\n#define N 5                 /* taille du tampon */\n#define NB 20               /* nombre de messages */\n\nint tampon[N];\nint in = 0, out = 0;\nsem_t vide, plein;\npthread_mutex_t S = PTHREAD_MUTEX_INITIALIZER;\n\nvoid *producteur(void *arg)\n{\n    for (int v = 1; v <= NB; v++) {\n        sem_wait(&vide);\n        pthread_mutex_lock(&S);\n        tampon[in] = v;\n        in = (in + 1) % N;\n        pthread_mutex_unlock(&S);\n        sem_post(&plein);\n    }\n    return NULL;\n}\n\nvoid *consommateur(void *arg)\n{\n    for (int k = 0; k < NB; k++) {\n        sem_wait(&plein);\n        pthread_mutex_lock(&S);\n        int w = tampon[out];\n        out = (out + 1) % N;\n        pthread_mutex_unlock(&S);\n        sem_post(&vide);\n        printf(\"consommé %d\\n\", w);\n    }\n    return NULL;\n}\n\nint main(void)\n{\n    pthread_t p, c;\n    sem_init(&vide, 0, N);\n    sem_init(&plein, 0, 0);\n    pthread_create(&p, NULL, producteur, NULL);\n    pthread_create(&c, NULL, consommateur, NULL);\n    pthread_join(p, NULL);\n    pthread_join(c, NULL);\n    sem_destroy(&vide);\n    sem_destroy(&plein);\n    return 0;\n}\n```\n1. Associe chaque appel POSIX à l'opération du cours.\n2. Qu'affiche le programme ? L'affichage change-t-il d'une exécution à l'autre ?\n3. Pourquoi `in = (in + 1) % N;` et pas `In ++ mod N;` comme sur la diapo 27 ?\n4. Remplace le mutex POSIX par un sémaphore `sem_t S`. Quelle valeur initiale ?\n5. Un camarade sous macOS obtient des résultats incohérents. Pourquoi ?",
+          "correction": "1. Correspondance :\n\n| POSIX | Cours |\n|---|---|\n| `sem_init(&vide, 0, N)` | `Init(VIDE, N)` |\n| `sem_init(&plein, 0, 0)` | `Init(PLEIN, 0)` |\n| `sem_wait(&vide)` / `sem_wait(&plein)` | `wait(VIDE)` / `wait(PLEIN)` |\n| `pthread_mutex_lock(&S)` / `pthread_mutex_unlock(&S)` | `wait(S)` / `signal(S)` |\n| `sem_post(&plein)` / `sem_post(&vide)` | `signal(PLEIN)` / `signal(VIDE)` |\n| `tampon[in] = v; in = (in + 1) % N;` | `append(v)` |\n| `w = tampon[out]; out = (out + 1) % N;` | `w = take()` |\n\nLe `0` de `sem_init` indique un sémaphore partagé entre les **threads** du processus.\n\n2. `consommé 1`, `consommé 2`, …, `consommé 20`, **toujours dans cet ordre** : le tampon est une file FIFO et il n'y a qu'un producteur et qu'un consommateur. Seul le moment où chaque ligne apparaît varie. Vérifié : 20 lignes identiques à chaque exécution.\n\n3. En C, `in++ % N` calcule `in % N` puis incrémente `in` **sans jamais le ramener à 0** : l'index dépasse N − 1 et le programme écrit hors du tableau. `mod N` sans parenthèses a le même défaut sur la diapo 26 (`i + 1modN` = `i + 1`). Il faut **`(in + 1) % N`** ; et `In` n'est pas la même variable que `in` (le C distingue les majuscules).\n\n4. `sem_t S;` puis **`sem_init(&S, 0, 1);`** (mutex = sémaphore initialisé à 1), et `sem_wait(&S)` / `sem_post(&S)` à la place de `pthread_mutex_lock` / `unlock`. Testé avec 3 producteurs et 2 consommateurs : chaque message est reçu exactement une fois.\n\n5. **macOS n'implémente pas `sem_init`** : l'appel renvoie −1 avec l'erreur « Function not implemented », les sémaphores ne sont pas initialisés et `sem_wait` ne bloque plus. Lors d'un essai sur Mac, le programme a affiché `consommé 1` puis `consommé 17`, `18`, `19`, `20`, `16`… : des messages perdus ou lus plusieurs fois. Il faut tester sous Linux, ou utiliser des sémaphores nommés (`sem_open`), ou programmer un sémaphore avec `pthread_mutex` et `pthread_cond`. Ce programme a été vérifié de cette dernière façon. Pense aussi à **tester la valeur de retour** de `sem_init`."
+        },
+        {
+          "titre": "Trouver les erreurs",
+          "niveau": 3,
+          "enonce": "Un étudiant propose ce producteur/consommateur (tampon de N cases, `VIDE = N`, `PLEIN = 0`, `S = 1`) :\n```text\nProducteur                        Consommateur\nrepeat                            repeat\n    produire v;                       wait(S);\n    wait(VIDE);                       wait(PLEIN);\n    wait(S);                          w = b[out];\n    b[in] = v;                        out = (out + 1) mod N;\n    in = (in + 1) mod N;              signal(S);\n    signal(S);                        consommer w;\n    signal(PLEIN);                forever\nforever\n```\n1. Montre, par une trace, que ce programme peut se bloquer définitivement dès le début.\n2. On corrige uniquement l'ordre des `wait` du consommateur. Avec N = 2, le producteur veut envoyer m1, m2, m3. Que se passe-t-il ?\n3. Donne le code corrigé et énonce les deux règles à retenir.",
+          "correction": "1. Le consommateur démarre le premier, tampon vide :\n\n| # | Processus | Opération | VIDE | PLEIN | S | Bloqués |\n|---|---|---|---|---|---|---|\n| 0 | | initialisation | N | 0 | 1 | |\n| 1 | Cons | `wait(S)` | N | 0 | 0 | |\n| 2 | Cons | `wait(PLEIN)` | N | 0 | 0 | Cons (sur PLEIN), **il garde S** |\n| 3 | Prod | `wait(VIDE)` | N − 1 | 0 | 0 | Cons |\n| 4 | Prod | `wait(S)` | N − 1 | 0 | 0 | Cons, Prod (sur S) |\n\nLe consommateur attend un message que seul le producteur peut déposer, et le producteur attend S que seul le consommateur peut rendre : **interblocage**. Vérifié en simulation, et avec de vrais threads (le programme ne termine jamais).\n\n2. Il manque **`signal(VIDE)`** dans le consommateur : les cases vidées ne sont jamais rendues. VIDE passe de 2 à 0 après m1 et m2, puis le producteur se bloque sur `wait(VIDE)`. Le consommateur reçoit **m1 et m2**, puis se bloque sur `wait(PLEIN)`. Les deux processus restent bloqués et m3 n'est jamais envoyé (vérifié).\n\n3. Code corrigé (celui du cours) :\n```text\nConsommateur\nrepeat\n    wait(PLEIN);\n    wait(S);\n    w = b[out];\n    out = (out + 1) mod N;\n    signal(S);\n    signal(VIDE);\n    consommer w;\nforever\n```\nRègles :\n- **d'abord le `wait` de synchronisation (VIDE ou PLEIN), ensuite le `wait(S)`** : on ne se bloque jamais en gardant le mutex ;\n- **chaque ressource prise est rendue** : un `wait(VIDE)` chez le producteur correspond à un `signal(VIDE)` chez le consommateur, et inversement pour PLEIN.\n\nL'ordre des deux `signal` est, lui, sans importance."
+        },
+        {
+          "titre": "Rédacteurs sans famine (complément)",
+          "niveau": 3,
+          "enonce": "*Complément hors cours.* Dans la solution lecteurs/rédacteurs du cours, les rédacteurs peuvent souffrir de famine.\n\n1. Décris un scénario avec deux lecteurs L1, L2 et un rédacteur R1 où R1 n'écrit jamais.\n2. On ajoute un sémaphore `tour` initialisé à 1, que **tout le monde** doit franchir en arrivant :\n\n   ```text\n   Lecteur                                    Rédacteur\n   wait(tour);                                wait(tour);\n   wait(exm);                                 wait(wrt);\n       n_lec++; if (n_lec == 1) wait(wrt);    signal(tour);\n   signal(exm);                               ÉCRITURE\n   signal(tour);                              signal(wrt);\n   LECTURE\n   wait(exm);\n       n_lec--; if (n_lec == 0) signal(wrt);\n   signal(exm);\n   ```\n\n   L1 lit. R1 arrive, puis L2 arrive. Déroule la suite jusqu'à ce que L2 lise.\n\n3. Pourquoi R1 ne peut-il plus être doublé indéfiniment ?",
+          "correction": "1. L1 entre (`n_lec = 1`, il prend `wrt`). R1 arrive et se bloque sur `wait(wrt)`. L2 entre (`n_lec = 2`). L1 sort (`n_lec = 1`) puis revient (`n_lec = 2`) ; L2 sort (`n_lec = 1`) puis revient (`n_lec = 2`), et ainsi de suite. `n_lec` oscille entre 1 et 2 et **ne revient jamais à 0** : personne ne fait `signal(wrt)` et R1 attend indéfiniment. Vérifié par simulation sur plusieurs tours.\n\n2. Trace (convention du cours) :\n\n| # | Processus | Opération | tour | exm | wrt | n_lec | Files d'attente |\n|---|---|---|---|---|---|---|---|\n| 0 | L1 | a fini son entrée, lit | 1 | 1 | 0 | 1 | |\n| 1 | R1 | `wait(tour)` | 0 | 1 | 0 | 1 | |\n| 2 | R1 | `wait(wrt)` : bloqué, **garde `tour`** | 0 | 1 | 0 | 1 | wrt : R1 |\n| 3 | L2 | `wait(tour)` : bloqué | 0 | 1 | 0 | 1 | wrt : R1 ; tour : L2 |\n| 4 | L1 | fin de lecture, `wait(exm)`, `n_lec--` | 0 | 0 | 0 | 0 | wrt : R1 ; tour : L2 |\n| 5 | L1 | `signal(wrt)` : réveille R1, puis `signal(exm)` | 0 | 1 | 0 | 0 | tour : L2 |\n| 6 | R1 | `signal(tour)` : réveille L2, puis écrit | 0 | 1 | 0 | 0 | |\n| 7 | L2 | `wait(exm)`, `n_lec++`, `wait(wrt)` : bloqué | 0 | 0 | 0 | 1 | wrt : L2 |\n| 8 | R1 | fin d'écriture, `signal(wrt)` : réveille L2 | 0 | 0 | 0 | 1 | |\n| 9 | L2 | `signal(exm)`, `signal(tour)`, puis lecture | 1 | 1 | 0 | 1 | |\n\n3. Dès qu'un rédacteur a franchi `tour`, il le **garde** jusqu'à obtenir `wrt` : les lecteurs qui arrivent ensuite se bloquent sur `tour` et ne peuvent plus entrer devant lui. Les lecteurs déjà présents finissent, `n_lec` revient à 0 et le rédacteur passe. Si les files des sémaphores sont FIFO, personne n'attend indéfiniment.\n\nVérifié : sur tous les entrelacements (2 lecteurs faisant 2 tours, 2 rédacteurs), jamais de rédacteur en même temps qu'un autre processus, et aucun interblocage."
+        }
+      ]
+    },
+    {
+      "id": "memoire",
+      "titre": "Gestion de la mémoire centrale",
+      "resume": "Adresses logiques et physiques, MMU et liaison d'adresses, pagination (découpage des adresses, conversion, fragmentation), défaut de page, partage et protection, TLB, puis remplacement de pages : bit de modification, FIFO et anomalie de Belady.",
+      "seances": "Séquence 4",
+      "fiche": "06-memoire-centrale.md",
+      "ressources": [
+        "ressources/79/cours-6-gestion-memoire-centrale.pdf"
+      ],
+      "flashcards": [
+        {
+          "q": "Les **trois problèmes** que le système doit résoudre pour gérer la mémoire (cours).",
+          "r": "1. **Définir un espace d'adresses par processus** (chaque processus garde son indépendance).\n2. **Protéger les processus entre eux** (« chacun reste chez soi »).\n3. **Attribuer un espace de mémoire physique** et traduire les adresses logiques en adresses physiques."
+        },
+        {
+          "q": "Qu'est-ce que l'**espace d'adressage** d'un processus ? Quelles sont ses parties ?",
+          "r": "L'ensemble des adresses auxquelles le processus a accès pendant son exécution. Il contient au moins le **code**, les **données** et la **pile** d'exécution (plus le **tas** pour les allocations dynamiques). On l'appelle espace d'adresses **logiques** ou **virtuelles**."
+        },
+        {
+          "q": "**Adresse logique** et **adresse physique** ?",
+          "r": "**Logique (virtuelle)** : adresse vue par le processus, relative au début de son espace d'adressage (qui commence à 0).\n**Physique (réelle)** : adresse réellement envoyée à la mémoire centrale."
+        },
+        {
+          "q": "Rôle de la **MMU** ?",
+          "r": "*Memory Management Unit*, unité de gestion de la mémoire : composant **matériel** placé entre le processeur et la mémoire, qui **traduit les adresses logiques en adresses physiques**."
+        },
+        {
+          "q": "Les **trois moments** possibles de la liaison d'adresses.",
+          "r": "À la **compilation**, au **chargement**, à l'**exécution**."
+        },
+        {
+          "q": "Liaison **à la compilation** : condition, code produit, inconvénient, exemple.",
+          "r": "On connaît dès la compilation l'adresse où résidera le processus : le compilateur produit du **code absolu**. Si l'adresse de début change, il faut **recompiler**. Exemple du cours : les programmes **`.COM` de MS-DOS**."
+        },
+        {
+          "q": "Liaison **au chargement** ?",
+          "r": "L'adresse n'est pas connue à la compilation : le compilateur produit du **code translatable** et le **chargeur** fait la liaison finale. Si l'adresse de début change, il suffit de **recharger** le programme."
+        },
+        {
+          "q": "Liaison **à l'exécution** : quand ? avec quoi ?",
+          "r": "Quand le processus peut être **déplacé** en mémoire pendant son exécution. Il faut un **matériel spécial, la MMU**, qui traduit dynamiquement chaque adresse. La pagination repose sur cette liaison."
+        },
+        {
+          "q": "Quelle **contrainte** motive l'allocation non contiguë et la mémoire virtuelle ?",
+          "r": "La taille d'un processus doit pouvoir **dépasser la taille de la mémoire physique disponible**, même si l'on enlève tous les autres processus."
+        },
+        {
+          "q": "Principe de la **mémoire virtuelle** (Fotheringham, 1961) ?",
+          "r": "Le système garde en mémoire centrale **les parties utilisées** des processus et range le reste **sur disque**. Un processus peut alors être chargé dans des pages ou des segments **non contigus**."
+        },
+        {
+          "q": "**Pages** ou **segments** ?",
+          "r": "Système **paginé** : zones de **même taille** (pages). Système **segmenté** : zones de **taille variable** (segments). Les deux se combinent dans la **segmentation paginée** (des segments découpés en pages)."
+        },
+        {
+          "q": "Adresse logique **(b, d)** et calcul de l'adresse physique (diapo 13) ?",
+          "r": "**b** = numéro du bloc (page ou segment), **d** = déplacement dans le bloc. La table des blocs du processus donne l'adresse physique **b'** du début du bloc b, et l'adresse physique du mot vaut **r = b' + d**."
+        },
+        {
+          "q": "**Page** et **cadre de page** ?",
+          "r": "L'espace logique est découpé en **pages** de même taille, la mémoire physique en **cadres** (ou **cases**) de **la même taille que les pages**. Charger un programme, c'est placer ses pages dans **n'importe quels cadres libres**."
+        },
+        {
+          "q": "Espace logique de \\( 2^n \\) octets, pages de \\( 2^m \\) octets : comment découper une adresse logique ?",
+          "r": "Le **déplacement** est formé des **\\( m \\) bits de poids faible**, le **numéro de page** des **\\( n - m \\) bits de poids fort**. Il y a au plus \\( 2^{n-m} \\) pages. (La diapo 21 inverse \\( m \\) et \\( n \\) : c'est une coquille.)"
+        },
+        {
+          "q": "Formules de la **recherche d'une adresse** (taille de page c, adresse logique L, page p rangée dans le cadre y) ?",
+          "r": "p = L **div** c (quotient), d = L **mod** c (reste), L = p · c + d, et l'adresse physique vaut **P = y · c + d**."
+        },
+        {
+          "q": "Exemple du cours : pages de 4 Ko, la page virtuelle 3 est dans le cadre 2. Adresse physique de l'adresse virtuelle **12 292** ?",
+          "r": "12 292 = 3 × 4096 + 4 : page 3, déplacement 4. Page 3 → cadre 2, donc P = 2 × 4096 + 4 = **8196**."
+        },
+        {
+          "q": "Exemple du cours : pages de 4 octets, table 0 → 5, 1 → 6, 2 → 1, 3 → 2. Adresse physique de l'adresse logique **13** ?",
+          "r": "13 = 3 × 4 + 1 : page 3, déplacement 1. Page 3 → cadre 2, donc P = 2 × 4 + 1 = **9**."
+        },
+        {
+          "q": "Pagination et **fragmentation** ?",
+          "r": "**Pas de fragmentation externe** : tout cadre libre peut servir à n'importe quel processus. **Fragmentation interne** possible : le **dernier cadre** d'un processus n'est en général pas plein."
+        },
+        {
+          "q": "Exemple du cours : pages de 2048 octets, processus de 72 766 octets. Cadres attribués et fragmentation interne ?",
+          "r": "72 766 = 35 × 2048 + 1086 : il faut **36 cadres**, et la fragmentation interne vaut 2048 − 1086 = **962 octets**."
+        },
+        {
+          "q": "Qu'est-ce qu'un **défaut de page** ?",
+          "r": "Un accès à une adresse virtuelle dont la page n'est **pas en mémoire** (page non mappée, bit de présence à 0). La MMU provoque un **déroutement** et le processeur est rendu au **système d'exploitation**."
+        },
+        {
+          "q": "Les 4 opérations du système lors d'un **défaut de page** (diapo 19).",
+          "r": "1. Déterminer la page à **charger**.\n2. Déterminer la page à **décharger** sur le disque pour libérer un cadre.\n3. **Lire** sur le disque la page à charger.\n4. Mettre à jour la **table de bits** (état des cadres) et la **table des pages**."
+        },
+        {
+          "q": "**Principe de localité** : les deux formes, avec un exemple pour chacune.",
+          "r": "**Temporelle** : des adresses utilisées récemment seront bientôt réutilisées (une **boucle**, un sous-programme).\n**Spatiale** : les accès portent surtout sur des **adresses voisines** (le **parcours d'un tableau**)."
+        },
+        {
+          "q": "Conséquences du principe de localité pour la pagination ?",
+          "r": "Toutes les pages d'un processus **n'ont pas besoin d'être en mémoire**. D'où un **bit de validité** par entrée de la table (1 = page en mémoire, 0 = page absente, donc défaut de page). Bénéfices : plus de processus en mémoire, et des processus plus grands que la mémoire disponible."
+        },
+        {
+          "q": "Comment **partager** une page entre plusieurs processus ?",
+          "r": "Il suffit que le **même numéro de cadre** apparaisse dans la **table des pages de plusieurs processus**. Les pages partagées sont en **lecture seule**."
+        },
+        {
+          "q": "Éditeur du cours : 30 Ko de code, 5 Ko de données, 40 utilisateurs. Mémoire nécessaire sans partage, puis avec partage du code ?",
+          "r": "Sans partage : 40 × 35 = **1400 Ko**. Avec partage du code : 30 + 40 × 5 = **230 Ko**. Gain : 1170 Ko."
+        },
+        {
+          "q": "Que veut dire **réentrant** ? Quel lien avec la protection ?",
+          "r": "Se dit de procédures ou de données **non modifiables**, qu'on peut partager **en lecture seule**. Les objets modifiables ne sont pas partagés. Chaque entrée de la table des pages porte des **bits de protection** (lecture, écriture, exécution)."
+        },
+        {
+          "q": "Que se passe-t-il si un processus **écrit dans une page partagée en lecture seule** ?",
+          "r": "La tentative est **détectée par le matériel** grâce aux bits de protection et provoque une **interruption** (un défaut de protection), traitée par le système."
+        },
+        {
+          "q": "Qu'est-ce que le **TLB** ?",
+          "r": "*Translation Look-aside Buffer* : petite **mémoire associative** (des registres matériels) qui contient des paires **numéro de page → numéro de cadre**. Le numéro cherché est comparé **en parallèle** à toutes les entrées."
+        },
+        {
+          "q": "Pourquoi le TLB est-il **efficace** alors qu'il est tout petit ?",
+          "r": "Grâce au **principe de localité** : une page utilisée récemment sera très probablement réutilisée, donc sa paire est souvent déjà dans le TLB. Et la recherche y est parallèle, donc très rapide."
+        },
+        {
+          "q": "Les champs d'une **entrée de la table des pages** (diapo 34).",
+          "r": "Bit **référencé** (R, mis à 1 à chaque accès, aide à choisir la victime), bit **modifié** (M), bits de **protection** (lecture, écriture, exécution), bit de **présence/absence**, et le **numéro de cadre**."
+        },
+        {
+          "q": "Le **bit de modification** (dirty bit) ?",
+          "r": "Mis à 1 **par le matériel** quand la page est **écrite**. Au remplacement : si **M = 1**, il faut réécrire la page sur le disque ; si **M = 0**, on la retire simplement (la copie sur disque est encore bonne), ce qui évite un transfert."
+        },
+        {
+          "q": "Conversion avec TLB : les 4 cas (diapo 36).",
+          "r": "1. Page **dans le TLB** et accès conforme : cadre lu dans le TLB. Accès non conforme : **défaut de protection**.\n2. Page **absente du TLB** : lecture de la table des pages.\n3. Bit de présence à **1** : l'entrée trouvée remplace une entrée du TLB.\n4. Bit de présence à **0** : **défaut de page**."
+        },
+        {
+          "q": "Les étapes du **remplacement de page** (diapo 38).",
+          "r": "1. Trouver la page souhaitée sur le disque.\n2. Trouver un cadre libre ; sinon, choisir une **victime** avec l'algorithme de remplacement, l'**écrire sur le disque** et mettre à jour les tables.\n3. Lire la page dans le cadre libéré et mettre à jour les tables.\n4. Relancer le processus."
+        },
+        {
+          "q": "Principe de l'algorithme de remplacement **FIFO** ?",
+          "r": "On retire la page **chargée en mémoire depuis le plus longtemps**. On tient une file : on remplace la page **en tête**, et chaque page chargée va **en fin de file**. Une page référencée de nouveau ne bouge pas dans la file."
+        },
+        {
+          "q": "Chaîne du cours 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1 avec 3 cadres : combien de défauts en **FIFO** ?",
+          "r": "**15 défauts de page** : 3 pour remplir les cadres vides, puis 12 remplacements. (En complément : LRU en fait 12, OPT 9.)"
+        },
+        {
+          "q": "Qu'est-ce que l'**anomalie de Belady** ?",
+          "r": "Avec FIFO, certaines chaînes donnent **plus de défauts avec 4 cadres qu'avec 3**. Chaîne du cours 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 : **9 défauts** avec 3 cadres, **10** avec 4."
+        },
+        {
+          "q": "**OPT** et **LRU** (compléments hors diapos) ?",
+          "r": "**OPT** : retirer la page dont la **prochaine utilisation est la plus lointaine**. Optimal mais irréalisable (il faudrait connaître l'avenir) : il sert de référence.\n**LRU** : retirer la page **utilisée le moins récemment**. Aucun des deux ne présente l'anomalie de Belady."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Espace logique de \\( 2^n \\) octets, pages de \\( 2^m \\) octets. Sur combien de bits s'écrit le **numéro de page** ?",
+          "choix": [
+            "\\( m \\)",
+            "\\( n - m \\)",
+            "\\( m - n \\)",
+            "\\( n \\)"
+          ],
+          "bonne": 1,
+          "explication": "Le déplacement doit pouvoir désigner chacune des \\( 2^m \\) positions d'une page : il occupe les **\\( m \\) bits de poids faible**, et il reste **\\( n - m \\) bits de poids fort** pour le numéro de page. \\( m \\) est le nombre de bits du **déplacement** ; \\( m - n \\) est négatif, puisqu'une page est plus petite que l'espace logique (c'est la coquille de la diapo 21) ; \\( n \\) est la taille de l'adresse entière."
+        },
+        {
+          "q": "Adresses logiques sur 32 bits, pages de 4 Ko. Combien d'entrées au plus dans la table des pages d'un processus ?",
+          "choix": [
+            "\\( 2^{12} \\)",
+            "\\( 2^{32} \\)",
+            "4096 × 32",
+            "\\( 2^{20} \\)"
+          ],
+          "bonne": 3,
+          "explication": "4 Ko = \\( 2^{12} \\) octets, donc 12 bits de déplacement et 32 − 12 = 20 bits de numéro de page : \\( 2^{20} \\) = 1 048 576 entrées. \\( 2^{12} \\) est le nombre d'octets **dans une page** ; \\( 2^{32} \\) est le nombre d'**octets** de l'espace logique, pas le nombre de pages ; « 4096 × 32 » multiplie une taille par un nombre de bits, ce qui n'a pas de sens ici."
+        },
+        {
+          "q": "Pages de 4 Ko et table du cours (page 0 → cadre 4, 1 → 5, 2 → absente, 3 → 2, 4 → 8). Quelle est l'adresse physique de l'adresse virtuelle **4100** ?",
+          "choix": [
+            "20 484",
+            "4100",
+            "16 388",
+            "20 480"
+          ],
+          "bonne": 0,
+          "explication": "4100 = 1 × 4096 + 4 : page 1, déplacement 4. La page 1 est dans le cadre 5, donc P = 5 × 4096 + 4 = **20 484**. 4100 oublie la traduction ; 16 388 = 4 × 4096 + 4 prend le cadre de la page 0 (erreur de ligne dans la table) ; 20 480 oublie d'ajouter le déplacement."
+        },
+        {
+          "q": "Même table (pages de 4 Ko, page 2 absente). Que se passe-t-il pour l'adresse virtuelle **9000** ?",
+          "choix": [
+            "La MMU produit l'adresse physique 17 192",
+            "La MMU produit l'adresse physique 9000",
+            "Un défaut de page : la MMU déroute vers le système",
+            "Un défaut de protection"
+          ],
+          "bonne": 2,
+          "explication": "9000 = 2 × 4096 + 808 : page 2, qui n'est **pas mappée**. C'est un **défaut de page** : le système doit charger la page avant que l'accès puisse se faire (c'est la remarque de la diapo 19 : les adresses de 8192 à 12 287 provoquent un défaut). 17 192 = 4 × 4096 + 808 utilise à tort le cadre de la page 0 ; 9000 suppose qu'il n'y a aucune traduction ; un défaut de **protection** concerne un accès interdit (une écriture dans une page en lecture seule) à une page présente."
+        },
+        {
+          "q": "Exemple du cours : pages de 4 octets, table 0 → 5, 1 → 6, 2 → 1, 3 → 2. Quelle est l'adresse physique de l'adresse logique **6** ?",
+          "choix": [
+            "6",
+            "22",
+            "26",
+            "8"
+          ],
+          "bonne": 2,
+          "explication": "6 = 1 × 4 + 2 : page 1, déplacement 2. La page 1 est dans le cadre 6, donc P = 6 × 4 + 2 = **26** (c'est la lettre G). 6 oublie la traduction ; 22 = 5 × 4 + 2 prend le cadre de la page 0 ; 8 = 6 + 2 additionne le numéro de cadre et le déplacement, au lieu de multiplier le numéro de cadre par la taille de page."
+        },
+        {
+          "q": "Pages de 2 Ko, processus de 9000 octets. Combien de cadres lui sont attribués, et quelle est la fragmentation interne ?",
+          "choix": [
+            "5 cadres, 1240 octets perdus",
+            "4 cadres, 808 octets perdus",
+            "5 cadres, 808 octets perdus",
+            "4,39 cadres, aucune perte"
+          ],
+          "bonne": 0,
+          "explication": "9000 = 4 × 2048 + 808 : 4 pages pleines plus 808 octets, donc **5 cadres**. Le dernier cadre n'utilise que 808 octets sur 2048 : **2048 − 808 = 1240 octets** sont perdus. Avec 4 cadres, il manquerait 808 octets ; 808 octets est la partie **utilisée** du dernier cadre, pas la partie perdue ; enfin, on ne peut pas attribuer une fraction de cadre."
+        },
+        {
+          "q": "Quelle fragmentation la pagination **élimine-t-elle** ?",
+          "choix": [
+            "La fragmentation interne",
+            "Les deux fragmentations",
+            "Aucune",
+            "La fragmentation externe"
+          ],
+          "bonne": 3,
+          "explication": "Tous les cadres ont la même taille : n'importe quel cadre libre convient à n'importe quel processus, donc il n'y a **pas de fragmentation externe**. La fragmentation **interne** subsiste dans le dernier cadre d'un processus, qui n'est en général pas plein : « la fragmentation interne » et « les deux » sont donc faux, et « aucune » oublie le principal avantage de la pagination."
+        },
+        {
+          "q": "Éditeur du cours : 30 Ko de code, 5 Ko de données, 40 utilisateurs, le code étant partagé. Quelle quantité de mémoire faut-il ?",
+          "choix": [
+            "1400 Ko",
+            "230 Ko",
+            "1205 Ko",
+            "35 Ko"
+          ],
+          "bonne": 1,
+          "explication": "Une seule copie du code et une copie des données par utilisateur : 30 + 40 × 5 = **230 Ko**. 1400 Ko = 40 × 35 est le cas **sans partage** ; 1205 Ko = 40 × 30 + 5 partage les **données** au lieu du code, ce qui est impossible puisqu'elles sont modifiables ; 35 Ko oublie que chaque utilisateur a ses propres données."
+        },
+        {
+          "q": "Les programmes `.COM` de MS-DOS sont l'exemple du cours pour une liaison d'adresses faite…",
+          "choix": [
+            "à la compilation",
+            "au chargement",
+            "à l'exécution",
+            "par la MMU, à chaque accès"
+          ],
+          "bonne": 0,
+          "explication": "Un `.COM` contient du **code absolu**, produit quand on connaît dès la compilation l'adresse où le programme résidera ; pour le placer ailleurs, il faudrait recompiler. Une liaison au chargement produirait du code translatable ; une liaison à l'exécution est faite par la MMU à chaque accès (les deux dernières réponses désignent la même chose), ce qui n'est pas le cas des `.COM`."
+        },
+        {
+          "q": "Quelle liaison d'adresses permet de **déplacer un processus en mémoire pendant son exécution** ?",
+          "choix": [
+            "La liaison à la compilation",
+            "La liaison au chargement",
+            "La liaison à l'exécution, grâce à la MMU",
+            "Aucune : un processus ne peut jamais être déplacé"
+          ],
+          "bonne": 2,
+          "explication": "Avec une liaison à l'exécution, chaque adresse est traduite au moment de l'accès par un **matériel spécial, la MMU** : on peut déplacer le processus en changeant seulement la traduction. Avec une liaison à la compilation, il faudrait recompiler ; au chargement, il faudrait recharger le programme. « Aucune » est contredit par le cours, qui cite la permutation (*swapping*) et la pagination."
+        },
+        {
+          "q": "Que contient une ligne du **TLB** ?",
+          "choix": [
+            "Une page entière, copiée depuis la mémoire",
+            "Une paire numéro de page logique → numéro de cadre",
+            "L'adresse physique de la table des pages",
+            "Le dernier mot lu en mémoire"
+          ],
+          "bonne": 1,
+          "explication": "Le TLB est une mémoire associative de **traduction** : chaque ligne contient une **paire page → cadre** (avec un indicateur de référence). Il ne contient **pas de données** : ni pages entières ni mots lus, ce serait un cache de données. L'adresse de la table des pages n'est pas ce qu'on cherche dans le TLB : on y cherche un numéro de page."
+        },
+        {
+          "q": "Une page victime a son **bit de modification à 0**. Que fait le système ?",
+          "choix": [
+            "Il la réécrit sur le disque avant de la retirer",
+            "Il refuse de la retirer",
+            "Il provoque un défaut de protection",
+            "Il la retire sans la réécrire : sa copie sur disque est encore fidèle"
+          ],
+          "bonne": 3,
+          "explication": "M = 0 signifie que la page **n'a pas été écrite** depuis son chargement : sa copie sur disque est identique, et un seul transfert (la lecture de la nouvelle page) suffit. La réécriture n'est nécessaire que si M = 1. Le bit M n'empêche jamais le remplacement, et il n'a rien à voir avec la protection."
+        },
+        {
+          "q": "Qui met à 1 le **bit modifié** d'une entrée de la table des pages, et quand ?",
+          "choix": [
+            "Le système, à chaque défaut de page",
+            "Le programmeur, par un appel système",
+            "Le matériel, quand la page est écrite",
+            "La MMU, à chaque lecture de la page"
+          ],
+          "bonne": 2,
+          "explication": "Le cours : « le bit Modifié est positionné par le **matériel** lorsque la page est **écrite** ». Un défaut de page charge une page propre (M = 0) ; le programmeur n'intervient pas ; une simple lecture met à 1 le bit **référencé** (R), pas le bit modifié."
+        },
+        {
+          "q": "Un processus tente d'**écrire** dans une page partagée en **lecture seule**. Que se passe-t-il ?",
+          "choix": [
+            "Le matériel détecte l'accès interdit et provoque une interruption",
+            "L'écriture réussit et modifie la page pour tous les processus",
+            "Le système déclenche un défaut de page",
+            "L'écriture est ignorée sans prévenir personne"
+          ],
+          "bonne": 0,
+          "explication": "Les **bits de protection** sont vérifiés par le matériel : une tentative d'écriture dans une page en lecture seule **provoque une interruption** (un défaut de protection). Si l'écriture réussissait, un processus pourrait modifier les données des autres, ce que la protection doit empêcher. Ce n'est pas un défaut de **page** : la page est bien en mémoire. Et l'accès n'est pas ignoré en silence : il est signalé au système."
+        },
+        {
+          "q": "Chaîne du cours 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1 avec **3 cadres** : combien de défauts de page fait **FIFO** ?",
+          "choix": [
+            "12",
+            "9",
+            "20",
+            "15"
+          ],
+          "bonne": 3,
+          "explication": "La trace du cours donne **15 défauts** : 3 pour remplir les cadres vides, puis 12 remplacements (vérifié par simulation). 12 est le résultat de **LRU**, et aussi le nombre de remplacements de FIFO si l'on oublie les 3 premiers défauts ; 9 est le résultat d'**OPT** ; 20 compterait un défaut à chaque référence."
+        },
+        {
+          "q": "En FIFO, une page **déjà en mémoire** est référencée de nouveau. Que devient la file ?",
+          "choix": [
+            "La page passe en fin de file",
+            "Rien ne change",
+            "La page passe en tête de file",
+            "La page la plus ancienne est retirée"
+          ],
+          "bonne": 1,
+          "explication": "FIFO ne tient compte que de l'**ordre de chargement** : une référence sans défaut ne modifie pas la file (voir les références n° 5, 12, 13, 16 et 17 de la trace du cours). Remettre la page en fin de file, c'est ce que fait **LRU** ; la mettre en tête la désignerait comme prochaine victime ; on ne retire une page qu'en cas de défaut."
+        },
+        {
+          "q": "Anomalie de Belady : chaîne 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 en FIFO. Combien de défauts avec 3 cadres, puis avec 4 ?",
+          "choix": [
+            "9 avec 3 cadres, 10 avec 4",
+            "10 avec 3 cadres, 9 avec 4",
+            "9 dans les deux cas",
+            "12 avec 3 cadres, 10 avec 4"
+          ],
+          "bonne": 0,
+          "explication": "Les traces (vérifiées par simulation) donnent **9** défauts avec 3 cadres et **10** avec 4 : ajouter un cadre **augmente** le nombre de défauts, c'est l'anomalie. « 10 puis 9 » serait le comportement normal qu'on attendrait ; « 9 dans les deux cas » ne montrerait aucune anomalie ; 12 compterait un défaut par référence."
+        },
+        {
+          "q": "La MMU trouve le numéro de page dans le **TLB**, mais l'accès demandé (une écriture) n'est **pas conforme** aux bits de protection. Que se passe-t-il ?",
+          "choix": [
+            "Un défaut de page",
+            "Une lecture de la table des pages",
+            "Un défaut de protection",
+            "Le TLB est entièrement vidé"
+          ],
+          "bonne": 2,
+          "explication": "Diapo 36 : si le numéro de page est présent dans la mémoire associative mais que le mode d'accès n'est pas conforme, il se produit un **défaut de protection**. Ce n'est pas un défaut de page : la page est en mémoire, puisque sa traduction est dans le TLB. Il est inutile de lire la table des pages, la traduction est déjà connue ; et rien n'impose de vider le TLB."
+        },
+        {
+          "q": "Quel exemple illustre la **localité temporelle** ?",
+          "choix": [
+            "Le parcours d'un tableau, case après case",
+            "La lecture d'un fichier sur le disque",
+            "L'allocation d'un cadre libre",
+            "Une boucle qui répète les mêmes instructions"
+          ],
+          "bonne": 3,
+          "explication": "Localité **temporelle** : ce qui vient d'être utilisé le sera de nouveau bientôt, typiquement les instructions d'une **boucle** (ou d'un sous-programme). Le parcours d'un tableau illustre la localité **spatiale** (des adresses voisines). La lecture d'un fichier et l'allocation d'un cadre ne sont pas des exemples de localité."
+        },
+        {
+          "q": "Complément hors diapos : sur la chaîne du cours avec 3 cadres, combien de défauts fait **LRU** (on retire la page utilisée le moins récemment) ?",
+          "choix": [
+            "15",
+            "12",
+            "9",
+            "10"
+          ],
+          "bonne": 1,
+          "explication": "La simulation de LRU donne **12** défauts. 15 est le résultat de FIFO ; 9 celui d'OPT, le minimum possible ; 10 est le résultat de FIFO avec **4** cadres."
+        }
+      ],
+      "exercices": [
+        {
+          "titre": "Questions de cours : adresses, liaison, défaut de page, TLB",
+          "niveau": 1,
+          "enonce": "Réponds en quelques phrases.\n\n1. Quels sont les trois problèmes que le système doit résoudre pour gérer la mémoire centrale ?\n2. Définis adresse logique, adresse physique et MMU.\n3. À quels moments peut se faire la liaison entre adresses logiques et adresses physiques ? Laquelle exige un matériel spécial ?\n4. Qu'est-ce qu'un défaut de page ? Quelles opérations le système effectue-t-il alors ?\n5. Pourquoi la pagination ne provoque-t-elle pas de fragmentation externe ? Pourquoi provoque-t-elle une fragmentation interne ?\n6. À quoi sert le TLB, et pourquoi est-il efficace ?",
+          "correction": "1. **Définir un espace d'adresses par processus** (chacun garde son indépendance), **protéger les processus entre eux** (aucun accès aux objets des autres) et **attribuer de la mémoire physique**, en traduisant les adresses logiques en adresses physiques.\n\n2. L'**adresse logique** (ou virtuelle) est l'adresse vue par le processus, relative au début de son espace d'adressage. L'**adresse physique** est celle qui est envoyée à la mémoire centrale. La **MMU** (*Memory Management Unit*) est le composant matériel qui traduit l'une en l'autre.\n\n3. À la **compilation** (code absolu : il faut recompiler si l'adresse de début change, comme pour les `.COM` de MS-DOS), au **chargement** (code translatable : il suffit de recharger le programme) et à l'**exécution**. La liaison à l'exécution exige un **matériel spécial, la MMU**, car chaque adresse est traduite au moment de l'accès ; elle permet de déplacer un processus pendant son exécution.\n\n4. C'est un accès à une adresse virtuelle dont la page n'est **pas en mémoire** (bit de présence à 0). La MMU provoque un déroutement et le système :\n   - détermine la page à charger ;\n   - détermine la page à décharger pour libérer un cadre ;\n   - lit la page sur le disque ;\n   - met à jour la table de bits (état des cadres) et la table des pages.\n\n   Le processus est ensuite relancé.\n\n5. Tous les cadres ont **la même taille** que les pages : n'importe quel cadre libre peut recevoir n'importe quelle page, donc il ne reste jamais de trou inutilisable entre deux zones (pas de fragmentation **externe**). En revanche, la mémoire est attribuée par cadres entiers : le dernier cadre d'un processus est rarement plein, et la fin de ce cadre est perdue (fragmentation **interne**).\n\n6. Le TLB est une petite **mémoire associative** qui garde les paires page → cadre utilisées récemment ; la recherche s'y fait en parallèle, sans lire la table des pages en mémoire. Il est efficace grâce au **principe de localité** : un processus réutilise souvent les mêmes pages, donc leurs paires sont presque toujours dans le TLB."
+        },
+        {
+          "titre": "Découper une adresse logique : bits, page et déplacement",
+          "niveau": 1,
+          "enonce": "Une machine utilise des adresses logiques sur **16 bits**, des pages de **1 Ko** et une mémoire physique de **32 Ko**.\n\n1. Combien de bits pour le déplacement ? pour le numéro de page ? Combien de pages au plus dans l'espace logique d'un processus ?\n2. Combien de cadres en mémoire physique ? Sur combien de bits s'écrivent un numéro de cadre et une adresse physique ?\n3. La table des pages d'un processus est la suivante :\n\n| Page | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| Cadre | 5 | 2 | 7 | absente |\n\nTraduis les adresses logiques 700, 1500, 2100 et 3500.\n\n4. Refais la conversion de 2100 en binaire, en coupant les bits.",
+          "correction": "1. 1 Ko = 1024 = \\( 2^{10} \\) octets, donc **10 bits de déplacement**. Il reste 16 − 10 = **6 bits de numéro de page**, donc au plus \\( 2^6 \\) = **64 pages** (64 entrées dans la table des pages).\n\n2. 32 Ko / 1 Ko = **32 cadres** = \\( 2^5 \\), donc un numéro de cadre s'écrit sur **5 bits**. Une adresse physique fait 5 + 10 = **15 bits** (32 Ko = \\( 2^{15} \\) octets).\n\n3. On calcule p = L div 1024 et d = L mod 1024, puis P = cadre × 1024 + d.\n\n| L | p | d | Cadre | P |\n|---|---|---|---|---|\n| 700 | 0 | 700 | 5 | 5 × 1024 + 700 = **5820** |\n| 1500 | 1 | 476 | 2 | 2 × 1024 + 476 = **2524** |\n| 2100 | 2 | 52 | 7 | 7 × 1024 + 52 = **7220** |\n| 3500 | 3 | 428 | absente | **défaut de page** |\n\nPour 3500, il n'y a pas d'adresse physique : la MMU déroute vers le système, qui doit d'abord charger la page 3.\n\n4. 2100 sur 16 bits s'écrit `000010 0000110100`. Les 6 bits de poids fort `000010` donnent p = 2 ; les 10 bits de poids faible `0000110100` donnent d = 52. On remplace `000010` par le cadre 7 écrit sur 5 bits, `00111` : P = `00111 0000110100` = 7220. Le déplacement n'a pas bougé."
+        },
+        {
+          "titre": "L'exemple du cours : pages de 4 octets, mémoire de 32 octets",
+          "niveau": 1,
+          "enonce": "On reprend l'exemple de la diapo 23. La mémoire logique d'un processus contient 16 octets, les lettres A à P (A à l'adresse 0, B à l'adresse 1, …, P à l'adresse 15). Les pages font **4 octets** et la mémoire physique **32 octets**. Table des pages :\n\n| Page | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| Cadre | 5 | 6 | 1 | 2 |\n\n1. Combien de pages ? Combien de cadres ? Sur combien de bits s'écrivent une adresse logique et une adresse physique ?\n2. Vérifie les résultats du cours pour les adresses logiques 0, 3, 4 et 13.\n3. Traduis les adresses logiques 6, 10 et 15.\n4. Quelle lettre se trouve à l'adresse physique 21 ? à l'adresse physique 6 ?\n5. Quels cadres restent libres ?",
+          "correction": "1. 16 / 4 = **4 pages** et 32 / 4 = **8 cadres**. Une adresse logique s'écrit sur **4 bits** (16 = \\( 2^4 \\)) : 2 bits de page et 2 bits de déplacement. Une adresse physique s'écrit sur **5 bits** (32 = \\( 2^5 \\)) : 3 bits de cadre et 2 bits de déplacement.\n\n2. et 3. On applique P = cadre × 4 + d :\n\n| L | Lettre | p | d | Cadre | P |\n|---|---|---|---|---|---|\n| 0 | A | 0 | 0 | 5 | 20 |\n| 3 | D | 0 | 3 | 5 | 23 |\n| 4 | E | 1 | 0 | 6 | 24 |\n| 13 | N | 3 | 1 | 2 | 9 |\n| 6 | G | 1 | 2 | 6 | **26** |\n| 10 | K | 2 | 2 | 1 | **6** |\n| 15 | P | 3 | 3 | 2 | **11** |\n\nLes quatre premières lignes redonnent bien les résultats du cours (20, 23, 24 et 9).\n\n4. On fait le chemin inverse. Adresse physique 21 = 5 × 4 + 1 : cadre 5, déplacement 1. Le cadre 5 contient la page 0, donc L = 0 × 4 + 1 = 1 : c'est la lettre **B**. Adresse physique 6 = 1 × 4 + 2 : cadre 1, qui contient la page 2, donc L = 2 × 4 + 2 = 10 : c'est la lettre **K**.\n\n5. Les cadres utilisés sont 5, 6, 1 et 2 : les cadres **0, 3, 4 et 7** sont libres."
+        },
+        {
+          "titre": "L'exemple du cours : pages de 4 Ko",
+          "niveau": 1,
+          "enonce": "Diapo 18 : les pages font **4 Ko**. Table des pages (x = page absente) :\n\n| Page virtuelle | 0 | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|---|\n| Cadre | 4 | 5 | x | 2 | 8 |\n\n1. Refais le calcul du cours pour l'adresse virtuelle 12 292.\n2. Traduis les adresses virtuelles 0, 4100, 9000 et 20 000.\n3. Parmi les adresses des pages 0 à 4, lesquelles provoquent un défaut de page ?\n4. Refais la conversion de 20 000 en hexadécimal.",
+          "correction": "1. 4 Ko = 4096 octets. 12 292 = 3 × 4096 + 4 (car 3 × 4096 = 12 288 = 12 × 1024) : **page 3, déplacement 4**. La page 3 est dans le cadre 2, donc P = 2 × 4096 + 4 = **8196**.\n\n2.\n\n| Adresse virtuelle | p | d | Cadre | Adresse physique |\n|---|---|---|---|---|\n| 0 | 0 | 0 | 4 | 4 × 4096 = **16 384** |\n| 4100 | 1 | 4 | 5 | 5 × 4096 + 4 = **20 484** |\n| 9000 | 2 | 808 | x | **défaut de page** |\n| 20 000 | 4 | 3616 | 8 | 8 × 4096 + 3616 = **36 384** |\n\n3. Seule la page 2 est absente : toutes les adresses de **8192 à 12 287** (de 2 × 4096 à 3 × 4096 − 1) provoquent un défaut de page. C'est la remarque de la diapo 19.\n\n4. 4 Ko = \\( 2^{12} \\) octets : le déplacement occupe 12 bits, soit les **3 derniers chiffres hexadécimaux**. 20 000 = `0x4E20` : page `4`, déplacement `0xE20` = 3616. On remplace le chiffre de page par le cadre 8 : `0x8E20` = 36 384. On retrouve le même résultat, sans division."
+        },
+        {
+          "titre": "Fragmentation interne et taille des pages",
+          "niveau": 2,
+          "enonce": "1. Refais l'exemple du cours : pages de 2048 octets, processus de 72 766 octets. Combien de cadres sont attribués ? Quelle est la fragmentation interne ?\n2. Un processus fait 37 500 octets. Pour des pages de 1 Ko, 2 Ko et 4 Ko, calcule le nombre de cadres attribués, la fragmentation interne et le nombre d'entrées utiles dans sa table des pages.\n3. Quel compromis observes-tu ?",
+          "correction": "Méthode : cadres = taille du processus divisée par la taille de page, arrondie à l'entier supérieur ; fragmentation interne = cadres × taille de page − taille du processus.\n\n1. 72 766 = 35 × 2048 + 1086 : 35 pages pleines plus 1086 octets, donc **36 cadres**. Fragmentation interne : 36 × 2048 − 72 766 = 73 728 − 72 766 = **962 octets** (c'est bien 2048 − 1086, comme dans le cours).\n\n2. 37 500 = 36 × 1024 + 636 = 18 × 2048 + 636 = 9 × 4096 + 636.\n\n| Taille de page | Cadres | Fragmentation interne | Entrées de table utiles |\n|---|---|---|---|\n| 1 Ko (1024 octets) | 37 | 1024 − 636 = **388 octets** | 37 |\n| 2 Ko (2048 octets) | 19 | 2048 − 636 = **1412 octets** | 19 |\n| 4 Ko (4096 octets) | 10 | 4096 − 636 = **3460 octets** | 10 |\n\n3. Des pages **plus petites** perdent moins de place dans le dernier cadre, mais il en faut **davantage** : la table des pages est plus longue. Des pages **plus grandes** donnent une table plus courte, mais plus de fragmentation interne.\n\nRemarque : pour les 72 766 octets du cours, on trouve 962 octets perdus avec des pages de 1, 2 ou 4 Ko, car 73 728 = 72 × 1024 = 36 × 2048 = 18 × 4096. C'est une coïncidence propre à cet exemple."
+        },
+        {
+          "titre": "Partage de pages : l'éditeur du cours et un compilateur",
+          "niveau": 2,
+          "enonce": "1. Refais le calcul du cours : un éditeur de texte comprend 30 Ko de code et 5 Ko de données ; il sert à 40 utilisateurs. Quelle quantité de mémoire faut-il sans partage, puis en partageant le code ?\n2. Un compilateur comprend **120 Ko de code réentrant** et utilise **20 Ko de données** par utilisateur. Il sert **25 utilisateurs**, et les pages font **4 Ko**. Calcule la mémoire et le nombre de cadres nécessaires sans partage, puis avec partage du code.\n3. Que contiennent les tables des pages des 25 utilisateurs pour les pages de code ? Quels droits faut-il donner aux pages de code, et aux pages de données ?",
+          "correction": "1. Sans partage : 40 × (30 + 5) = **1400 Ko**. Avec partage du code : 30 + 40 × 5 = **230 Ko**. Gain : 1170 Ko.\n\n2. Le code occupe 120 / 4 = 30 pages, et les données 20 / 4 = 5 pages par utilisateur.\n- **Sans partage** : 25 × (120 + 20) = 25 × 140 = **3500 Ko**, soit 25 × 35 = **875 cadres**.\n- **Avec partage du code** : 120 + 25 × 20 = 120 + 500 = **620 Ko**, soit 30 + 25 × 5 = **155 cadres**.\n- Gain : 2880 Ko, soit 720 cadres.\n\n3. Les 30 entrées de code de **chaque** table contiennent **les mêmes numéros de cadres** : c'est ce qui réalise le partage. Ces pages sont en **lecture et exécution, sans écriture** (`r-x`) : une tentative d'écriture est détectée par le matériel et provoque une interruption. Les 5 pages de données de chaque utilisateur sont dans des cadres **qui lui sont propres**, en **lecture et écriture** (`rw-`), et ne sont pas partagées, car elles sont modifiables."
+        },
+        {
+          "titre": "Conversion avec TLB : succès, défaut de page, défaut de protection",
+          "niveau": 2,
+          "enonce": "Les pages font **1 Ko**. Le TLB a **5 entrées** : 4 sont occupées (celles de la diapo 30) et une est libre. Comme la table des pages, il conserve les bits de protection de chaque page.\n\n| TLB : page | 3 | 7 | 0 | 2 |\n|---|---|---|---|---|\n| TLB : cadre | 15 | 19 | 17 | 23 |\n\nTable des pages du processus :\n\n| Page | Présence | Cadre | Protection |\n|---|---|---|---|\n| 0 | 1 | 17 | `r-x` |\n| 1 | 0 | — | `rw-` |\n| 2 | 1 | 23 | `rw-` |\n| 3 | 1 | 15 | `r-x` |\n| 4 | 1 | 9 | `r--` |\n| 5 | 0 | — | `rw-` |\n| 6 | 1 | 4 | `rw-` |\n| 7 | 1 | 19 | `rw-` |\n\nLe processus fait, dans l'ordre, les accès suivants. Pour chacun, dis si la page est trouvée dans le TLB, ce que fait la MMU, et donne l'adresse physique quand elle existe.\n\na) lecture à l'adresse 3100 ; b) lecture à 4500 ; c) écriture à 4200 ; d) lecture à 1100 ; e) écriture à 7800 ; f) lecture à 2050.",
+          "correction": "On calcule d'abord p = L div 1024 et d = L mod 1024.\n\n| Accès | p | d | Dans le TLB ? | Ce qui se passe | Adresse physique |\n|---|---|---|---|---|---|\n| a) lecture à 3100 | 3 | 28 | oui | lecture autorisée (`r-x`), cadre 15 | 15 × 1024 + 28 = **15 388** |\n| b) lecture à 4500 | 4 | 404 | non | table des pages : présence = 1, cadre 9 ; la paire 4 → 9 prend la place libre du TLB | 9 × 1024 + 404 = **9620** |\n| c) écriture à 4200 | 4 | 104 | oui (depuis b) | la page 4 est en `r--` : écriture **non conforme**, donc **défaut de protection** | aucune |\n| d) lecture à 1100 | 1 | 76 | non | table des pages : présence = 0, donc **défaut de page** | aucune pour l'instant |\n| e) écriture à 7800 | 7 | 632 | oui | écriture autorisée (`rw-`), cadre 19 | 19 × 1024 + 632 = **20 088** |\n| f) lecture à 2050 | 2 | 2 | oui | lecture autorisée (`rw-`), cadre 23 | 23 × 1024 + 2 = **23 554** |\n\nBilan : 4 accès trouvés dans le TLB (a, c, e et f), dont un refusé par la protection, et 2 absents du TLB (b et d), dont un défaut de page.\n\nPour c), le cours (diapo 36) est explicite : la page est présente dans la mémoire associative, mais le mode d'accès n'est pas conforme, d'où un **défaut de protection**. Ce n'est pas un défaut de page : la page est bien en mémoire.\n\nPour d), le système charge la page 1 (avec un remplacement si la mémoire est pleine), met à jour la table des pages puis le TLB, et l'accès est refait."
+        },
+        {
+          "titre": "FIFO avec 4 cadres sur la chaîne du cours",
+          "niveau": 2,
+          "enonce": "Reprends la chaîne de références du cours : 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1.\n\n1. Déroule FIFO avec **4 cadres** : pour chaque référence, donne le contenu des cadres, le défaut éventuel, la victime et la file.\n2. Combien de défauts de page obtiens-tu ? Compare avec les 15 défauts obtenus avec 3 cadres.\n3. Peut-on en conclure qu'avec FIFO, ajouter un cadre diminue toujours le nombre de défauts ?",
+          "correction": "1. Trace calculée (F = défaut ; la nouvelle page prend le cadre de la victime) :\n\n| N° | Réf. | Cadre 1 | Cadre 2 | Cadre 3 | Cadre 4 | Défaut | Victime | File (ancienne → récente) |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 7 | 7 | | | | F | cadre libre | 7 |\n| 2 | 0 | 7 | 0 | | | F | cadre libre | 7, 0 |\n| 3 | 1 | 7 | 0 | 1 | | F | cadre libre | 7, 0, 1 |\n| 4 | 2 | 7 | 0 | 1 | 2 | F | cadre libre | 7, 0, 1, 2 |\n| 5 | 0 | 7 | 0 | 1 | 2 | | | 7, 0, 1, 2 |\n| 6 | 3 | 3 | 0 | 1 | 2 | F | 7 | 0, 1, 2, 3 |\n| 7 | 0 | 3 | 0 | 1 | 2 | | | 0, 1, 2, 3 |\n| 8 | 4 | 3 | 4 | 1 | 2 | F | 0 | 1, 2, 3, 4 |\n| 9 | 2 | 3 | 4 | 1 | 2 | | | 1, 2, 3, 4 |\n| 10 | 3 | 3 | 4 | 1 | 2 | | | 1, 2, 3, 4 |\n| 11 | 0 | 3 | 4 | 0 | 2 | F | 1 | 2, 3, 4, 0 |\n| 12 | 3 | 3 | 4 | 0 | 2 | | | 2, 3, 4, 0 |\n| 13 | 2 | 3 | 4 | 0 | 2 | | | 2, 3, 4, 0 |\n| 14 | 1 | 3 | 4 | 0 | 1 | F | 2 | 3, 4, 0, 1 |\n| 15 | 2 | 2 | 4 | 0 | 1 | F | 3 | 4, 0, 1, 2 |\n| 16 | 0 | 2 | 4 | 0 | 1 | | | 4, 0, 1, 2 |\n| 17 | 1 | 2 | 4 | 0 | 1 | | | 4, 0, 1, 2 |\n| 18 | 7 | 2 | 7 | 0 | 1 | F | 4 | 0, 1, 2, 7 |\n| 19 | 0 | 2 | 7 | 0 | 1 | | | 0, 1, 2, 7 |\n| 20 | 1 | 2 | 7 | 0 | 1 | | | 0, 1, 2, 7 |\n\n2. **10 défauts** (4 pour remplir les cadres, puis 6 remplacements), contre 15 avec 3 cadres.\n\n3. Non. C'est souvent le cas, mais pas toujours : l'**anomalie de Belady** (diapo 54) montre une chaîne pour laquelle FIFO fait **plus** de défauts avec 4 cadres qu'avec 3 (voir l'exercice suivant)."
+        },
+        {
+          "titre": "L'anomalie de Belady, puis LRU en complément",
+          "niveau": 3,
+          "enonce": "Chaîne du cours (diapo 54) : 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5.\n\n1. Déroule FIFO avec 3 cadres, puis avec 4 cadres. Compte les défauts dans les deux cas.\n2. Qu'est-ce que l'anomalie de Belady ? Explique ce qui se passe sur cette chaîne.\n3. *Complément hors diapos* : déroule LRU (on retire la page utilisée le moins récemment) avec 3 puis 4 cadres. L'anomalie se produit-elle ?",
+          "correction": "1. **FIFO avec 3 cadres : 9 défauts.**\n\n| Réf. | 1 | 2 | 3 | 4 | 1 | 2 | 5 | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Cadre 1 | 1 | 1 | 1 | 4 | 4 | 4 | 5 | 5 | 5 | 5 | 5 | 5 |\n| Cadre 2 | | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 3 | 3 | 3 |\n| Cadre 3 | | | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 4 | 4 |\n| Défaut | F | F | F | F | F | F | F | | | F | F | |\n\n**FIFO avec 4 cadres : 10 défauts.**\n\n| Réf. | 1 | 2 | 3 | 4 | 1 | 2 | 5 | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Cadre 1 | 1 | 1 | 1 | 1 | 1 | 1 | 5 | 5 | 5 | 5 | 4 | 4 |\n| Cadre 2 | | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 5 |\n| Cadre 3 | | | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 |\n| Cadre 4 | | | | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3 |\n| Défaut | F | F | F | F | | | F | F | F | F | F | F |\n\n2. L'**anomalie de Belady** : avec FIFO, certaines chaînes provoquent **plus de défauts quand on donne plus de cadres** (ici 10 avec 4 cadres, contre 9 avec 3). Avec 4 cadres, les références n° 5 et 6 (pages 1 et 2) ne provoquent pas de défaut : les pages 1 et 2 restent donc les plus anciennes de la file. Quand 5 arrive, FIFO retire 1, puis 2, puis 3, puis 4, à chaque fois juste avant qu'on en ait besoin : six défauts de suite à partir de la référence n° 7. Avec 3 cadres, les pages 1 et 2 avaient été rechargées aux n° 5 et 6 : elles étaient « jeunes » dans la file et sont restées en mémoire pour les références n° 8 et 9.\n\n3. **LRU avec 3 cadres : 10 défauts. LRU avec 4 cadres : 8 défauts** (traces calculées ; chaque case donne le contenu des cadres, dans l'ordre des cadres).\n\n| Réf. | 1 | 2 | 3 | 4 | 1 | 2 | 5 | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 3 cadres | 1 | 1 2 | 1 2 3 | 4 2 3 | 4 1 3 | 4 1 2 | 5 1 2 | 5 1 2 | 5 1 2 | 3 1 2 | 3 4 2 | 3 4 5 |\n| Défaut | F | F | F | F | F | F | F | | | F | F | F |\n| 4 cadres | 1 | 1 2 | 1 2 3 | 1 2 3 4 | 1 2 3 4 | 1 2 3 4 | 1 2 5 4 | 1 2 5 4 | 1 2 5 4 | 1 2 5 3 | 1 2 4 3 | 5 2 4 3 |\n| Défaut | F | F | F | F | | | F | | | F | F | F |\n\nAvec LRU, un cadre de plus fait passer de 10 à 8 défauts : **pas d'anomalie**. LRU (comme OPT) ne la présente jamais : avec plus de cadres, les pages en mémoire contiennent toujours celles qu'on aurait avec moins de cadres."
+        },
+        {
+          "titre": "Bit de modification : combien d'écritures sur le disque ?",
+          "niveau": 3,
+          "enonce": "On reprend la trace FIFO du cours (chaîne 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1, avec 3 cadres et 15 défauts). Cette fois, les références n° **2, 6, 9 et 14** sont des **écritures** (dans les pages 0, 3, 2 et 1) ; toutes les autres sont des lectures. Une page chargée depuis le disque a son bit de modification à 0, et il passe à 1 dès qu'on écrit dans la page.\n\n1. Le nombre de défauts de page change-t-il ?\n2. Pour chaque remplacement, dis si la victime doit être réécrite sur le disque.\n3. Combien de transferts entre la mémoire et le disque faut-il au total avec le bit de modification ? Et sans lui, si l'on réécrivait toujours la victime ?",
+          "correction": "1. Non : FIFO choisit ses victimes d'après l'ordre de chargement, pas d'après les écritures. On retrouve les **15 défauts** et les mêmes victimes que dans la trace du cours.\n\n2. Pour chaque page en mémoire, il faut savoir si elle a été écrite **depuis son dernier chargement** :\n\n| N° | Réf. | Victime | Victime écrite depuis son chargement ? | Réécriture ? |\n|---|---|---|---|---|\n| 4 | 2 | 7 | non | non |\n| 6 | 3 (écriture) | 0 | oui, à la référence n° 2 | **oui** |\n| 7 | 0 | 1 | non | non |\n| 8 | 4 | 2 | non | non |\n| 9 | 2 (écriture) | 3 | oui, à la référence n° 6 | **oui** |\n| 10 | 3 | 0 | non (rechargée au n° 7, seulement lue depuis) | non |\n| 11 | 0 | 4 | non | non |\n| 14 | 1 (écriture) | 2 | oui, à la référence n° 9 | **oui** |\n| 15 | 2 | 3 | non (rechargée au n° 10) | non |\n| 18 | 7 | 0 | non (rechargée au n° 11) | non |\n| 19 | 0 | 1 | oui, à la référence n° 14 | **oui** |\n| 20 | 1 | 2 | non (rechargée au n° 15) | non |\n\n**4 victimes sur 12** doivent être réécrites. Attention au piège : la page 0, écrite au n° 2, est « sale » quand elle est retirée au n° 6 ; mais quand elle est rechargée au n° 7, elle repart avec un bit de modification à 0.\n\n3. Avec le bit de modification : 15 lectures (une par défaut) + 4 écritures = **19 transferts**. Sans lui : 15 lectures + 12 écritures (une par remplacement) = **27 transferts**. Le bit de modification évite donc ici 8 écritures sur le disque (vérifié par simulation)."
         }
       ]
     }

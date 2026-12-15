@@ -89,6 +89,26 @@ Si un processus **perd son père**, il est aussitôt **adopté par init (PID 1)*
 - ajoute et initialise une **entrée dans la table des processus** (son PCB). Le fils **hérite** de certaines entités : les **descripteurs de fichiers ouverts**, le **répertoire de travail courant**… ;
 - **duplique l'espace d'adressage** du père (code, données, pile).
 
+> [!NOTE] Ce que fait le noyau, étape par étape (document « Le processus Linux »)
+> Si les ressources du noyau sont disponibles, la primitive interne `do_fork` :
+> 1. alloue un **bloc de contrôle** (PCB) pour le nouveau processus et lui trouve une **entrée libre dans la table des processus** ;
+> 2. **copie** le PCB du père dans celui du fils, **sauf le PID et le PPID** ;
+> 3. attribue au fils un **PID unique** ;
+> 4. **duplique le contexte mémoire** du père : code, données et pile ;
+> 5. met le fils dans l'état **`TASK_RUNNING`** (sous Linux, cet état regroupe « prêt » et « en exécution ») ;
+> 6. renvoie **le PID du fils au père** et **0 au fils**.
+>
+> Tout processus Linux, **sauf le processus 0**, est créé par `fork()`.
+
+> [!RETENIR] Ce dont le fils n'hérite pas
+> Le cours (« génétique des processus ») trouve plus simple de lister ce que le fils **ne reçoit pas** de son père :
+> - son **identifiant** : le fils a son propre PID ;
+> - l'**identifiant de son père** : le PPID du fils est le PID du processus qui a fait le `fork` ;
+> - les **temps d'exécution** : ses statistiques repartent de **zéro** ;
+> - les **verrous sur fichiers** détenus par le père, qui restent la propriété exclusive du père.
+>
+> Tout le reste est hérité : une copie de la mémoire, les fichiers ouverts, le répertoire courant, l'environnement…
+
 ### La valeur de retour : LA clé de `fork`
 
 `fork()` est appelé **une fois** mais **revient deux fois** : une fois dans le père, une fois dans le fils.
@@ -231,6 +251,47 @@ Les cas classiques (tous vérifiés) :
 
 > [!ATTENTION] Le `exit` oublié
 > Pour qu'un père crée N fils, le fils **doit s'arrêter** (`exit`) à la fin de son travail. Sinon il **continue la boucle** et crée à son tour des fils : on retombe sur \( 2^N \) processus au lieu de \( N + 1 \).
+
+### Exemple du cours : la chaîne de processus `chaine.c`
+
+Le programme des diapos « Processus UNIX » (on a seulement ajouté les `#include` pour qu'il compile) :
+
+```c
+#include <stdio.h>
+#include <sys/types.h>
+#include <unistd.h>
+
+int main(void)
+{
+    int i, j, k, n = 5;
+    pid_t fils_pid;
+    for (i = 1; i < n; i++) {
+        fils_pid = fork();
+        if (fils_pid > 0)              /* c'est le père : il sort de la boucle */
+            break;
+        printf("Processus %d avec pere %d\n", getpid(), getppid());
+    }
+    for (j = 1; j < 100000; j++)       /* pour faire perdre du temps au processus */
+        for (k = 1; k < 1000; k++)
+            ;
+    return 0;
+}
+```
+
+- Avec `n = 5`, la boucle fait **au plus 4 tours**. À chaque tour, `fork()` crée un fils ; le **père sort de la boucle** (`break`) et seul le **fils continue** : il affiche sa ligne, puis refait un `fork` au tour suivant.
+- Résultat : une **chaîne** de **5 processus** (l'original et 4 fils, chacun fils du précédent) et **4 lignes** affichées. L'original n'affiche rien, car il sort de la boucle dès le premier tour.
+
+```mermaid
+flowchart LR
+  S["shell"] --> P0["23706"] --> P1["23707"] --> P2["23708"] --> P3["23709"] --> P4["23710"]
+```
+
+La sortie du cours, avec les boucles d'attente, est `Processus 23707 avec pere 23706`, puis `23708 avec pere 23707`, `23709 avec pere 23708` et `23710 avec pere 23709`. Vérifié dans un terminal : 4 lignes, et chaque processus a pour père le précédent. Les boucles d'attente gardent chaque père en vie assez longtemps pour que son fils lise le bon PPID.
+
+**Sans les boucles finales** (diapo « 2.bis »), chaque père sort de la boucle et **se termine aussitôt**, souvent avant que son fils n'appelle `getppid()`. Le fils est alors **orphelin**, adopté par **init** : il affiche `avec pere 1`. Le cours obtient ainsi 4 lignes « avec pere 1 ». En réalité c'est une **course** entre père et fils : selon l'exécution, tous, certains ou aucun des fils affichent 1 (vérifié sur plusieurs exécutions).
+
+> [!ATTENTION] Avec une redirection
+> `./chaine > out.txt` produit **10 lignes** au lieu de 4 (vérifié). Redirigé vers un fichier, le tampon de `printf` n'est plus vidé à chaque `\n` (voir la partie suivante), et chaque `fork` **copie** les lignes encore dans le tampon. La ligne du 1er fils est écrite 4 fois, celle du 2e 3 fois, etc. : 4 + 3 + 2 + 1 = 10.
 
 ## 5. Le piège du tampon de `printf`
 
@@ -448,7 +509,112 @@ Un **signal** est un court message envoyé à un processus. Le PCB contient, pou
 > [!ATTENTION] Tuer le père ne tue pas les fils
 > La diapo 15 affirme que si un processus est tué par un signal, « ce signal est aussi envoyé à tous ses processus fils ». **En général, c'est faux** : `kill(pid, SIGTERM)` ne touche **que** ce processus ; ses fils continuent et deviennent **orphelins**, adoptés par init (vérifié : le fils survit et `getppid()` passe à 1). Ce qui est vrai : **Ctrl+C** envoie `SIGINT` à **tout le groupe** de processus au premier plan (le père et ses fils), et fermer le terminal envoie `SIGHUP` aux programmes qui y tournent. Si la question tombe, donne la phrase du cours puis cette nuance.
 
-## 9. Les threads
+## 9. Commandes de base : `ps` et `kill`
+
+Le document « Le processus Linux » de Pierre Sweid ajoute deux commandes à connaître : **`ps`** pour **voir** les processus, et **`kill`** pour leur **envoyer un signal**, le plus souvent pour les arrêter.
+
+### Voir les processus : `ps`
+
+`ps` (*Process Status*) affiche la liste des processus et leurs caractéristiques : **PID**, **PPID**, **état**, **priorité**, terminal associé, **temps CPU** consommé et **commande**. C'est une **photographie à un instant donné**. Pour suivre l'activité **en continu**, on utilise **`top`**.
+
+L'option `-o` choisit les colonnes affichées :
+
+```bash
+ps -o state,pid,ppid,pri,time,comm
+```
+
+```text
+S   PID   PPID   PRI       TIME   COMMAND
+S   581    579    60   00:00:01   bash
+S   592    581    61   00:00:00   essai1
+S   593    592    61   00:00:00   essai
+R   599    580    73   00:00:00   ps
+```
+
+| Colonne | Signification |
+|---|---|
+| `S` (*State*) | **état** du processus : `R` = en exécution ou prêt (*running/runnable*), `S` = endormi (*sleeping*), c'est-à-dire bloqué en attente d'un événement |
+| `PID` | identifiant unique du processus |
+| `PPID` | identifiant de son **père** |
+| `PRI` | priorité d'ordonnancement |
+| `TIME` | temps CPU **cumulé** consommé |
+| `COMMAND` | nom de la commande |
+
+En complément, on croise aussi l'état `Z` (zombie, voir la partie 8) et l'état `T` (stoppé, par exemple après `kill -STOP`).
+
+**Le PID et le PPID suffisent à reconstituer l'arbre.** Ici, `bash` (PID 581) est le père d'`essai1` (PPID 581), lui-même père d'`essai` (PPID 592) :
+
+```mermaid
+flowchart LR
+  B["bash<br>PID 581"] --> E1["essai1<br>PID 592"] --> E2["essai<br>PID 593"]
+```
+
+Les variantes à connaître :
+
+| Commande | Ce qu'elle affiche |
+|---|---|
+| `ps` | les processus du **terminal courant** |
+| `ps aux` | **tous** les processus, avec propriétaire, %CPU, %mémoire, état et commande |
+| `ps -u pierre` | les processus de l'**utilisateur** pierre |
+| `ps -ef` | tous les processus, format **détaillé** (avec PID et **PPID**) |
+| `ps -el` | tous les processus, format **long** (avec **état** et **priorité**) |
+| `ps -ef --forest` | tous les processus en **arbre** (relations père-fils) |
+| `ps -p 592` | le seul processus de PID 592 |
+| `ps aux --sort=-%mem` | tous les processus, triés par mémoire décroissante (`--sort=-%cpu` : par CPU) |
+
+> [!ATTENTION] Deux styles d'options
+> `ps` accepte des options **style UNIX**, avec un tiret (`-e`, `-f`, `-u`), et **style BSD**, sans tiret (`a`, `u`, `x`). Une même lettre peut changer de sens : **`ps -u pierre`** *sélectionne* les processus de pierre, alors que **`ps u`** *change le format* d'affichage. Linux distingue aussi les majuscules : si le compte s'appelle `pierre`, `ps -u Pierre` ne le trouve pas.
+
+| Option BSD | Rôle |
+|---|---|
+| `a` | ajoute les processus des **autres utilisateurs** qui ont un terminal |
+| `x` | ajoute les processus **sans terminal** de contrôle |
+| `u` | format **orienté utilisateur** : propriétaire, CPU, mémoire, heure de lancement |
+| `l` | format **long** |
+| `j` | format *job* : groupe de processus (PGID) et session (SID) |
+| `v` | informations sur la **mémoire virtuelle** |
+| `m` | affiche les **threads** après leur processus |
+| `f` | **arbre** des processus (*forest*) |
+
+Ainsi `ps aux` = `a` + `x` (tous les processus) + `u` (format utilisateur).
+
+### Envoyer un signal : `kill`
+
+Un **signal** notifie un processus qu'un événement est survenu. Chaque signal a un **nom symbolique** et un **numéro**. Selon le signal, le processus **se termine**, **se suspend**, **reprend**, ou exécute une **routine de traitement** qu'il a prévue.
+
+Syntaxe : `kill -numero_signal PID`, ou avec le nom : `kill -SIGTERM 592`.
+
+| Commande | Effet |
+|---|---|
+| `kill 592` | envoie **SIGTERM (15)**, le signal **par défaut** |
+| `kill -15 592` ou `kill -SIGTERM 592` | la même chose, explicitement |
+| `kill -9 592` ou `kill -SIGKILL 592` | **force** la terminaison |
+| `kill -STOP 592` | **suspend** le processus |
+| `kill -CONT 592` | **reprend** un processus suspendu |
+| `kill -l` | liste les signaux disponibles |
+
+| | SIGTERM (15) | SIGKILL (9) |
+|---|---|---|
+| Qui agit ? | le **processus lui-même**, qui peut **terminer proprement** : libérer ses ressources, fermer ses fichiers, sauvegarder ses données | le **noyau**, immédiatement |
+| Le processus peut-il l'intercepter, l'ignorer ou le bloquer ? | **oui** | **non** |
+| Risque | le processus peut ne pas répondre | **perte de données** non sauvegardées, fichiers laissés incohérents |
+| Quand l'utiliser ? | **en premier** | **en dernier recours** |
+
+> [!RETENIR] La bonne pratique
+> D'abord **`kill PID`** (SIGTERM). Si le processus ne s'arrête pas, **`kill -9 PID`** (SIGKILL). On vérifie ensuite avec **`ps -p PID`** : si plus aucune ligne n'apparaît, le processus est terminé. Un utilisateur ne peut envoyer un signal qu'à **ses propres processus** (sauf l'administrateur, root).
+
+### Les deux exercices du document
+
+> [!EXEMPLE] Lister les processus de l'utilisateur Pierre
+> **`ps -u Pierre`**, ou `ps -u pierre` si le compte s'écrit en minuscules. L'option `-u` suivie d'un nom d'utilisateur sélectionne ses processus.
+
+> [!EXEMPLE] Arrêter le processus 2367 de Pierre
+> **`kill 2367`** (SIGTERM) pour lui demander de se terminer proprement. S'il ne répond pas : **`kill -9 2367`** (SIGKILL). Pierre en a le droit, car il est **propriétaire** du processus. Vérification : `ps -p 2367`.
+
+> [!ATTENTION] Coquille du document
+> Dans l'exemple `fork` de la page 4, la trace annonce « pid de mon fils, 12 244 » alors que le fils a le PID **12 224** : c'est le même processus, le « 244 » est une faute de frappe.
+
+## 10. Les threads
 
 ### Processus lourd, processus léger
 
@@ -552,7 +718,7 @@ Même travail (ajouter 1 000 000 à une variable globale `compteur` qui vaut 0),
 | un **fils** (`fork` + `wait`) | **0** | le fils a modifié **sa copie** |
 | un **thread** (`pthread_create` + `pthread_join`) | **1 000 000** | le thread a modifié **la même variable** |
 
-## 10. Récapitulatif
+## 11. Récapitulatif
 
 | | `fork()` | `exec…()` | `pthread_create()` |
 |---|---|---|---|
@@ -570,4 +736,5 @@ Même travail (ajouter 1 000 000 à une variable globale `compteur` qui vaut 0),
 > - **`exec`** remplace le programme, garde le PID, **ne revient jamais** si succès. Shell = `fork` + `exec` + `wait`.
 > - **`exit(v)`** → zombie jusqu'au **`wait(&status)`** du père (`WEXITSTATUS`). **Orphelin** → adopté par **init (PID 1)**.
 > - Tampon de `printf` **copié par `fork`**, **perdu par `exec`** : `fflush(stdout)` avant.
+> - **`ps`** = photo des processus (`-ef`, `aux`, `-u user`, `-ef --forest`, `-p PID`) ; **`kill PID`** = SIGTERM (15), **`kill -9 PID`** = SIGKILL, ni interceptable ni ignorable.
 > - **Thread** = CO + pile propres, **mémoire partagée** ; commutation et création **plus légères** ; `pthread_create` / `pthread_join` / `pthread_exit`.
