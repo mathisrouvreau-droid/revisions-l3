@@ -445,6 +445,7 @@ a.subject:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); bor
 .prose pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
 .prose table { border-collapse: collapse; width: 100%; margin: 0 0 1.3em; font-size: 15px; display: block; overflow-x: auto; }
 .prose th, .prose td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+.prose td > code { overflow-wrap: normal; } /* un code sans espace (ex. chronogramme) ne se coupe pas dans un tableau */
 .prose th { background: var(--surface-2); color: var(--text); font-weight: 650; }
 .prose blockquote { margin: 0 0 1.2em; padding: 4px 16px; border-left: 3px solid var(--border-strong); color: var(--muted); }
 .prose img { border-radius: var(--radius-sm); border: 1px solid var(--border); background: #fff; display: block; margin: 0 auto 1.2em; }

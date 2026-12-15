@@ -294,7 +294,7 @@ flowchart LR
 >
 > Recopie la convention en haut de ta copie avant de commencer.
 
-### Exemple du cours (4 = plus forte priorité)
+### Exemple du cours, étape par étape (4 = plus forte priorité)
 
 | Processus | Arrivée | Durée | Priorité |
 |---|---|---|---|
@@ -304,9 +304,23 @@ flowchart LR
 | P4 | 1 | 1 | **4** (la plus forte) |
 | P5 | 0 | 8 | 2 |
 
-> [!EXEMPLE] Sans préemption
-> - t = 0 : P5 seul, il démarre. P4 (t = 1), P3 (t = 2), P2 (t = 3), P1 (t = 5) arrivent, mais **pas de préemption** : P5 va jusqu'à 8.
-> - t = 8 : P4 (priorité 4). t = 9 : P3 et P1 ont tous deux la priorité 3 → **on prend le premier arrivé**, P3 (arrivé à 2). t = 11 : P1. t = 16 : P2.
+> [!EXEMPLE] Sans préemption, étape par étape
+> On avance d'**événement en événement** (une arrivée ou une fin). Règle : **sans préemption, l'élu garde le processeur jusqu'à sa fin** ; quand il se libère, on élit le prêt le plus prioritaire (égalité : le premier arrivé). Dans la colonne CPU, chaque chiffre est le numéro du processus qui s'exécute pendant une unité de temps (`·` = pas encore décidé).
+>
+> | Étape | t | Ce qui se passe | Décision de l'ordonnanceur | File des prêts après (priorité · reste) | Élu | CPU de 0 à 17 |
+> |---|---|---|---|---|---|---|
+> | 1 | **0** | P5 arrive (priorité 2) | Le processeur est libre et **P5** est le seul prêt : il est élu. | vide | **P5** jusqu'à 1 | `5················` |
+> | 2 | **1** | P4 arrive (priorité 4) | P4 (priorité 4) est plus prioritaire que l'élu P5 (priorité 2), mais **sans préemption P5 garde le processeur** jusqu'à sa fin. | P4 (4 · 1) | **P5** jusqu'à 2 | `55···············` |
+> | 3 | **2** | P3 arrive (priorité 3) | P3 (priorité 3) est plus prioritaire que l'élu P5 (priorité 2), mais **sans préemption P5 garde le processeur** jusqu'à sa fin. | P4 (4 · 1), P3 (3 · 2) | **P5** jusqu'à 3 | `555··············` |
+> | 4 | **3** | P2 arrive (priorité 1) | P2 (priorité 1) est moins prioritaire que l'élu P5 (priorité 2) : P5 continue (et de toute façon, sans préemption, il garde le processeur). | P4 (4 · 1), P3 (3 · 2), P2 (1 · 1) | **P5** jusqu'à 5 | `55555············` |
+> | 5 | **5** | P1 arrive (priorité 3) | P1 (priorité 3) est plus prioritaire que l'élu P5 (priorité 2), mais **sans préemption P5 garde le processeur** jusqu'à sa fin. | P4 (4 · 1), P3 (3 · 2), P1 (3 · 5), P2 (1 · 1) | **P5** jusqu'à 8 | `55555555·········` |
+> | 6 | **8** | P5 se termine | Le processeur est libre : on élit le plus prioritaire des prêts, **P4** (priorité 4). | P3 (3 · 2), P1 (3 · 5), P2 (1 · 1) | **P4** jusqu'à 9 | `555555554········` |
+> | 7 | **9** | P4 se termine | Le processeur est libre. P3 et P1 ont la même priorité (3) : on prend le **premier arrivé** (P3 arrivé à 2, P1 arrivé à 5) → **P3** est élu. | P1 (3 · 5), P2 (1 · 1) | **P3** jusqu'à 11 | `55555555433······` |
+> | 8 | **11** | P3 se termine | Le processeur est libre : on élit le plus prioritaire des prêts, **P1** (priorité 3). | P2 (1 · 1) | **P1** jusqu'à 16 | `5555555543311111·` |
+> | 9 | **16** | P1 se termine | Le processeur est libre et **P2** est le seul prêt : il est élu. | vide | **P2** jusqu'à 17 | `55555555433111112` |
+> | 10 | **17** | P2 se termine | Tous les processus sont terminés. | vide | — | `55555555433111112` |
+>
+> Résultat :
 > ```text
 > |           P5          | P4|  P3 |      P1      | P2|
 > 0                       8   9     11             16  17
@@ -320,11 +334,22 @@ flowchart LR
 > | − durée | 5 | 1 | 2 | 1 | 8 | 17 | 3,4 |
 > | **Attente** | 6 | 13 | 7 | 7 | 0 | 33 | **6,6** |
 
-> [!EXEMPLE] Avec préemption
-> - t = 0 : P5. t = 1 : P4 (4) > P5 (2) → **P4 préempte P5**, il finit à 2.
-> - t = 2 : P3 (3) est le plus prioritaire, il tourne jusqu'à 4 (P2, priorité 1, arrive à 3 sans effet).
-> - t = 4 : prêts P5 (2) et P2 (1) → P5 reprend. t = 5 : P1 (3) > P5 → **P1 préempte P5**, jusqu'à 10.
-> - t = 10 : P5 termine ses 6 unités restantes à 16. t = 16 : P2.
+> [!EXEMPLE] Avec préemption, étape par étape
+> Même jeu, mais **à chaque arrivée** on compare la priorité du nouveau à celle de l'élu : s'il est **strictement** plus prioritaire, il prend le processeur tout de suite et l'élu retourne dans la file avec son temps restant.
+>
+> | Étape | t | Ce qui se passe | Décision de l'ordonnanceur | File des prêts après (priorité · reste) | Élu | CPU de 0 à 17 |
+> |---|---|---|---|---|---|---|
+> | 1 | **0** | P5 arrive (priorité 2) | Le processeur est libre et **P5** est le seul prêt : il est élu. | vide | **P5** jusqu'à 1 | `5················` |
+> | 2 | **1** | P4 arrive (priorité 4) | P4 (priorité 4) est **plus prioritaire** que l'élu P5 (priorité 2) → **P4 préempte P5**, qui retourne dans la file avec 7 unités restantes. | P5 (2 · 7) | **P4** jusqu'à 2 | `54···············` |
+> | 3 | **2** | P4 se termine ; P3 arrive (priorité 3) | Le processeur est libre : on élit le plus prioritaire des prêts, **P3** (priorité 3). | P5 (2 · 7) | **P3** jusqu'à 3 | `543··············` |
+> | 4 | **3** | P2 arrive (priorité 1) | P2 (priorité 1) est moins prioritaire que l'élu P3 (priorité 3) : P3 continue. | P5 (2 · 7), P2 (1 · 1) | **P3** jusqu'à 4 | `5433·············` |
+> | 5 | **4** | P3 se termine | Le processeur est libre : on élit le plus prioritaire des prêts, **P5** (priorité 2). | P2 (1 · 1) | **P5** jusqu'à 5 | `54335············` |
+> | 6 | **5** | P1 arrive (priorité 3) | P1 (priorité 3) est **plus prioritaire** que l'élu P5 (priorité 2) → **P1 préempte P5**, qui retourne dans la file avec 6 unités restantes. | P5 (2 · 6), P2 (1 · 1) | **P1** jusqu'à 10 | `5433511111·······` |
+> | 7 | **10** | P1 se termine | Le processeur est libre : on élit le plus prioritaire des prêts, **P5** (priorité 2). | P2 (1 · 1) | **P5** jusqu'à 16 | `5433511111555555·` |
+> | 8 | **16** | P5 se termine | Le processeur est libre et **P2** est le seul prêt : il est élu. | vide | **P2** jusqu'à 17 | `54335111115555552` |
+> | 9 | **17** | P2 se termine | Tous les processus sont terminés. | vide | — | `54335111115555552` |
+>
+> Résultat :
 > ```text
 > | P5| P4|  P3 | P5|      P1      |        P5       | P2|
 > 0   1   2     4   5              10                16  17
@@ -335,6 +360,21 @@ flowchart LR
 > | Fin | 10 | 17 | 4 | 2 | 16 | | |
 > | **Réponse** | 5 | 14 | 2 | 1 | 16 | 38 | **7,6** |
 > | **Attente** | 0 | 13 | 0 | 0 | 8 | 21 | **4,2** |
+
+> [!RETENIR] Sans ou avec préemption : ce qui change
+> | Processus | Priorité | Réponse sans | Réponse avec | Attente sans | Attente avec |
+> |---|---|---|---|---|---|
+> | P1 | 3 | 11 | **5** | 6 | **0** |
+> | P2 | 1 | 14 | **14** | 13 | **13** |
+> | P3 | 3 | 9 | **2** | 7 | **0** |
+> | P4 | 4 | 8 | **1** | 7 | **0** |
+> | P5 | 2 | 8 | **16** | 0 | **8** |
+> | **Moyenne** | | 10 | **7,6** | 6,6 | **4,2** |
+>
+> - Les processus **prioritaires** sont servis tout de suite : P4 répond en 1 au lieu de 8, P3 en 2 au lieu de 9, P1 en 5 au lieu de 11.
+> - P5, long et peu prioritaire, est **préempté deux fois** (t = 1 et t = 5) : il répond en 16 au lieu de 8.
+> - P2, le moins prioritaire, passe **en dernier dans les deux cas** (réponse 14 pour 1 unité de calcul) : c'est le risque de famine.
+> - 7 segments au lieu de 5 : chaque préemption coûte une **commutation de contexte** de plus. La moyenne baisse (10 → 7,6), mais le dernier finit toujours à 17.
 
 ### Le problème des priorités : la famine
 
