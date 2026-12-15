@@ -29,6 +29,11 @@
       "type": "cours"
     },
     {
+      "titre": "Chapitre 02 : ordonnancement des processus (support de cours pour le devoir, rédigé entre étudiants)",
+      "fichier": "ressources/79/ch02-ordonnancement-support-de-cours.pdf",
+      "type": "synthese"
+    },
+    {
       "titre": "Séquence 2, chapitre 3 : processus et threads sous Linux",
       "fichier": "ressources/79/cours-4-processus-threads-linux.pdf",
       "type": "cours"
@@ -905,6 +910,7 @@
       "fiche": "03-ordonnancement.md",
       "ressources": [
         "ressources/79/cours-3-algorithmes-ordonnancement.pdf",
+        "ressources/79/ch02-ordonnancement-support-de-cours.pdf",
         "ressources/79/ed1-ordonnancement-sujet.pdf",
         "ressources/79/ed1-exercice2-chronogrammes-psw.pdf",
         "ressources/79/ed1-ordonnancement-corrige.pdf"
