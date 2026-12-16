@@ -68,7 +68,7 @@ Dans `content/matieres.json`, passer `"contenu": true` sur la matière, puis cr�
 }
 ```
 
-- `type` d'une ressource : `cours`, `exercice`, `corrige`, `synthese`, `code`, `outil`, `donnees`.
+- `type` d'une ressource : `devoir`, `cours`, `exercice`, `corrige`, `synthese`, `code`, `outil`, `donnees`. Une ressource `devoir` (la fiche à relire avant le devoir) apparaît aussi dans la page « Fiches devoir » du menu, sous son UE.
 - `bonne` est l'index (à partir de 0) de la bonne réponse dans `choix`. L'ordre des choix est mélangé à l'affichage, donc pas besoin de varier la position soi-même.
 - `niveau` d'un exercice : 1 (facile), 2 (moyen), 3 (difficile, niveau examen).
 - Un exercice `"type": "sql"` s'exécute dans le navigateur sur la base `ressources/7b/france.db` : la correction est une requête SQL, le site compare le résultat de l'étudiant à celui de la correction.

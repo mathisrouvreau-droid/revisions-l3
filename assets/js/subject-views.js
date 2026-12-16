@@ -10,6 +10,7 @@ import { mountExercises } from './exercises.js';
 
 const GROUP_LABEL = { tronc: 'Tronc commun', dev: 'Spé Développement', asr: 'Spé Admin. systèmes & réseaux' };
 const RES_TYPES = [
+  ['devoir', 'Fiche pour le devoir'],
   ['cours', 'Supports de cours'],
   ['synthese', 'Synthèses'],
   ['exercice', 'Énoncés d\'exercices'],
@@ -150,6 +151,7 @@ export async function subjectView(ctx, id, tab = 'chapitres') {
     if (s.id === '7b') body = `<div class="notice" style="margin-bottom:22px">${icon('database')} La base <code>france.db</code> est utilisable directement dans le <a href="#/sql">bac à sable SQL</a>, sans rien installer.</div>` + body;
   } else if (tab === 'examen') {
     const d = s.examen?.date ? daysUntil(s.examen.date) : null;
+    const fichesDevoir = (s.ressources || []).filter((r) => r.type === 'devoir');
     body = `
       <div class="grid-2">
         <div class="card" style="padding:22px 24px">
@@ -166,6 +168,7 @@ export async function subjectView(ctx, id, tab = 'chapitres') {
           </div>
         </div>
       </div>
+      ${fichesDevoir.length ? `<div class="res-group" style="margin-top:20px"><h3>${icon('bookmark')} Fiche pour le devoir</h3><div class="res-list">${fichesDevoir.map(resourceItem).join('')}</div></div>` : ''}
       ${s.examenInfo ? `<div class="card prose" style="padding:24px;margin-top:20px;max-width:none">${md(s.examenInfo)}</div>` : ''}`;
   }
 

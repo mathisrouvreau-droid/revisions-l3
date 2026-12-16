@@ -4,7 +4,7 @@ import { icon } from './icons.js';
 import { esc, daysUntil, formatDateLong, formatDateShort, formatMonth, formatWeekday, relDays, plural, normalize, toast } from './util.js';
 import * as store from './store.js';
 import { mountFlashcards } from './flashcards.js';
-import { examPill, subjectProgress } from './subject-views.js';
+import { examPill, subjectProgress, resourceItem } from './subject-views.js';
 
 const subjStyle = (m) => `style="--c-base:${m.couleur}"`;
 
@@ -253,6 +253,45 @@ export async function examsView(ctx) {
       <div class="btn-row" style="margin-top:14px"><a class="btn btn-sm" href="${esc(cat.planning)}" target="_blank" rel="noopener">${icon('file')} Planning complet (PDF)</a></div>
     </div>
     <div class="timeline" style="margin-top:18px">${rows}</div>`);
+}
+
+// ---------- Fiches pour le devoir ----------
+export async function fichesView(ctx) {
+  const [cat, subs] = await Promise.all([catalog(), allSubjectsWithContent()]);
+  if (!ctx.alive()) return;
+  ctx.setSubject(null);
+  ctx.title('Fiches pour le devoir');
+  const examKey = (m) => m.examen?.date || '9';
+  const withFiche = subs
+    .map((s) => ({ s, items: (s.ressources || []).filter((r) => r.type === 'devoir') }))
+    .filter((x) => x.items.length)
+    .sort((a, b) => examKey(a.s).localeCompare(examKey(b.s)));
+  const blocks = withFiche.map(({ s, items }) => `
+    <section class="card fiche-ue subj" ${subjStyle(s)}>
+      <div class="fiche-ue-head">
+        <span class="subject-ico">${icon(s.icone)}</span>
+        <div class="fiche-ue-title">
+          <div class="eyebrow">UE ${esc(s.code)}</div>
+          <h2>${esc(s.titre)}</h2>
+          ${s.examen?.date ? `<p class="muted">Devoir le ${esc(formatDateLong(s.examen.date))}${s.examen.creneau ? ` · ${esc(s.examen.creneau)}` : ''}</p>` : ''}
+        </div>
+        ${examPill(s)}
+      </div>
+      <div class="res-list">${items.map(resourceItem).join('')}</div>
+      <div class="btn-row">
+        <a class="btn btn-sm" href="#/m/${s.id}">${icon('book')} Réviser l'UE</a>
+        <a class="btn btn-sm" href="#/m/${s.id}/reviser/quiz">${icon('quiz')} Quiz général</a>
+      </div>
+    </section>`).join('');
+  const missing = upcomingExams(cat).filter((m) => m.contenu && !withFiche.some((x) => x.s.id === m.id));
+  ctx.render(`
+    <div class="chapter-head fade-in">
+      <div class="eyebrow">${esc(cat.formation)} · ${esc(cat.annee)}</div>
+      <h1>Fiches pour le devoir</h1>
+      <p>La fiche de chaque UE à relire avant le devoir, classées par date d'examen.</p>
+    </div>
+    <div class="fiche-list fade-in">${blocks || '<div class="card empty"><h3>Pas encore de fiche pour le devoir</h3></div>'}</div>
+    ${missing.length ? `<p class="muted fiche-missing">Pas encore de fiche pour : ${missing.map((m) => `<a href="#/m/${m.id}">${esc(m.code)}</a>`).join(', ')}.</p>` : ''}`);
 }
 
 // ---------- Recherche ----------

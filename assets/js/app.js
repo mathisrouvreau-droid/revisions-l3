@@ -2,7 +2,7 @@
 import { $, esc, waitFor, isDark } from './util.js';
 import { icon } from './icons.js';
 import { rerenderDiagrams } from './markdown.js';
-import { homeView, revisionView, examsView, searchView } from './views.js';
+import { homeView, revisionView, examsView, fichesView, searchView } from './views.js';
 import { subjectView, subjectStudyView, chapterView } from './subject-views.js';
 import { sqlView } from './sql-view.js';
 import { catalog } from './data.js';
@@ -16,6 +16,7 @@ const routes = [
   [/^\/m\/([\w-]+)\/reviser\/(flashcards|quiz)\/?$/, subjectStudyView, 'home'],
   [/^\/m\/([\w-]+)(?:\/(chapitres|exercices|ressources|examen))?\/?$/, subjectView, 'home'],
   [/^\/revision\/?$/, revisionView, 'revision'],
+  [/^\/fiches\/?$/, fichesView, 'fiches'],
   [/^\/examens\/?$/, examsView, 'examens'],
   [/^\/sql\/?$/, sqlView, 'sql'],
   [/^\/recherche(?:\/(.*))?$/, searchView, null],

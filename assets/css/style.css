@@ -206,6 +206,10 @@ button { font: inherit; color: inherit; }
 .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
 .icon-btn svg { width: 18px; height: 18px; }
 .menu-btn { display: none; }
+@media (max-width: 1180px) and (min-width: 941px) {
+  .mainnav a { padding: 7px 9px; }
+  .search input { width: 150px; }
+}
 
 @media (max-width: 940px) {
   .mainnav {
@@ -396,6 +400,17 @@ a.subject:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); bor
 .res .dl { margin-left: auto; color: var(--muted); flex-shrink: 0; }
 .res-group + .res-group { margin-top: 26px; }
 .res-group h3 { margin-bottom: 12px; font-size: 1rem; color: var(--text-soft); }
+.res-group h3 svg { width: 16px; height: 16px; vertical-align: -2px; }
+.fiche-list { display: grid; gap: 18px; margin-top: 18px; }
+.fiche-ue { padding: 22px 24px; }
+.fiche-ue-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+.fiche-ue-title { min-width: 0; flex: 1 1 200px; }
+.fiche-ue-head h2 { margin: 2px 0 4px; font-size: 1.3rem; }
+.fiche-ue-head p { margin: 0; }
+.fiche-ue-head > .pill { margin-left: auto; flex-shrink: 0; }
+.fiche-ue .btn-row { margin-top: 14px; }
+.fiche-missing { margin-top: 18px; font-size: 14.5px; }
+@media (max-width: 600px) { .fiche-ue-head { flex-wrap: wrap; } .fiche-ue-head > .pill { margin-left: 54px; } }
 
 /* ---------- chapitre / fiche ---------- */
 .chapter-head h1 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: 6px 0 8px; }
