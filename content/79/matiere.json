@@ -4,6 +4,11 @@
   "examen": "**Date prévue : jeudi 17 décembre 2026, l'après-midi** (planning prévisionnel, susceptible de changer).\n\nLe format de l'épreuve n'a pas été communiqué dans les supports. Ce qui revient le plus dans le cours et les exercices dirigés :\n\n- **Ordonnancement** : dérouler une politique (FIFO, SJF, priorités, tourniquet…) sur un jeu de processus, tracer le **chronogramme** et calculer les **temps de réponse** et la **moyenne**, au format du gabarit du prof (tableau Début / Fin / Durée par segment) ;\n- **États d'un processus** : graphe d'états, transitions possibles ou non, rôle des files d'attente, contenu du PCB ;\n- **Définitions de cours** (exercice 1 de l'ED1) : processus, chaîne de production de programmes, rôle de l'ordonnanceur, temps de réponse et d'attente ;\n- **Architecture** : les trois couches, processeur, mémoires, Von Neumann, calculs d'unités (étude de cas de la séquence 1) ;\n- **Linux** : `fork`, `exec`, `wait`, compter les processus créés, prédire un affichage.\n- **Séquences 3 et 4** (sémaphores, mémoire) : leurs supports ont été publiés le 15 décembre, deux jours avant l'épreuve, et on ne sait pas s'ils en font partie. Si c'est le cas, entraîne-toi à suivre les **valeurs des sémaphores pas à pas** (producteur/consommateur, lecteurs/rédacteurs), à **découper une adresse** en page et déplacement, et à dérouler une **trace FIFO** de remplacement de pages.\n\nMéthode conseillée : refais les exercices de l'ED1 **sans regarder la correction**, en traçant le chronogramme à la main, puis vérifie.",
   "ressources": [
     {
+      "titre": "Fiche pour le devoir : systèmes d'exploitation (structure, processus, ordonnancement, Linux, sémaphores, mémoire)",
+      "fichier": "ressources/79/fiche-devoir-ussi79.pdf",
+      "type": "devoir"
+    },
+    {
       "titre": "Séquence 1 : introduction, structure de base de l'ordinateur",
       "fichier": "ressources/79/cours-1-introduction-structure-ordinateur.pdf",
       "type": "cours"
